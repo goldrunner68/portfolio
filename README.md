@@ -2,7 +2,7 @@
 
 Portfolio d'infographiste print & digital : impression 3D, vidéos, affiches et graphisme, livre photo noir & blanc, projets web, parcours et compétences.
 
-Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, hébergé sur **GitHub Pages**.
+Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, hébergé sur **GitHub Pages** : <https://goldrunner68.github.io/portfolio/>
 
 ## Organisation
 
@@ -35,21 +35,25 @@ python -m http.server 8000
 
 puis aller sur <http://localhost:8000>.
 
-## Mise en ligne sur GitHub Pages
+## Mise en ligne
 
-1. Créer un dépôt **public** vide sur GitHub (sans README), par exemple `ton-pseudo.github.io` pour avoir l'adresse `https://ton-pseudo.github.io/`.
-   Avec un autre nom (ex. `portfolio`), le site sera à `https://ton-pseudo.github.io/portfolio/`.
-2. Relier ce dossier au dépôt et envoyer les fichiers :
-   ```powershell
-   git remote add origin https://github.com/ton-pseudo/NOM-DU-DEPOT.git
-   ```
-   ```powershell
-   git push -u origin main
-   ```
-3. Sur GitHub : **Settings → Pages → Build and deployment** → Source : **Deploy from a branch**, Branch : **main** / **(root)** → **Save**.
-4. Après une ou deux minutes, le site est en ligne à l'adresse affichée sur cette page.
+Le site est publié depuis le dépôt <https://github.com/goldrunner68/portfolio> (branche `main`, dossier racine) à l'adresse :
 
-Chaque nouveau `git push` met le site à jour automatiquement.
+**<https://goldrunner68.github.io/portfolio/>**
+
+Pour publier une modification :
+
+```powershell
+git add -A
+```
+```powershell
+git commit -m "Description de la modification"
+```
+```powershell
+git push
+```
+
+GitHub Pages met le site à jour automatiquement une ou deux minutes après chaque `git push`.
 
 ## Droits
 
