@@ -250,6 +250,19 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 .variants img { display: block; width: 100%; height: auto; }
 .variants span { display: block; font-size: .75rem; font-weight: 600; padding: .3rem 0; }
 .feature-media img { transition: opacity .2s ease; }
+
+/* Projet vedette : cadre fixe, l'image (photo, rendu ou capture) y est ajustée sans déformation */
+.feature-showcase { margin-bottom: 4rem; }
+.feature-stage {
+  aspect-ratio: 4 / 5; transform: none;
+  background: radial-gradient(circle at 50% 40%, #2c3038, #16171b 75%);
+}
+.feature-stage:hover { transform: translateY(-4px); }
+.feature-stage img { width: 100%; height: 100%; object-fit: contain; }
+.variants-wrap { flex-wrap: wrap; gap: .5rem; }
+.variants-wrap button { width: 70px; }
+.variants-wrap img { aspect-ratio: 1; object-fit: cover; background: #1f2126; }
+.variants-wrap span { font-size: .7rem; }
 .feature-media img.fading { opacity: 0; }
 
 .wide-figure { margin: 3rem 0 0; }
