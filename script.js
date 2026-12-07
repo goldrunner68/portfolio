@@ -1,0 +1,161 @@
+// Année dans le pied de page
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Thème clair / sombre (mémorisé dans le navigateur)
+const root = document.documentElement;
+const saved = localStorage.getItem("theme");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+root.dataset.theme = saved || (prefersDark ? "dark" : "light");
+
+document.querySelector(".theme-toggle").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", root.dataset.theme);
+});
+
+// Menu mobile
+const toggle = document.querySelector(".nav-toggle");
+const links = document.querySelector(".nav-links");
+toggle.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open);
+});
+links.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    links.classList.remove("open");
+    toggle.setAttribute("aria-expanded", false);
+  })
+);
+
+// Livre photo
+const pages = [
+  "Couverture",
+  "Portrait",
+  "De la couleur au noir & blanc",
+  "Pride",
+  "Smile",
+  "Natural",
+  "Woman",
+  "Wild",
+  "Nature Wild",
+  "Montagnes",
+  "Great Wild Space",
+  "Quatrième de couverture",
+];
+const book = document.querySelector("[data-book]");
+if (book) {
+  const img = book.querySelector("[data-book-img]");
+  const titleEl = book.querySelector("[data-book-title]");
+  const countEl = book.querySelector("[data-book-count]");
+  const prev = book.querySelector("[data-prev]");
+  const next = book.querySelector("[data-next]");
+  const thumbs = book.querySelector("[data-book-thumbs]");
+  const src = (i, mini) => `images/livre-nb/${mini ? "mini/" : ""}page-${String(i + 1).padStart(2, "0")}.jpg`;
+  let current = 0;
+
+  pages.forEach((title, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button aria-label="Aller à : ${title}"><img src="${src(i, true)}" alt="" loading="lazy" width="360" height="255"></button>`;
+    li.firstChild.addEventListener("click", () => show(i));
+    thumbs.appendChild(li);
+  });
+  const buttons = thumbs.querySelectorAll("button");
+
+  function show(i) {
+    if (i < 0 || i >= pages.length) return;
+    current = i;
+    img.classList.add("fading");
+    const loader = new Image();
+    loader.src = src(i);
+    loader.onload = () => {
+      img.src = loader.src;
+      img.alt = `${pages[i]} — livre photo noir & blanc, page ${i + 1}`;
+      img.classList.remove("fading");
+    };
+    titleEl.textContent = pages[i];
+    countEl.textContent = `${i + 1} / ${pages.length}`;
+    prev.disabled = i === 0;
+    next.disabled = i === pages.length - 1;
+    buttons.forEach((b, j) => b.setAttribute("aria-current", j === i));
+    buttons[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    new Image().src = src(Math.min(i + 1, pages.length - 1)); // préchargement
+  }
+
+  prev.addEventListener("click", () => show(current - 1));
+  next.addEventListener("click", () => show(current + 1));
+  document.addEventListener("keydown", (e) => {
+    const r = book.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  let startX = null;
+  const stage = book.querySelector(".book-stage");
+  stage.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  prev.disabled = true;
+  buttons[0].setAttribute("aria-current", true);
+}
+
+// Variantes d'une même création (miniatures qui changent l'image principale)
+document.querySelectorAll("[data-variants]").forEach((block) => {
+  const img = block.querySelector("[data-variant-img]");
+  const link = block.querySelector("[data-variant-link]");
+  const buttons = block.querySelectorAll(".variants button");
+  buttons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (btn.getAttribute("aria-pressed") === "true") return;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn));
+      img.classList.add("fading");
+      setTimeout(() => {
+        img.srcset = btn.dataset.srcset;
+        img.src = btn.dataset.src;
+        img.alt = btn.dataset.alt;
+        link.href = btn.dataset.full;
+        img.onload = () => img.classList.remove("fading");
+        if (img.complete) img.classList.remove("fading");
+      }, 200);
+    })
+  );
+});
+
+// Vidéos YouTube : chargées seulement au clic (plus léger, plus respectueux de la vie privée)
+document.querySelectorAll("[data-youtube]").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.youtube}?autoplay=1&rel=0`;
+    iframe.title = btn.getAttribute("aria-label").replace("Lire la vidéo : ", "");
+    iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    btn.replaceChildren(iframe);
+    btn.removeAttribute("aria-label");
+    btn.style.cursor = "default";
+  }, { once: true })
+);
+
+// Comparateurs avant / après
+document.querySelectorAll(".compare").forEach((c) => {
+  const input = c.querySelector("input");
+  input.addEventListener("input", () => c.style.setProperty("--pos", input.value + "%"));
+});
+
+// Apparition des sections au défilement
+const observer = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        observer.unobserve(e.target);
+      }
+    }),
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".section, .card").forEach((el) => {
+  el.classList.add("reveal");
+  observer.observe(el);
+});

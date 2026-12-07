@@ -1,0 +1,7 @@
+# Réglages locaux de Claude Code (aperçu local), inutiles en ligne
+.claude/
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store
