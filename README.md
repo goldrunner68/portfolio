@@ -1,4 +1,4 @@
-# Portfolio — Kamel Lekcir
+# Portfolio — Kamel LEKCIR
 
 Portfolio d'infographiste print & digital : impression 3D, vidéos, affiches et graphisme, livre photo noir & blanc, projets web, parcours et compétences.
 
