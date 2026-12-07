@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#121214">
+  <script>
+    // Thème appliqué avant l'affichage : sombre par défaut, sauf si le visiteur a choisi le clair
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
   <title>Kamel Lekcir — Infographiste print &amp; digital</title>
   <meta name="description" content="Portfolio de Kamel Lekcir, infographiste print &amp; digital à Mulhouse : impression 3D, vidéos, affiches, photo noir &amp; blanc et sites web.">
   <link rel="icon" type="image/png" href="images/favicon.png">

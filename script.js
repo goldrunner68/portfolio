@@ -1,11 +1,8 @@
 // Année dans le pied de page
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Thème clair / sombre (mémorisé dans le navigateur)
+// Thème clair / sombre : sombre par défaut (appliqué dans le <head>), choix mémorisé dans le navigateur
 const root = document.documentElement;
-const saved = localStorage.getItem("theme");
-const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-root.dataset.theme = saved || (prefersDark ? "dark" : "light");
 
 document.querySelector(".theme-toggle").addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
