@@ -393,3 +393,12 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
   .about { grid-template-columns: 1fr; }
   .avatar { width: 110px; height: 110px; font-size: 2rem; }
 }
+
+/* Atelier : illustrations des presses numériques */
+.atelier { margin-top: 3.5rem; }
+.atelier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.atelier-fig svg { display: block; width: 100%; height: auto; }
+.atelier-fig .scene-bg { fill: color-mix(in srgb, var(--accent) 9%, var(--surface)); stroke: var(--border); }
+.atelier-fig figcaption { color: var(--muted); font-size: .92rem; margin-top: .75rem; }
+.atelier-fig figcaption strong { color: var(--text); }
+@media (max-width: 720px) { .atelier-grid { grid-template-columns: 1fr; } }
