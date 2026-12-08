@@ -74,7 +74,11 @@ ul { list-style: none; }
 }
 .eyebrow { color: var(--accent); font-weight: 600; margin-bottom: .5rem; }
 .hero h1 { font-size: clamp(2.75rem, 8vw, 5rem); line-height: 1.05; letter-spacing: -.03em; }
-.tagline { font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--muted); max-width: 38ch; margin: 1.25rem 0 2rem; }
+.tagline { font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--muted); max-width: 38ch; margin: 1.25rem 0 1rem; }
+.hero-note { color: var(--muted); font-size: .95rem; margin-bottom: 2rem; }
+.hero-note span { color: var(--accent); font-size: .7em; vertical-align: .15em; margin-right: .35rem; }
+.hero-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.hero-note a:hover { text-decoration: underline; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
 .btn {
