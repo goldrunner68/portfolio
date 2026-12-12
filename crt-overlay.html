@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#121214">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <title>Player CRT Overlay — Devenez testeur</title>
+  <meta name="description" content="Player CRT Overlay transforme votre Android TV en téléviseur cathodique. Rejoignez le test fermé de l'appli en trois clics.">
+  <meta property="og:title" content="Player CRT Overlay — Devenez testeur">
+  <meta property="og:description" content="Un effet de vieux téléviseur cathodique sur toutes vos applis Android TV. Rejoignez le test fermé !">
+  <meta property="og:image" content="https://goldrunner68.github.io/portfolio/images/crt-overlay/tv-salon.jpg">
+  <meta property="og:url" content="https://goldrunner68.github.io/portfolio/crt-overlay.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!--
+  TEST COMPLET : quand les 25 places sont prises, remplacer data-test="ouvert" par data-test="complet"
+  ci-dessous. Les blocs « si-complet » s'affichent, les blocs « si-ouvert » disparaissent.
+-->
+<body data-test="ouvert">
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#appli">L'appli</a></li>
+        <li><a href="#rejoindre">Devenir testeur</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="index.html">Portfolio</a></li>
+        <li><button class="theme-toggle" aria-label="Changer de thème">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- EN-TÊTE -->
+    <section class="hero app-hero container">
+      <div class="hero-text">
+        <img class="app-icon" src="images/crt-overlay/icone.png" alt="Icône de Player CRT Overlay : une TV rétro graphite avec une mire de couleur et un bouton lecture" width="96" height="96">
+        <p class="eyebrow">Appli Android TV · Test fermé</p>
+        <h1>Player CRT Overlay</h1>
+        <p class="tagline">Transformez votre Android TV en vieux téléviseur cathodique. <span class="si-ouvert">Je cherche 25 testeurs avant la sortie sur le Play Store, et l'appli leur est offerte !</span><span class="si-complet">Sortie prochaine sur le Play Store.</span></p>
+        <p class="badge-complet si-complet"><span aria-hidden="true">●</span> Test complet : les 25 places sont prises. Merci à tous !</p>
+        <div class="hero-actions">
+          <a href="#rejoindre" class="btn btn-primary si-ouvert">Devenir testeur</a>
+          <a href="#appli" class="btn btn-ghost">Découvrir l'appli</a>
+        </div>
+      </div>
+      <a class="app-hero-shot" href="images/crt-overlay/tv-salon.jpg" target="_blank" rel="noopener" aria-label="Voir la capture en grand">
+        <img src="images/crt-overlay/tv-salon-mini.jpg" srcset="images/crt-overlay/tv-salon-mini.jpg 640w, images/crt-overlay/tv-salon.jpg 1280w" sizes="(max-width: 720px) 90vw, 520px"
+             alt="Écran de réglages de l'appli avec le préréglage « TV de salon » : coins arrondis, cadre de TV et mire de couleur en direct." width="640" height="360">
+      </a>
+    </section>
+
+    <!-- L'APPLI -->
+    <section id="appli" class="section container">
+      <h2 class="section-title">L'appli</h2>
+      <p class="section-intro">Player CRT Overlay superpose un effet de tube cathodique à toutes les applis de votre box : YouTube, Kodi, applis de streaming, jeux… Scanlines, masque de phosphores, coins arrondis, vignettage, reflet sur le verre et cadre de TV.</p>
+
+      <div class="app-features">
+        <div>
+          <h3>Effet CRT sur toutes les applis</h3>
+          <ul class="app-list">
+            <li>Scanlines réglées en nombre de lignes (240 à 720) : même rendu en 1080p et en 4K</li>
+            <li>Masques de phosphores : grille RVB, fentes, points</li>
+            <li>Cadres de TV : noir laqué, gris graphite, moniteur pro, anneau chrome, TV 4/3</li>
+            <li>14 préréglages (Arcade, Moniteur PVM, Trinitron, TV années 90…) et votre réglage perso</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lecteur avec un vrai tube bombé</h3>
+          <ul class="app-list">
+            <li>Lit les vidéos d'un NAS (SMB), d'un serveur DLNA ou d'une clé USB</li>
+            <li>L'image est réellement courbée par le tube (sphérique, cylindrique ou plat)</li>
+            <li>Sous-titres (SRT, ASS, VTT), choix de la piste audio, reprise de la lecture</li>
+            <li>Effet désactivable : il devient alors un simple lecteur vidéo, image normale en plein écran</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pensé pour la télécommande</h3>
+          <ul class="app-list">
+            <li>Tous les réglages à la télécommande, avec une mire de test en direct</li>
+            <li>L'effet rétro se met en pause ou se coupe à tout moment</li>
+            <li>Une aide pour chaque réglage, interface en français et en anglais</li>
+            <li>Sans compte, sans publicité, sans pistage</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="app-gallery">
+        <figure>
+          <a href="images/crt-overlay/arcade.jpg" target="_blank" rel="noopener"><img src="images/crt-overlay/arcade-mini.jpg" alt="Préréglage Arcade : scanlines marquées sur l'écran de réglages et la mire." width="640" height="360" loading="lazy"></a>
+          <figcaption>Préréglage Arcade</figcaption>
+        </figure>
+        <figure>
+          <a href="images/crt-overlay/moniteur-pvm.jpg" target="_blank" rel="noopener"><img src="images/crt-overlay/moniteur-pvm-mini.jpg" alt="Préréglage Moniteur PVM avec son cadre de moniteur professionnel." width="640" height="360" loading="lazy"></a>
+          <figcaption>Moniteur PVM</figcaption>
+        </figure>
+        <figure>
+          <a href="images/crt-overlay/anneau-chrome.jpg" target="_blank" rel="noopener"><img src="images/crt-overlay/anneau-chrome-mini.jpg" alt="Cadre « anneau chrome » autour de l'écran." width="640" height="360" loading="lazy"></a>
+          <figcaption>Cadre anneau chrome</figcaption>
+        </figure>
+        <figure>
+          <a href="images/crt-overlay/lecteur-tube-bombe.jpg" target="_blank" rel="noopener"><img src="images/crt-overlay/lecteur-tube-bombe-mini.jpg" alt="Le lecteur intégré : une vidéo de rue courbée par le tube bombé, avec ses coins arrondis." width="640" height="360" loading="lazy"></a>
+          <figcaption>Lecteur à tube bombé</figcaption>
+        </figure>
+        <figure>
+          <a href="images/crt-overlay/reglages-fr.jpg" target="_blank" rel="noopener"><img src="images/crt-overlay/reglages-fr-mini.jpg" alt="Écran de réglages en français." width="640" height="360" loading="lazy"></a>
+          <figcaption>Interface en français</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- REJOINDRE LE TEST -->
+    <section id="rejoindre" class="section container">
+      <h2 class="section-title si-ouvert">Devenir testeur en 4 étapes</h2>
+      <h2 class="section-title si-complet">Le test est complet</h2>
+
+      <div class="notice notice-complet si-complet">
+        <p><strong>Les 25 places de testeurs sont prises</strong>, et les nouvelles demandes ne sont plus acceptées. Merci à toutes celles et ceux qui ont répondu à l'appel !</p>
+        <p>L'appli sortira bientôt sur le Play Store pour tout le monde. Je l'annoncerai sur LinkedIn : <a href="https://www.linkedin.com/in/kamel-lekcir-fr/" target="_blank" rel="noopener">suivez-moi pour ne pas rater la sortie ↗</a></p>
+        <p><strong>Vous êtes déjà testeur ?</strong> Vous avez reçu votre code par e-mail : suivez les étapes ci-dessous pour vous inscrire au test et installer l'appli.</p>
+      </div>
+
+      <p class="section-intro si-ouvert"><strong>25 places seulement, et c'est gratuit</strong> : chaque testeur reçoit un code promo qui offre l'appli. Il vous faut une box ou une TV <strong>Android TV / Google TV (Android 12 ou plus récent)</strong>, un compte Google (Gmail), et habiter en <strong>France, Belgique, Suisse ou au Canada</strong>. Utilisez partout <strong>le même compte Google que sur votre box</strong>.</p>
+
+      <ol class="steps">
+        <li class="step si-ouvert">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Demandez à rejoindre le groupe des testeurs</h3>
+            <p>Connectez-vous avec votre compte Google, puis cliquez sur « Demander à rejoindre le groupe ». Les autres membres ne voient pas votre adresse.</p>
+            <a class="btn btn-primary" href="https://groups.google.com/g/crt-overlay-testeurs" target="_blank" rel="noopener">Demander à rejoindre ↗</a>
+          </div>
+        </li>
+        <li class="step si-ouvert">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Recevez votre code promo</h3>
+            <p>J'accepte les demandes une par une, dans l'ordre d'arrivée, jusqu'à 25 testeurs. Si vous êtes retenu, vous recevrez sur votre adresse Gmail la confirmation du groupe et votre <strong>code promo personnel</strong>. Si les 25 places sont prises, votre demande restera sans suite.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Inscrivez-vous au test et utilisez le code</h3>
+            <p>Ouvrez le lien d'inscription et cliquez sur « Devenir testeur ». Puis utilisez votre code sur la page « Utiliser un code » du Play Store : l'appli devient gratuite pour votre compte.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://play.google.com/apps/testing/dev.mbdg.playercrtoverlay" target="_blank" rel="noopener">S'inscrire au test ↗</a>
+              <a class="btn btn-ghost" href="https://play.google.com/redeem" target="_blank" rel="noopener">Utiliser le code ↗</a>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Installez l'appli sur votre box</h3>
+            <p>Depuis un ordinateur, ouvrez la page de l'appli sur le Play Store et choisissez votre box dans « Installer sur l'appareil ». Vous pouvez aussi la chercher dans le Play Store de la TV.</p>
+            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=dev.mbdg.playercrtoverlay" target="_blank" rel="noopener">Ouvrir sur le Play Store ↗</a>
+          </div>
+        </li>
+      </ol>
+
+      <div class="notice">
+        <p><strong>Un petit service :</strong> gardez l'appli installée <strong>au moins 14 jours</strong>. Google demande 12 testeurs pendant 14 jours avant de pouvoir publier l'appli pour tout le monde. Merci !</p>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section id="questions" class="section container">
+      <h2 class="section-title">Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Est-ce que ça marche sur mon téléphone ?</summary>
+          <p>Non, l'appli est faite pour les box et TV Android TV / Google TV (Android 12 ou plus récent), et se pilote à la télécommande.</p>
+        </details>
+        <details>
+          <summary>Est-ce que l'effet marche dans YouTube et Netflix ?</summary>
+          <p>Oui, l'effet (scanlines, cadre, coins, reflet) s'affiche par-dessus toutes les applis. Seul le lecteur intégré peut aussi courber réellement l'image : une appli ne peut pas déformer l'image d'une autre.</p>
+        </details>
+        <details>
+          <summary>Est-ce que je peux couper l'effet rétro ?</summary>
+          <p>Oui, à tout moment. L'effet par-dessus les autres applis s'active ou se coupe d'un appui sur OK. Et le lecteur (NAS, DLNA, clé USB) a son propre réglage « Effet CRT dans le lecteur » : désactivé, il affiche une image normale en plein écran, sans cadre ni effet. Vous pouvez donc aussi vous en servir comme simple lecteur vidéo, avec les sous-titres, le choix de la piste audio et la reprise de la lecture.</p>
+        </details>
+        <details>
+          <summary>Est-ce que je dois payer ?</summary>
+          <p>Non. L'appli sera vendue sur le Play Store, mais les 25 testeurs la reçoivent gratuitement grâce à leur code promo. N'achetez pas l'appli : attendez votre code.</p>
+        </details>
+        <details>
+          <summary>Quelles données sont collectées ?</summary>
+          <p>Aucune : l'appli n'a ni compte, ni publicité, ni pistage. Votre adresse Gmail sert seulement à Google pour vous donner accès au test. Voir la <a href="https://goldrunner68.github.io/playercrtoverlay-privacy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+        </details>
+        <details>
+          <summary>Comment quitter le test ?</summary>
+          <p>Depuis le lien d'inscription au test (étape 2), cliquez sur « Quitter le programme », puis quittez le groupe Google si vous le souhaitez.</p>
+        </details>
+        <details>
+          <summary>Comment signaler un bug ou une idée ?</summary>
+          <p>Écrivez-moi à <a href="mailto:mbdg.dev@laposte.net">mbdg.dev@laposte.net</a>, ou laissez un avis privé depuis la page de l'appli sur le Play Store.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Kamel LEKCIR — Player CRT Overlay · <a href="index.html">Retour au portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
