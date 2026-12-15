@@ -156,3 +156,59 @@ document.querySelectorAll(".section, .card").forEach((el) => {
   el.classList.add("reveal");
   observer.observe(el);
 });
+
+// Visionneuse d'images (page Player CRT Overlay) : fermer, précédent / suivant, clavier et glisser
+const lbLinks = [...document.querySelectorAll("[data-lightbox]")];
+if (lbLinks.length) {
+  const box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Visionneuse d'images");
+  box.innerHTML = `
+    <figure class="lb-figure">
+      <img class="lb-img" alt="">
+      <figcaption><span class="lb-caption"></span><span class="lb-count"></span></figcaption>
+    </figure>
+    <button class="lb-btn lb-close" aria-label="Fermer">×</button>
+    <button class="lb-btn lb-prev" aria-label="Image précédente">‹</button>
+    <button class="lb-btn lb-next" aria-label="Image suivante">›</button>`;
+  document.body.appendChild(box);
+  const img = box.querySelector(".lb-img");
+  const caption = box.querySelector(".lb-caption");
+  const count = box.querySelector(".lb-count");
+  let current = 0;
+
+  const show = (i) => {
+    current = (i + lbLinks.length) % lbLinks.length;
+    const a = lbLinks[current];
+    const thumb = a.querySelector("img");
+    img.src = a.href;
+    img.alt = thumb ? thumb.alt : "";
+    caption.textContent = a.dataset.caption || a.closest("figure")?.querySelector("figcaption")?.textContent || "";
+    count.textContent = `${current + 1} / ${lbLinks.length}`;
+    new Image().src = lbLinks[(current + 1) % lbLinks.length].href; // préchargement
+  };
+
+  lbLinks.forEach((a, i) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      show(i);
+      box.showModal();
+    })
+  );
+  box.querySelector(".lb-close").addEventListener("click", () => box.close());
+  box.querySelector(".lb-prev").addEventListener("click", () => show(current - 1));
+  box.querySelector(".lb-next").addEventListener("click", () => show(current + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); }); // clic sur le fond
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  let startX = null;
+  box.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+}
