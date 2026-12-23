@@ -9,12 +9,14 @@ Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, h
 | Chemin | Contenu |
 |--------|---------|
 | `index.html` | Tout le contenu de la page (textes, sections, liens) |
+| `crt-overlay.html`, `4d-pinball.html` | Pages de Player CRT Overlay et de 4D Pinball (présentation, test fermé, questions) |
 | `style.css` | L'apparence : couleurs, mise en page, thème clair/sombre, mobile |
 | `script.js` | Thème, menu mobile, livre photo, variantes d'affiches, comparateur avant/après, vidéos YouTube au clic, animations |
 | `images/3d/` | Photos des modèles imprimés en 3D (MakerWorld) |
 | `images/affiches/` | Affiches, étiquette, logos, publicité revisitée |
 | `images/livre-nb/` | Pages du livre photo noir & blanc (+ `mini/` pour les miniatures) |
 | `images/projets/` | Captures des sites web |
+| `images/4d-pinball/`, `images/videos/` | Images du jeu 4D Pinball et miniature de sa vidéo |
 | `images/logo-ampoule.png`, `favicon.png`, `apple-touch-icon.png` | Logo et icônes du site |
 
 ## Ajouter une réalisation

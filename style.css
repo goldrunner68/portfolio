@@ -381,7 +381,7 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 
 /* ---------- Mobile ---------- */
 /* Le menu passe en mode « hamburger » dès que les liens ne tiennent plus sur une ligne */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: 64px; left: 0; right: 0;
@@ -459,6 +459,38 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 @media (max-width: 720px) {
   .app-hero-shot { order: 0; flex-basis: auto; width: 100%; }
   .step { grid-template-columns: 1fr; }
+}
+
+/* ---------- Page 4D Pinball (4d-pinball.html) ---------- */
+.pinball-hero { gap: 2.5rem; }
+.pinball-hero h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); white-space: nowrap; }
+.app-hero-free { order: 2; flex: 0 0 59%; min-width: 0; width: 59%; height: auto; border-radius: 10px 10px 0 0; translate: 0 7.5%; } /* le bas de l'image est transparent : on centre la partie visible */
+.badge-test {
+  display: block; width: fit-content; margin-bottom: 1rem; padding: .4rem .9rem; border-radius: 999px;
+  background: color-mix(in srgb, #22c55e 16%, transparent); font-weight: 600; font-size: .95rem;
+}
+.badge-test span { color: #22c55e; margin-right: .35rem; font-size: .8em; }
+.test-layout { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.test-shot { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,.3), 0 0 0 1px var(--border); }
+.test-shot img { display: block; width: 100%; height: auto; }
+.test-layout .section-intro { margin-bottom: 1rem; }
+.test-need { color: var(--muted); margin-bottom: 1.5rem; }
+.test-need strong { color: var(--text); }
+.tables-gallery { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+.captures-gallery { grid-template-columns: repeat(3, 1fr); }
+.tables-gallery figcaption strong { display: block; color: var(--text); font-size: 1rem; }
+.table-status {
+  display: block; width: fit-content; margin-top: .5rem; padding: .15rem .65rem; border-radius: 999px;
+  border: 1px solid var(--border); font-size: .8rem; font-weight: 600;
+}
+.table-dispo a { box-shadow: 0 0 0 3px #22c55e; }
+.table-dispo .table-status { color: var(--text); border-color: transparent; background: color-mix(in srgb, #22c55e 22%, transparent); }
+.pinball-video { margin-top: 3rem; }
+@media (max-width: 720px) {
+  .app-hero-free { order: 0; flex-basis: auto; width: 100%; translate: none; }
+  .test-layout { grid-template-columns: 1fr; }
+  .test-shot { max-width: 220px; margin-inline: auto; }
+  .tables-gallery, .captures-gallery { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; }
 }
 
 /* Atelier : illustrations des presses numériques */

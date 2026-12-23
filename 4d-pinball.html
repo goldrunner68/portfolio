@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#121214">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <title>4D Pinball — Le flipper Android en relief, version test disponible</title>
+  <meta name="description" content="4D Pinball, un flipper 3D pour Android où l'écran devient la vitre de la machine. La version test, gratuite, est disponible avec la table Galaxie.">
+  <meta property="og:title" content="4D Pinball — Version test disponible">
+  <meta property="og:description" content="Penchez votre téléphone, la table prend du relief. Essayez gratuitement la table Galaxie !">
+  <meta property="og:image" content="https://goldrunner68.github.io/portfolio/images/4d-pinball/partage.jpg">
+  <meta property="og:url" content="https://goldrunner68.github.io/portfolio/4d-pinball.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#test">Version test</a></li>
+        <li><a href="#tables">Les tables</a></li>
+        <li><a href="#jeu">Le jeu</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="index.html">Portfolio</a></li>
+        <li><button class="theme-toggle" aria-label="Changer de thème">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- EN-TÊTE -->
+    <section class="hero app-hero pinball-hero container">
+      <div class="hero-text">
+        <p class="badge-test"><span aria-hidden="true">●</span> Version test disponible : table Galaxie</p>
+        <h1>4D Pinball</h1>
+        <p class="tagline">Votre écran devient la vitre d'un flipper. Penchez le téléphone, et la table prend du relief.</p>
+        <div class="hero-actions">
+          <a href="#test" class="btn btn-primary">Essayer gratuitement</a>
+          <a href="#tables" class="btn btn-ghost">Voir les 6 tables</a>
+        </div>
+      </div>
+      <img class="app-hero-free" src="images/4d-pinball/banniere.webp" alt="La table Galaxie de 4D Pinball vue de biais, avec sa fusée, ses bumpers allumés et sa rampe transparente." width="1024" height="500" fetchpriority="high">
+    </section>
+
+    <!-- VERSION TEST -->
+    <section id="test" class="section container">
+      <h2 class="section-title">Essayez la version test</h2>
+      <div class="test-layout">
+        <a class="test-shot" href="images/4d-pinball/table-galaxie.jpg" target="_blank" rel="noopener" data-lightbox data-caption="Galaxie"><img src="images/4d-pinball/table-galaxie.jpg" alt="La table Galaxie : une fusée au centre, trois bumpers, des cibles tombantes et une rampe transparente." width="540" height="1200" loading="lazy"></a>
+        <div>
+          <p class="section-intro"><strong>La table Galaxie est jouable dès maintenant, gratuitement.</strong> Une fusée, des planètes et des soucoupes, dans le style des vieux comics de science-fiction.</p>
+          <p class="test-need">Il vous faut un téléphone sous <strong>Android 12 ou plus récent</strong>. Utilisez partout le même compte Google que sur votre Play Store.</p>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3>Rejoignez le groupe des testeurs</h3>
+                <p>L'adhésion est immédiate. Les autres membres ne voient pas votre adresse.</p>
+                <a class="btn btn-primary" href="https://groups.google.com/g/4d-pinball-testers" target="_blank" rel="noopener">Rejoindre le groupe ↗</a>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3>Devenez testeur et installez le jeu</h3>
+                <p>Ouvrez le lien, acceptez de devenir testeur, puis installez 4D Pinball depuis le Play Store.</p>
+                <a class="btn btn-primary" href="https://play.google.com/apps/testing/dev.mbdg.flipper4d" target="_blank" rel="noopener">S'inscrire au test ↗</a>
+              </div>
+            </li>
+          </ol>
+          <div class="notice">
+            <p><strong>Un petit service :</strong> restez inscrit <strong>au moins 14 jours</strong>. Google demande 12 testeurs pendant 14 jours avant de pouvoir sortir le jeu pour tout le monde. Merci !</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LES TABLES -->
+    <section id="tables" class="section container">
+      <h2 class="section-title">La version complète : 6 tables</h2>
+      <p class="section-intro">Galaxie restera gratuite. Les cinq autres tables arriveront dans une prochaine mise à jour, à débloquer par un achat dans l'appli. Elles ne sont pas dans la version test.</p>
+      <div class="app-gallery tables-gallery">
+        <figure class="table-dispo">
+          <a href="images/4d-pinball/table-galaxie.jpg" target="_blank" rel="noopener" data-lightbox data-caption="Galaxie"><img src="images/4d-pinball/table-galaxie.jpg" alt="La table Galaxie vue de dessus." width="540" height="1200" loading="lazy"></a>
+          <figcaption><strong>Galaxie</strong> Une fusée, une rampe transparente et des cibles qui tombent.<span class="table-status">Jouable en test</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/table-asteroides.jpg" target="_blank" rel="noopener" data-lightbox data-caption="Astéroïdes"><img src="images/4d-pinball/table-asteroides.jpg" alt="La table Astéroïdes vue de dessus." width="540" height="1200" loading="lazy"></a>
+          <figcaption><strong>Astéroïdes</strong> Grands bumpers et vagues de couleur, dans le style des flippers des années 70.<span class="table-status">Version complète</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/table-circuit.jpg" target="_blank" rel="noopener" data-lightbox data-caption="Grand Circuit"><img src="images/4d-pinball/table-circuit.jpg" alt="La table Grand Circuit vue de dessus." width="540" height="1200" loading="lazy"></a>
+          <figcaption><strong>Grand Circuit</strong> Deux bolides sur la piste, deux tourniquets et un soleil couchant.<span class="table-status">Version complète</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/table-lieues.jpg" target="_blank" rel="noopener" data-lightbox data-caption="20 000 lieues"><img src="images/4d-pinball/table-lieues.jpg" alt="La table 20 000 lieues vue de dessus." width="540" height="1200" loading="lazy"></a>
+          <figcaption><strong>20 000 lieues</strong> Un hublot de laiton, deux sous-marins et une pieuvre géante, d'après le roman de Jules Verne.<span class="table-status">Version complète</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/table-jackpot.jpg" target="_blank" rel="noopener" data-lightbox data-caption="Jackpot"><img src="images/4d-pinball/table-jackpot.jpg" alt="La table Jackpot vue de dessus." width="540" height="1200" loading="lazy"></a>
+          <figcaption><strong>Jackpot</strong> Néons, bumpers en roulette et un pachinko sous verre au milieu de la table.<span class="table-status">Version complète</span></figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/table-retro.jpg" target="_blank" rel="noopener" data-lightbox data-caption="Rétro"><img src="images/4d-pinball/table-retro.jpg" alt="La table Rétro vue de dessus." width="540" height="1200" loading="lazy"></a>
+          <figcaption><strong>Rétro</strong> Un monde en pixels façon jeux 8 bits, avec un mini-jeu sous verre.<span class="table-status">Version complète</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LE JEU -->
+    <section id="jeu" class="section container">
+      <h2 class="section-title">Le jeu</h2>
+      <div class="app-features">
+        <div>
+          <h3>Un vrai relief</h3>
+          <ul class="app-list">
+            <li>Le point de vue bouge quand vous penchez le téléphone</li>
+            <li>On voit le côté des bumpers, les murs et la profondeur de la table</li>
+            <li>Comme si vous étiez debout devant la machine</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Des sensations de flipper</h3>
+          <ul class="app-list">
+            <li>Une bille en acier qui roule, rebondit et s'amortit sur les batteurs</li>
+            <li>Un lanceur à ressort : tirez, dosez, relâchez</li>
+            <li>Des sons et des vibrations à chaque choc</li>
+            <li>Un coup sec bouscule la bille, mais trois d'affilée et c'est TILT !</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Simple, et sans pub</h3>
+          <ul class="app-list">
+            <li>Pouce gauche, batteur gauche. Pouce droit, batteur droit.</li>
+            <li>Parties en 3 ou 5 billes, top 10 avec vos initiales</li>
+            <li>Sans publicité, sans compte, jouable hors ligne</li>
+            <li>En français et en anglais</li>
+          </ul>
+        </div>
+      </div>
+      <div class="app-gallery captures-gallery">
+        <figure>
+          <a href="images/4d-pinball/capture-1.jpg" target="_blank" rel="noopener" data-lightbox><img src="images/4d-pinball/capture-1-mini.jpg" alt="Capture du jeu, table Galaxie : un vrai flipper dans la poche." width="480" height="853" loading="lazy"></a>
+          <figcaption>Un vrai flipper dans la poche</figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/capture-2.jpg" target="_blank" rel="noopener" data-lightbox><img src="images/4d-pinball/capture-2-mini.jpg" alt="Capture du jeu, table Galaxie : la table prend du relief quand vous penchez le téléphone." width="480" height="853" loading="lazy"></a>
+          <figcaption>La table prend du relief quand vous penchez le téléphone</figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/capture-3.jpg" target="_blank" rel="noopener" data-lightbox><img src="images/4d-pinball/capture-3-mini.jpg" alt="Capture du jeu, table Galaxie : rampe, cibles et combos." width="480" height="853" loading="lazy"></a>
+          <figcaption>Rampe, cibles et combos</figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/capture-4.jpg" target="_blank" rel="noopener" data-lightbox><img src="images/4d-pinball/capture-4-mini.jpg" alt="Capture du jeu, table Galaxie : deux pouces suffisent." width="480" height="853" loading="lazy"></a>
+          <figcaption>Deux pouces suffisent</figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/capture-5.jpg" target="_blank" rel="noopener" data-lightbox><img src="images/4d-pinball/capture-5-mini.jpg" alt="Capture du jeu, table Galaxie : un afficheur à points animé." width="480" height="853" loading="lazy"></a>
+          <figcaption>Un afficheur à points animé</figcaption>
+        </figure>
+        <figure>
+          <a href="images/4d-pinball/capture-6.jpg" target="_blank" rel="noopener" data-lightbox><img src="images/4d-pinball/capture-6-mini.jpg" alt="Capture du jeu, table Galaxie : le top 10, avec vos initiales." width="480" height="853" loading="lazy"></a>
+          <figcaption>Le top 10, avec vos initiales</figcaption>
+        </figure>
+      </div>
+      <div class="videos pinball-video">
+        <figure class="video">
+          <button class="video-frame" data-youtube="CU0bR6XWr9c" aria-label="Lire la vidéo : 4D Pinball, la bande-annonce">
+            <img src="images/videos/4d-pinball.jpg" alt="" loading="lazy" width="675" height="1200">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <figcaption><strong>La bande-annonce</strong> Une minute de jeu. La vidéo ne se charge depuis YouTube qu'au clic.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section id="questions" class="section container">
+      <h2 class="section-title">Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Que contient la version test ?</summary>
+          <p>La table Galaxie en entier : parties en 3 ou 5 billes, top 10 et effet de relief. Les cinq autres tables viendront plus tard.</p>
+        </details>
+        <details>
+          <summary>Est-ce que je dois payer ?</summary>
+          <p>Non, la version test est gratuite, et la table Galaxie le restera. Les autres tables se débloqueront par un achat dans l'appli, quand elles sortiront.</p>
+        </details>
+        <details>
+          <summary>Est-ce que ça marche sur mon téléphone ?</summary>
+          <p>Oui, s'il est sous Android 12 ou plus récent. L'effet de relief utilise le gyroscope : sans gyroscope, le jeu fonctionne, mais la vue reste fixe. Le jeu n'existe pas sur iPhone.</p>
+        </details>
+        <details>
+          <summary>Quand sort la version complète ?</summary>
+          <p>La date n'est pas encore fixée. Le jeu doit d'abord terminer son test avec Google.</p>
+        </details>
+        <details>
+          <summary>Quelles données sont collectées ?</summary>
+          <p>Aucune : le jeu n'a ni compte, ni publicité, ni pistage. Voir la <a href="https://goldrunner68.github.io/4d-pinball-privacy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+        </details>
+        <details>
+          <summary>Comment signaler un bug ou une idée ?</summary>
+          <p>Écrivez-moi à <a href="mailto:mbdg.dev@laposte.net">mbdg.dev@laposte.net</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Kamel LEKCIR — 4D Pinball · <a href="index.html">Retour au portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
