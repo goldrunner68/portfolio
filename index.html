@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121214">
   <script>
     // Thème appliqué avant l'affichage : sombre par défaut, sauf si le visiteur a choisi le clair
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    if (document.documentElement.dataset.theme === "light") {
+      document.querySelector('meta[name="color-scheme"]').content = "light";
+      document.querySelector('meta[name="theme-color"]').content = "#fbfaf7";
+    }
   </script>
   <title>Kamel LEKCIR — Infographiste print &amp; digital</title>
   <meta name="description" content="Portfolio de Kamel LEKCIR, infographiste print &amp; digital à Mulhouse : impression 3D, vidéos, affiches, photo noir &amp; blanc et sites web.">
@@ -16,6 +20,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <nav class="nav container">
       <a href="#accueil" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
@@ -42,7 +47,7 @@
       <img class="hero-logo" src="images/logo-ampoule.png" alt="Logo personnel : une ampoule basse consommation dessinée au trait, en dégradé jaune, doré et orange" width="197" height="478">
       <div class="hero-text">
       <p class="eyebrow">Bonjour, je suis</p>
-      <h1>Kamel LEKCIR</h1>
+      <h1 id="contenu" tabindex="-1">Kamel LEKCIR</h1>
       <p class="tagline">Infographiste print &amp; digital — PAO, prépresse et impression numérique. Affiches, identités visuelles, vidéos et objets imprimés en 3D.</p>
       <p class="hero-note"><span aria-hidden="true">●</span> Expérience en imprimerie sur presses Canon et Konica Minolta — <a href="#apropos">voir mon parcours</a></p>
       <div class="hero-actions">
@@ -340,7 +345,7 @@
         <div class="book-stage">
           <button class="book-nav book-prev" aria-label="Page précédente" data-prev>‹</button>
           <figure class="book-page">
-            <img src="images/livre-nb/page-01.jpg" alt="Couverture : Image noir &amp; blanc" width="1800" height="1273" data-book-img>
+            <img src="images/livre-nb/page-01.jpg" alt="Couverture : Image noir &amp; blanc" width="1800" height="1273" loading="lazy" data-book-img>
           </figure>
           <button class="book-nav book-next" aria-label="Page suivante" data-next>›</button>
         </div>
@@ -410,7 +415,7 @@
 
       <article class="feature">
         <a class="feature-media browser-frame" href="4d-pinball.html" aria-label="Découvrir 4D Pinball">
-          <img src="images/4d-pinball/accueil.jpg" alt="4D Pinball : la table Galaxie vue de biais, avec sa fusée et ses bumpers allumés." width="1024" height="424" loading="lazy">
+          <img src="images/4d-pinball/accueil.webp" alt="4D Pinball : la table Galaxie vue de biais, avec sa fusée et ses bumpers allumés." width="1024" height="424" loading="lazy">
         </a>
         <div class="feature-body">
           <p class="eyebrow">Jeu Android · Version test disponible</p>

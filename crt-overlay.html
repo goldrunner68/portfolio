@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121214">
   <script>
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    if (document.documentElement.dataset.theme === "light") {
+      document.querySelector('meta[name="color-scheme"]').content = "light";
+      document.querySelector('meta[name="theme-color"]').content = "#fbfaf7";
+    }
   </script>
   <title>Player CRT Overlay — Devenez testeur</title>
   <meta name="description" content="Player CRT Overlay transforme votre Android TV en téléviseur cathodique. Rejoignez le test fermé de l'appli en trois clics.">
@@ -24,6 +28,7 @@
   ci-dessous. Les blocs « si-complet » s'affichent, les blocs « si-ouvert » disparaissent.
 -->
 <body data-test="ouvert">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
     <nav class="nav container">
       <a href="index.html" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
@@ -44,7 +49,7 @@
       <div class="hero-text">
         <img class="app-icon" src="images/crt-overlay/icone.png" alt="Icône de Player CRT Overlay : une TV rétro graphite avec une mire de couleur et un bouton lecture" width="96" height="96">
         <p class="eyebrow">Appli Android TV · Test fermé</p>
-        <h1>Player CRT Overlay</h1>
+        <h1 id="contenu" tabindex="-1">Player CRT Overlay</h1>
         <p class="tagline">Transformez votre Android TV en vieux téléviseur cathodique. <span class="si-ouvert">Je cherche 25 testeurs avant la sortie sur le Play Store, et l'appli leur est offerte !</span><span class="si-complet">Sortie prochaine sur le Play Store.</span></p>
         <p class="badge-complet si-complet"><span aria-hidden="true">●</span> Test complet : les 25 places sont prises. Merci à tous !</p>
         <div class="hero-actions">
@@ -53,7 +58,7 @@
         </div>
       </div>
       <a class="app-hero-shot" data-lightbox data-caption="TV 4/3 années 80" href="images/crt-overlay/tv-4-3-annees-80.jpg" target="_blank" rel="noopener" aria-label="Voir la capture en grand">
-        <img src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w" sizes="(max-width: 720px) 90vw, 520px"
+        <img fetchpriority="high" src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w" sizes="(max-width: 720px) 90vw, 520px"
              alt="L'accueil de Google TV avec le préréglage « TV 4/3 années 80 » : image 4/3 dans une TV argentée à haut-parleurs stéréo, scanlines et coins arrondis." width="640" height="360">
       </a>
     </section>

@@ -4,9 +4,19 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // Thème clair / sombre : sombre par défaut (appliqué dans le <head>), choix mémorisé dans le navigateur
 const root = document.documentElement;
 
+// Le navigateur (barre d'adresse, barres de défilement) suit le même thème que la page
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  document.querySelector('meta[name="color-scheme"]').content = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#121214" : "#fbfaf7";
+}
 document.querySelector(".theme-toggle").addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
   localStorage.setItem("theme", root.dataset.theme);
+});
+// Thème changé dans un autre onglet du site
+addEventListener("storage", (e) => {
+  if (e.key === "theme") setTheme(e.newValue === "light" ? "light" : "dark");
 });
 
 // Menu mobile
@@ -22,6 +32,12 @@ links.querySelectorAll("a").forEach((a) =>
     toggle.setAttribute("aria-expanded", false);
   })
 );
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !links.classList.contains("open")) return;
+  links.classList.remove("open");
+  toggle.setAttribute("aria-expanded", false);
+  toggle.focus();
+});
 
 // Livre photo
 const pages = [

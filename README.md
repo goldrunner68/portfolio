@@ -19,6 +19,10 @@ Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, h
 | `images/4d-pinball/`, `images/videos/` | Images du jeu 4D Pinball et miniature de sa vidéo |
 | `images/logo-ampoule.png`, `favicon.png`, `apple-touch-icon.png` | Logo et icônes du site |
 
+## Règle pour modifier le site
+
+Pour toute modification HTML, CSS ou JavaScript, **toujours utiliser le plugin `modern-web-guidance`** (guide de l'équipe Chrome de Google) : consulter ses conseils avant d'écrire le code, puis vérifier le résultat (décision de Kamel, 23/12/2026). Choix gardés malgré le guide : thème sombre par défaut.
+
 ## Ajouter une réalisation
 
 - **Une affiche ou un visuel** : copier un bloc `<article class="feature">` dans la section `#affiches` d'`index.html`, puis changer l'image et le texte. Ajouter `feature-reverse` à la classe pour placer l'image à droite.
