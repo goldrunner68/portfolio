@@ -1,0 +1,182 @@
+/* Styles propres à la page d'accueil (les autres pages n'utilisent que style.css) */
+.variants-large button { width: 118px; }
+@media (max-width: 720px) { .variants-large { flex-wrap: wrap; } }
+.anciens { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2rem 1.5rem; }
+.anciens figure { grid-column: span 2; min-width: 0; }
+.anciens .large { grid-column: span 3; }
+.anciens a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--border); }
+.anciens img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.anciens .large img { aspect-ratio: 3 / 2; }
+.anciens .borne img { object-position: 28% 50%; }
+.anciens .gourde img { object-position: 78% 50%; }
+.anciens .objet img { object-fit: contain; padding: 1.25rem; background: radial-gradient(circle at 50% 40%, #4a4f5c, #1c1e24 80%); }
+.anciens figcaption { color: var(--muted); font-size: .92rem; margin-top: .65rem; }
+.anciens figcaption strong { display: block; color: var(--text); }
+@media (max-width: 720px) { .anciens { gap: 1.5rem 1rem; } .anciens figure, .anciens .large { grid-column: 1 / -1; } .anciens .borne, .anciens .gourde { grid-column: span 3; } }
+
+/* Accueil : avatar qui salue */
+.hero-salut { padding-bottom: 0; align-items: stretch; gap: 1rem; }
+.hero-salut .hero-text { flex: 1 1 0; min-width: 0; align-self: center; padding-bottom: 4rem; }
+.hero-salut h1 { font-size: clamp(3.25rem, 9.5vw, 6.5rem); line-height: .95; }
+.hero-salut h1 span { display: block; color: var(--accent); }
+.avatar-salut { order: 2; position: relative; flex: 0 0 min(50%, 540px); align-self: end; }
+.avatar-salut::before { content: ""; position: absolute; inset: 4% -4% 0; background: radial-gradient(closest-side at 58% 55%, color-mix(in srgb, var(--accent) 60%, transparent), transparent); }
+.avatar-salut canvas { position: relative; display: block; width: 100%; aspect-ratio: 1120 / 960; }
+.bulle { position: absolute; left: 9%; top: 4%; padding: .35rem .9rem; border-radius: 999px 999px 999px 4px; background: #fff; color: #1d1d1f; font-weight: 700; font-size: .9rem; rotate: -5deg; opacity: 0; scale: .6; transform-origin: 0 100%; transition: opacity .2s, scale .25s; }
+.bulle.visible { opacity: 1; scale: 1; }
+.avatar-salut button { position: absolute; right: 0; bottom: .75rem; width: 5.5rem; padding: .25rem 0; font: 600 .8rem var(--font); color: var(--text); background: color-mix(in srgb, var(--bg) 75%, transparent); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .bulle { transition: none; } }
+@media (max-width: 720px) {
+  .hero-salut { padding-top: 2.5rem; }
+  .hero-salut .hero-text { flex: none; width: 100%; padding-bottom: 0; }
+  .hero-salut .hero-note { margin-bottom: 1.75rem; }
+  .avatar-salut { flex: none; width: min(100%, 420px); align-self: center; }
+}
+[data-theme="light"] .bulle { background: var(--accent); color: var(--accent-contrast); }
+[data-theme="light"] .avatar-salut::before { display: none; }
+
+/* Ordinateur : un écran par projet, on passe de l'un à l'autre de gauche à droite.
+   Téléphone, tablette ou petite fenêtre : page verticale normale. */
+.panneaux, .fleche, .galerie { display: none; }
+.ecran + .ecran { margin-top: 4rem; }
+.ecran-galerie + .ecran { margin-top: 0; }
+.ecran .feature-showcase { margin-bottom: 0; }
+.ecran > :is(.wide-figure, .compare-block, .logos, .timeline-grid, .atelier):first-child { margin-top: 0; }
+@media (min-width: 1081px) and (min-height: 560px) {
+  /* --suivi : hauteur du suivi des sections ; --barres : tout ce qui entoure les écrans (menu, suivi, bas de page) */
+  :root { --suivi: clamp(48px, 9dvh - 12px, 110px); --barres: calc(65px + var(--suivi) + 34px); }
+  body { height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); overflow: hidden; }
+  main { --h: calc(100dvh - var(--barres)); display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+  main > section.container { flex: 0 0 auto; width: auto; max-width: none; height: 100%; margin: 0; padding: 0; border: 0; }
+  main > .decoupe { display: flex; }
+  main > section.container:not(.decoupe), .ecran {
+    flex: 0 0 100vw; width: 100vw; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always;
+    padding: 1.5rem max(6.5rem, (100vw - 1180px) / 2); overflow: hidden auto; overscroll-behavior: contain; align-content: safe center; scrollbar-width: thin;
+  }
+  .ecran:focus, main > section:focus { outline: none; }
+  .ecran + .ecran { margin-top: 0; }
+  main > section.reveal { transform: none; }
+  main > .decoupe.reveal { opacity: 1; }
+
+  /* Accueil et contact */
+  main > section.hero-salut { padding-bottom: 0; gap: 2rem; overflow: hidden; }
+  .hero-salut .hero-text { padding-bottom: 0; }
+  .hero-salut h1 { font-size: clamp(3.75rem, min(8.6vw, 17vh), 9rem); }
+  .avatar-salut { flex-basis: min(54%, 88vh, 760px); }
+  .bulle { font-size: 1.1rem; }
+  .contact { font-size: 1.15rem; }
+  .contact .section-title { font-size: clamp(3rem, 7vw, 6rem); line-height: 1; }
+
+  /* Chaque contenu est dimensionné d'après la hauteur de l'écran */
+  .section-title { margin-bottom: 1.25rem; }
+  .section-intro { max-width: 110ch; margin: -.5rem 0 1.25rem; }
+  .ecran .feature, #projets .feature { grid-template-columns: auto minmax(0, 1fr); }
+  .ecran .feature-reverse { grid-template-columns: minmax(0, 1fr) auto; }
+  .ecran .feature-media, #projets .feature-media.browser-frame { width: min(420px, (var(--h) - 60px) * .69); }
+  .ecran .feature-media.browser-frame { width: min(600px, 46vw); }
+  #g-indiana .feature-media, #g-joke .feature-media, #g-suzie .feature-media { width: min(460px, (var(--h) - 70px) * .7); }
+  #g-vinaigrette .feature-media { width: min(560px, 44vw); }
+  #impression-3d .feature-stage { width: min(400px, (var(--h) - 200px) * .8); }
+  #impression-3d .feature-body > p:not(.eyebrow) { font-size: .95rem; margin-bottom: .7rem; max-width: 72ch; }
+  #impression-3d .feature-body h3, #piece-virtuelle h3 { margin-bottom: .6rem; }
+  #impression-3d .card-img { aspect-ratio: auto; height: clamp(170px, var(--h) - 400px, 340px); }
+  .ecran .anciens figure { justify-self: center; }
+  .ecran .anciens img { width: auto; max-width: 100%; height: clamp(220px, var(--h) - 160px, 560px); }
+  .ecran:has(.section-title) .anciens img, .ecran:has(.credits) .anciens img { height: auto; width: min(100%, (var(--h) - 235px) * 1.5); }
+  .ecran .wide-figure a { width: min(100%, (var(--h) - 190px) * 1.776); margin-inline: auto; }
+  .ecran .compare { width: min(100%, (var(--h) - 325px) * 1.778); margin-inline: auto; }
+  .ecran .compare-block .tags { margin-top: .9rem; }
+  .ecran .credits { margin-top: .75rem; }
+  .ecran .logos-head > p:not(.eyebrow) { max-width: 100ch; margin-bottom: 1.25rem; }
+  .ecran .logos-head h3 { margin-bottom: .6rem; }
+  .ecran .logos-grid { grid-template-columns: repeat(3, min(30%, var(--h) - 350px)); justify-content: center; gap: 2rem; }
+  .galerie { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.25rem; }
+  .galerie a { display: block; color: var(--muted); text-decoration: none; font-size: .85rem; font-weight: 600; text-align: center; }
+  .galerie img { display: block; height: min(280px, (var(--h) - 215px) / 2); width: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--border); transition: transform .2s, box-shadow .2s; }
+  .galerie span { display: block; margin-top: .4rem; }
+  .galerie a:hover { color: var(--text); }
+  .galerie a:hover img { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--accent); }
+  #apropos .atelier-grid { max-width: 1100px; margin-inline: auto; }
+  #apropos .about { font-size: 1.15rem; }
+  #apropos .timeline > li { padding-bottom: .8rem; }
+  #apropos .timeline ul { font-size: .87rem; margin-top: .2rem; }
+  #apropos .timeline + .timeline-title { margin-top: 1.5rem; }
+  #apropos .timeline-title { margin-bottom: .8rem; }
+  #videos .video { width: clamp(150px, (100dvh - var(--barres) - 388px) * .5625, 340px); }
+  main > section.container#videos, main > section.container#projets { padding-block: 1rem; }
+  #videos .credits { margin-top: .75rem; }
+  #livre .book-stage { padding-block: 1rem; }
+  #livre .book-page { max-width: max(320px, (100dvh - var(--barres) - 388px) * 1.414); margin-inline: auto; }
+  #livre .book-caption { margin: .6rem 0; }
+  #livre .book-thumbs li { flex-basis: 84px; }
+
+  /* Flèches rondes, de chaque côté de l'écran */
+  .fleche {
+    display: grid; place-items: center; position: fixed; z-index: 20; top: calc(64px + (100dvh - var(--barres)) / 2); translate: 0 -50%;
+    width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 2px solid var(--accent); cursor: pointer;
+    background: var(--bg); color: var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.2); transition: background .2s, color .2s, scale .2s, opacity .2s;
+  }
+  .fleche svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+  .fleche:hover { background: var(--accent); color: var(--accent-contrast); scale: 1.08; }
+  .fleche:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .fleche:disabled { opacity: 0; visibility: hidden; }
+  .fleche-prec { left: 1.5rem; }
+  .fleche-suiv { right: 1.5rem; }
+
+  .nav-links a[aria-current] { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: .5rem; }
+  /* Suivi des sections : au centre, juste au-dessus du bas de page */
+  .panneaux { display: flex; flex-wrap: wrap; place-content: center; width: 594px; height: var(--suivi); margin: 0 auto; }
+  .panneaux button { cursor: pointer; background: none; border: 0; padding: 0; }
+  .panneaux .titre { flex: 0 0 100%; text-align: center; font-size: 1.05rem; line-height: 1.3; font-weight: 700; color: var(--text); white-space: pre; font-variant-numeric: tabular-nums; }
+  .panneaux .point { width: 54px; height: 24px; display: grid; place-items: center; }
+  .panneaux .point::before { content: ""; width: 46px; height: 8px; border-radius: 4px; background: var(--muted); opacity: .45; transition: opacity .2s, background .2s; }
+  .panneaux .point:hover::before { opacity: 1; }
+  .panneaux .point:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
+  .panneaux .point[aria-current]::before { background: var(--accent); opacity: 1; }
+  .site-footer { display: grid; place-items: center start; height: 34px; padding: 0 1.5rem; font-size: .75rem; }
+}
+@media (min-width: 1081px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) { main { scroll-behavior: smooth; } }
+/* Petits écrans d'ordinateur portable : tout le contenu est un peu réduit */
+@media (min-width: 1081px) and (min-height: 560px) and (max-height: 720px) {
+  main > section.container:not(.decoupe):not(.hero-salut), .ecran { zoom: .84; flex-basis: calc(100vw / .84); width: calc(100vw / .84); padding-block: 1rem; }
+  .hero-salut .tagline { font-size: 1.05rem; }
+  .hero-salut h1 { font-size: 5.25rem; }
+  .hero-salut .hero-actions { margin-top: 0; }
+}
+/* Accueil : le nom remplit sa colonne, la tête arrive à la hauteur du nom, le buste repose sur la barre du bas */
+@media (min-width: 1081px) and (min-height: 560px) {
+  main > section.container.hero-salut:not(.decoupe) { padding: 0 max(6.5rem, (100vw - 1400px) / 2); gap: 1.5rem; --l: min(100vw - 13rem, 1400px); --a: min(var(--l) * .55, (100dvh - var(--barres)) * 1.06); justify-content: center; }
+  .hero-salut .hero-text { flex: 0 1 calc(var(--l) * .43); container-type: inline-size; padding-bottom: 0; }
+  .hero-salut h1 { font-size: min(31cqi, 21vh); line-height: .92; margin-left: -.05em; }
+  .hero-salut .tagline { max-width: none; font-size: clamp(1.05rem, 4.1cqi, 1.5rem); margin-block: 1.1rem; }
+  .hero-salut .avatar-salut { flex: 0 0 var(--a); }
+}
+@media (min-width: 1081px) and (min-height: 560px) { .hero-salut .hero-note { margin-bottom: 2rem; } }
+@media (min-width: 1081px) and (min-height: 560px) and (max-height: 720px) {
+  .hero-salut h1 { font-size: min(31cqi, 17vh); }
+  .hero-salut .tagline { font-size: 1.05rem; margin-block: .8rem .6rem; }
+  .hero-salut .hero-note { font-size: .85rem; margin-bottom: 1.25rem; }
+}
+
+/* Cadre de l'avatar : le fond reste derrière lui, le trait passe devant ; tous deux s'effacent vers le haut */
+@media (min-width: 1081px) and (min-height: 560px) {
+  main > section.container.hero-salut:not(.decoupe) {
+    --bord: max(6.5rem, (100vw - 1400px) / 2); --l: min(100vw - 18rem, 1320px); --dispo: calc(100dvh - var(--barres) - 2.5rem); --a: min(var(--l) * .54, var(--dispo) * 1.04);
+    position: relative; padding: 0 calc(var(--bord) + 2.5rem) 1.5rem; gap: 1.5rem; justify-content: space-between;
+  }
+  .hero-salut .avatar-salut { align-self: center; margin-right: 1.5rem; }
+  .hero-salut .avatar-salut canvas { aspect-ratio: auto; height: min(var(--dispo), var(--a) * 1.04); width: 106.4%; border-bottom-right-radius: 28px; }
+  .hero-salut .avatar-salut::before, .hero-salut .avatar-salut::after { content: ""; display: block; position: absolute; inset: 0 -6.4% 0 4.5%; border-radius: 28px; pointer-events: none; }
+  .hero-salut .avatar-salut::before {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+    mask-image: linear-gradient(to top, rgb(0 0 0 / 1.000) 0.0%, rgb(0 0 0 / 0.863) 4.8%, rgb(0 0 0 / 0.733) 9.7%, rgb(0 0 0 / 0.613) 14.5%, rgb(0 0 0 / 0.502) 19.3%, rgb(0 0 0 / 0.400) 24.2%, rgb(0 0 0 / 0.308) 29.0%, rgb(0 0 0 / 0.226) 33.8%, rgb(0 0 0 / 0.154) 38.7%, rgb(0 0 0 / 0.095) 43.5%, rgb(0 0 0 / 0.048) 48.3%, rgb(0 0 0 / 0.015) 53.2%, rgb(0 0 0 / 0.000) 58.0%);
+  }
+  .hero-salut .avatar-salut::after {
+    border: 2px solid var(--accent);
+    mask-image: linear-gradient(to top, rgb(0 0 0 / 1.000) 0.0%, rgb(0 0 0 / 0.893) 4.7%, rgb(0 0 0 / 0.789) 9.3%, rgb(0 0 0 / 0.688) 14.0%, rgb(0 0 0 / 0.590) 18.7%, rgb(0 0 0 / 0.496) 23.3%, rgb(0 0 0 / 0.406) 28.0%, rgb(0 0 0 / 0.320) 32.7%, rgb(0 0 0 / 0.240) 37.3%, rgb(0 0 0 / 0.165) 42.0%, rgb(0 0 0 / 0.097) 46.7%, rgb(0 0 0 / 0.040) 51.3%, rgb(0 0 0 / 0.000) 56.0%);
+  }
+  .hero-salut .avatar-salut button { right: -2%; bottom: 1rem; z-index: 1; }
+  /* Thème clair : cadre neutre, sans violet */
+  [data-theme="light"] .hero-salut .avatar-salut::before { background: rgb(31 30 37 / .09); }
+  [data-theme="light"] .hero-salut .avatar-salut::after { border: 1.5px solid #1f1e25; }
+}

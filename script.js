@@ -97,7 +97,7 @@ if (book) {
   next.addEventListener("click", () => show(current + 1));
   document.addEventListener("keydown", (e) => {
     const r = book.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (r.bottom < 0 || r.top > innerHeight || r.right <= 0 || r.left >= innerWidth || document.querySelector("dialog[open]")) return;
     if (e.key === "ArrowLeft") show(current - 1);
     if (e.key === "ArrowRight") show(current + 1);
   });

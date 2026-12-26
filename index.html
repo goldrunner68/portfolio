@@ -18,6 +18,7 @@
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -26,13 +27,13 @@
       <a href="#accueil" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
       <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
       <ul class="nav-links">
-        <li><a href="#impression-3d">3D</a></li>
-        <li><a href="#videos">Vidéos</a></li>
-        <li><a href="#affiches">Graphisme</a></li>
-        <li><a href="#livre">Livre photo</a></li>
-        <li><a href="#projets">Projets web</a></li>
         <li><a href="crt-overlay.html">Appli TV</a></li>
         <li><a href="4d-pinball.html">Flipper</a></li>
+        <li><a href="#videos">Vidéos</a></li>
+        <li><a href="#impression-3d">3D</a></li>
+        <li><a href="#livre">Livre photo</a></li>
+        <li><a href="#projets">Projets web</a></li>
+        <li><a href="#affiches">Graphisme</a></li>
         <li><a href="#apropos">À propos</a></li>
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -43,22 +44,124 @@
 
   <main>
     <!-- ACCUEIL -->
-    <section id="accueil" class="hero container">
-      <img class="hero-logo" src="images/logo-ampoule.png" alt="Logo personnel : une ampoule basse consommation dessinée au trait, en dégradé jaune, doré et orange" width="197" height="478">
+    <section id="accueil" class="hero hero-salut container">
+      <div class="avatar-salut" data-salut><canvas role="img" aria-label="Avatar dessiné de Kamel LEKCIR qui salue de la main : cheveux blancs bouclés, lunettes et chemise noire"></canvas><span class="bulle" aria-hidden="true">Bienvenue !</span><button type="button">Pause</button></div>
       <div class="hero-text">
       <p class="eyebrow">Bonjour, je suis</p>
-      <h1 id="contenu" tabindex="-1">Kamel LEKCIR</h1>
-      <p class="tagline">Infographiste print &amp; digital — PAO, prépresse et impression numérique. Affiches, identités visuelles, vidéos et objets imprimés en 3D.</p>
+      <h1 id="contenu" tabindex="-1">Kamel <span>LEKCIR</span></h1>
+      <p class="tagline">Infographiste print &amp; digital : PAO, prépresse et impression numérique. Je crée aussi des applis, un jeu, des vidéos animées et des objets imprimés en 3D.</p>
       <p class="hero-note"><span aria-hidden="true">●</span> Expérience en imprimerie sur presses Canon et Konica Minolta — <a href="#apropos">voir mon parcours</a></p>
       <div class="hero-actions">
-        <a href="#impression-3d" class="btn btn-primary">Voir mes réalisations</a>
+        <a href="#applis" class="btn btn-primary">Voir mes réalisations</a>
         <a href="#contact" class="btn btn-ghost">Me contacter</a>
       </div>
       </div>
     </section>
 
+    <!-- APPLIS & JEUX -->
+    <section id="applis" class="section container decoupe">
+      <div class="ecran">
+      <h2 class="section-title">Applis &amp; jeux</h2>
+      <article class="feature feature-reverse">
+        <a class="feature-media browser-frame" href="crt-overlay.html" aria-label="Découvrir Player CRT Overlay">
+          <img src="images/crt-overlay/tv-4-3-annees-80-mini.jpg"
+               srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w"
+               sizes="(max-width: 720px) 90vw, 520px"
+               alt="Player CRT Overlay : l'accueil de Google TV avec le préréglage « TV 4/3 années 80 », image 4/3 dans une TV argentée à haut-parleurs."
+               width="640" height="360" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <p class="eyebrow">Appli Android TV · Test fermé en cours</p>
+          <h3>Player CRT Overlay</h3>
+          <p>Mon appli Android TV : elle transforme la télé en vieux téléviseur cathodique, par-dessus YouTube, Kodi et toutes les autres applis (scanlines, masque de phosphores, cadres de TV), avec un lecteur vidéo à vrai tube bombé.</p>
+          <a class="btn btn-primary" href="crt-overlay.html">Découvrir l'appli et devenir testeur</a>
+          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>OpenGL ES</li><li>Android TV</li></ul>
+        </div>
+      </article>
+      </div>
+
+      <div class="ecran">
+      <article class="feature">
+        <a class="feature-media browser-frame" href="4d-pinball.html" aria-label="Découvrir 4D Pinball">
+          <img src="images/4d-pinball/accueil.webp" alt="4D Pinball : la table Galaxie vue de biais, avec sa fusée et ses bumpers allumés." width="1024" height="424" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <p class="eyebrow">Jeu Android · Version test disponible</p>
+          <h3>4D Pinball</h3>
+          <p>Un flipper 3D où l'écran devient la vitre de la machine : penchez le téléphone, et la table prend du relief. <strong>La table Galaxie est jouable gratuitement en version test</strong>, et la version complète comptera six tables.</p>
+          <a class="btn btn-primary" href="4d-pinball.html">Découvrir le jeu et l'essayer</a>
+        </div>
+      </article>
+      </div>
+
+      <div class="ecran">
+      <article class="feature feature-reverse" id="piece-virtuelle" data-variants>
+        <a class="feature-media browser-frame" href="images/projets/piece-salon.webp" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+          <img src="images/projets/piece-salon.webp" srcset="images/projets/piece-salon.webp" alt="Le personnage dessiné de Kamel devant un salon en 3D : fenêtre, canapé et bibliothèque, en pleine journée." width="960" height="540" loading="lazy" data-variant-img>
+        </a>
+        <div class="feature-body">
+          <p class="eyebrow">Appli Windows · Projet personnel</p>
+          <h3>Pièce virtuelle</h3>
+          <p>Une webcam qui change de décor : le fond est remplacé en direct par une pièce en 3D, dessinée avec la même perspective que la vraie caméra.</p>
+          <p>Je peux aussi laisser ma place à <strong>mon avatar</strong>, un personnage dessiné à plat d'après mes photos. Il suit ma tête, mes yeux, ma bouche et mes mains. Tout est calculé sur mon PC : aucune image n'est envoyée sur Internet.</p>
+          <div class="variants variants-large" role="group" aria-label="Décors">
+            <button aria-pressed="true" data-src="images/projets/piece-salon.webp" data-srcset="images/projets/piece-salon.webp" data-full="images/projets/piece-salon.webp" data-alt="Le personnage dessiné de Kamel devant un salon en 3D : fenêtre, canapé et bibliothèque, en pleine journée.">
+              <img src="images/projets/piece-salon.webp" alt="" width="960" height="540" loading="lazy">
+              <span>Salon</span>
+            </button>
+            <button aria-pressed="false" data-src="images/projets/piece-ville.webp" data-srcset="images/projets/piece-ville.webp" data-full="images/projets/piece-ville.webp" data-alt="Le même personnage dans un salon en ville, la nuit.">
+              <img src="images/projets/piece-ville.webp" alt="" width="960" height="540" loading="lazy">
+              <span>La nuit</span>
+            </button>
+            <button aria-pressed="false" data-src="images/projets/piece-jardin.webp" data-srcset="images/projets/piece-jardin.webp" data-full="images/projets/piece-jardin.webp" data-alt="Le personnage qui parle dans un salon donnant sur un jardin, au coucher du soleil.">
+              <img src="images/projets/piece-jardin.webp" alt="" width="960" height="540" loading="lazy">
+              <span>Au coucher</span>
+            </button>
+            <button aria-pressed="false" data-src="images/projets/piece-vide.webp" data-srcset="images/projets/piece-vide.webp" data-full="images/projets/piece-vide.webp" data-alt="Le salon en 3D vide, sans personne.">
+              <img src="images/projets/piece-vide.webp" alt="" width="960" height="540" loading="lazy">
+              <span>Décor seul</span>
+            </button>
+          </div>
+          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>JavaScript</li><li>Python</li><li>MediaPipe</li></ul>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- VIDÉOS -->
+    <section id="videos" class="section container">
+      <h2 class="section-title">Vidéos</h2>
+      <p class="section-intro">De petites histoires animées en flat design, au format vertical, réalisées avec l'aide de Claude (IA) et publiées sur ma chaîne YouTube. Et la bande-annonce de mon jeu Android, 4D Pinball.</p>
+
+      <div class="videos">
+        <figure class="video">
+          <button class="video-frame" data-youtube="Aopsh6P9Se8" aria-label="Lire la vidéo : Soirée humour à Strasbourg avec Houria les yeux verts">
+            <img src="https://i.ytimg.com/vi/Aopsh6P9Se8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <figcaption><strong>Soirée humour à Strasbourg avec Houria les yeux verts</strong> Petite histoire animée en flat design.</figcaption>
+        </figure>
+        <figure class="video">
+          <button class="video-frame" data-youtube="gg8sOaEjfvs" aria-label="Lire la vidéo : La balade à vélo le long du Rhin, rencontre avec un héron">
+            <img src="https://i.ytimg.com/vi/gg8sOaEjfvs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <figcaption><strong>La balade à vélo le long du Rhin</strong> Rencontre avec un héron, en flat design.</figcaption>
+        </figure>
+        <figure class="video">
+          <button class="video-frame" data-youtube="CU0bR6XWr9c" aria-label="Lire la vidéo : 4D Pinball, jeu de flipper 3D pour Android">
+            <img src="images/videos/4d-pinball.jpg" alt="" loading="lazy" width="675" height="1200">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <figcaption><strong>4D Pinball</strong> Jeu de flipper 3D gratuit pour Android, en test fermé : l'écran devient la vitre du flipper. <a href="4d-pinball.html">Essayer la version test</a></figcaption>
+        </figure>
+      </div>
+      <p class="credits">La vidéo ne se charge depuis YouTube qu'au clic. <a href="https://www.youtube.com/@kml-lek" target="_blank" rel="noopener">Voir la chaîne YouTube ↗</a> · <a href="https://www.youtube.com/@mbdg.dev.player.crt.overlay" target="_blank" rel="noopener">Voir la chaîne Mbdg ↗</a></p>
+    </section>
+
     <!-- IMPRESSION 3D -->
-    <section id="impression-3d" class="section container">
+    <section id="impression-3d" class="section container decoupe">
+      <div class="ecran">
       <h2 class="section-title">Impression 3D</h2>
       <p class="section-intro">Des objets utiles du quotidien, modélisés sur FreeCAD puis imprimés en 3D : une pièce de rechange conçue de A à Z, et des modèles partagés gratuitement sur MakerWorld, la plateforme de Bambu Lab.</p>
       <article class="feature feature-showcase" data-variants>
@@ -110,7 +213,9 @@
           <ul class="tags"><li>FreeCAD</li><li>Rétro-conception</li><li>Relevé de cotes</li><li>Bambu Studio</li><li>Impression 3D</li></ul>
         </div>
       </article>
+      </div>
 
+      <div class="ecran">
       <div class="projects">
         <article class="card">
           <a class="card-img" href="https://makerworld.com/fr/models/2662258-pigeons-repulse-reactor-360" target="_blank" rel="noopener">
@@ -149,191 +254,7 @@
         </article>
       </div>
       <p class="credits"><a href="https://makerworld.com/fr/@user_2615144218/upload" target="_blank" rel="noopener">Voir tous mes modèles sur MakerWorld ↗</a></p>
-    </section>
-
-    <!-- VIDÉOS -->
-    <section id="videos" class="section container">
-      <h2 class="section-title">Vidéos</h2>
-      <p class="section-intro">De petites histoires animées en flat design, au format vertical, réalisées avec l'aide de Claude (IA) et publiées sur ma chaîne YouTube. Et la bande-annonce de mon jeu Android, 4D Pinball.</p>
-
-      <div class="videos">
-        <figure class="video">
-          <button class="video-frame" data-youtube="Aopsh6P9Se8" aria-label="Lire la vidéo : Soirée humour à Strasbourg avec Houria les yeux verts">
-            <img src="https://i.ytimg.com/vi/Aopsh6P9Se8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <figcaption><strong>Soirée humour à Strasbourg avec Houria les yeux verts</strong> Petite histoire animée en flat design.</figcaption>
-        </figure>
-        <figure class="video">
-          <button class="video-frame" data-youtube="gg8sOaEjfvs" aria-label="Lire la vidéo : La balade à vélo le long du Rhin, rencontre avec un héron">
-            <img src="https://i.ytimg.com/vi/gg8sOaEjfvs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <figcaption><strong>La balade à vélo le long du Rhin</strong> Rencontre avec un héron, en flat design.</figcaption>
-        </figure>
-        <figure class="video">
-          <button class="video-frame" data-youtube="CU0bR6XWr9c" aria-label="Lire la vidéo : 4D Pinball, jeu de flipper 3D pour Android">
-            <img src="images/videos/4d-pinball.jpg" alt="" loading="lazy" width="675" height="1200">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <figcaption><strong>4D Pinball</strong> Jeu de flipper 3D gratuit pour Android, en test fermé : l'écran devient la vitre du flipper. <a href="4d-pinball.html">Essayer la version test</a></figcaption>
-        </figure>
       </div>
-      <p class="credits">La vidéo ne se charge depuis YouTube qu'au clic. <a href="https://www.youtube.com/@kml-lek" target="_blank" rel="noopener">Voir la chaîne YouTube ↗</a> · <a href="https://www.youtube.com/@mbdg.dev.player.crt.overlay" target="_blank" rel="noopener">Voir la chaîne Mbdg ↗</a></p>
-    </section>
-
-    <!-- AFFICHES -->
-    <section id="affiches" class="section container">
-      <h2 class="section-title">Graphisme &amp; illustrations</h2>
-
-      <article class="feature" data-variants>
-        <a class="feature-media" href="images/affiches/indiana-jones-monde-perdu.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand" data-variant-link>
-          <img src="images/affiches/indiana-jones-monde-perdu-mini.jpg"
-               srcset="images/affiches/indiana-jones-monde-perdu-mini.jpg 495w, images/affiches/indiana-jones-monde-perdu.jpg 989w"
-               sizes="(max-width: 720px) 90vw, 420px"
-               alt="Affiche pulp « Indiana Jones et le monde perdu » : l'aventurier au fouet et une jeune femme sur un sentier de jungle, entourés d'un dinosaure, d'une plante carnivore géante, d'un prêtre fantôme et d'un serpent."
-               width="495" height="700" loading="lazy" data-variant-img>
-        </a>
-        <div class="feature-body">
-          <p class="eyebrow">Fan art · Photomontage</p>
-          <h3>Indiana Jones et le monde perdu</h3>
-          <p>Une affiche imaginaire composée à partir de photos de figurines, retravaillées et assemblées pour retrouver l'esprit des affiches de films d'aventure des années 70 et des magazines pulp et de bande dessinée d'autrefois.</p>
-          <p>J'ai ensuite imaginé que le jeu vidéo était vraiment sorti sur Super Nintendo… et qu'à côté de sa boîte, on retrouvait dans un vide-grenier la vieille bande dessinée tirée de l'aventure, usée et abîmée par le temps.</p>
-          <div class="variants" role="group" aria-label="Versions de l'affiche">
-            <button aria-pressed="true"
-                    data-src="images/affiches/indiana-jones-monde-perdu-mini.jpg"
-                    data-srcset="images/affiches/indiana-jones-monde-perdu-mini.jpg 495w, images/affiches/indiana-jones-monde-perdu.jpg 989w"
-                    data-full="images/affiches/indiana-jones-monde-perdu.jpg"
-                    data-alt="Affiche pulp « Indiana Jones et le monde perdu » : l'aventurier au fouet et une jeune femme sur un sentier de jungle, entourés d'un dinosaure, d'une plante carnivore géante, d'un prêtre fantôme et d'un serpent.">
-              <img src="images/affiches/indiana-jones-monde-perdu-mini.jpg" alt="" width="495" height="700" loading="lazy">
-              <span>Affiche</span>
-            </button>
-            <button aria-pressed="false"
-                    data-src="images/affiches/indiana-jones-comic-mini.jpg"
-                    data-srcset="images/affiches/indiana-jones-comic-mini.jpg 495w, images/affiches/indiana-jones-comic.jpg 989w"
-                    data-full="images/affiches/indiana-jones-comic.jpg"
-                    data-alt="Version bande dessinée usée : la même scène de jungle sur une couverture aux couleurs plus contrastées, papier froissé, coins abîmés et toiles d'araignée.">
-              <img src="images/affiches/indiana-jones-comic-mini.jpg" alt="" width="495" height="700" loading="lazy">
-              <span>BD usée</span>
-            </button>
-          </div>
-          <ul class="tags"><li>Photomontage</li><li>Retouche</li><li>Figurines</li><li>Style pulp / rétro</li></ul>
-        </div>
-      </article>
-
-      <figure class="wide-figure">
-        <a href="images/affiches/indiana-jones-snes.jpg" target="_blank" rel="noopener">
-          <img src="images/affiches/indiana-jones-snes-mini.jpg"
-               srcset="images/affiches/indiana-jones-snes-mini.jpg 840w, images/affiches/indiana-jones-snes.jpg 1500w"
-               sizes="(max-width: 1040px) 95vw, 1040px"
-               alt="Jaquette de jeu Super Nintendo imaginaire « Indiana Jones et le monde perdu » : scène de jungle panoramique avec l'aventurier, le dinosaure, la plante carnivore, le prêtre fantôme et la jeune femme, bandeau rouge Super Nintendo à droite."
-               width="840" height="473" loading="lazy">
-        </a>
-        <figcaption><strong>Version jaquette de jeu Super Nintendo.</strong> La même aventure recomposée en format panoramique, comme la boîte d'un jeu des années 90 qui n'a jamais existé.</figcaption>
-      </figure>
-      <p class="credits">Créations personnelles non officielles (fan art), sans but commercial. Indiana Jones, Nintendo, Super Nintendo et Lucasfilm Games appartiennent à leurs propriétaires respectifs.</p>
-
-      <article class="feature feature-reverse feature-portrait">
-        <a class="feature-media" href="images/affiches/the-joke.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand">
-          <img src="images/affiches/the-joke-mini.jpg"
-               srcset="images/affiches/the-joke-mini.jpg 491w, images/affiches/the-joke.jpg 981w"
-               sizes="(max-width: 720px) 90vw, 420px"
-               alt="Affiche de film parodique « The Joke » : le Joker tient une carte à jouer au-dessus d'une ville embrumée sous un ciel orange ; devant lui, trois cartes texturées montrent des super-héros, au-dessus d'un grand titre violet éclaboussé de rouge."
-               width="491" height="700" loading="lazy">
-        </a>
-        <div class="feature-body">
-          <p class="eyebrow">Photomontage · Exercice de formation</p>
-          <h3>The Joke — affiche de cinéma</h3>
-          <p>Un exercice de formation : créer une affiche de film de A à Z. Le Joker distribue les cartes, et chaque carte devient le portrait d'un personnage, au-dessus d'une ville noyée dans la brume.</p>
-          <p>Tout est retravaillé sous Photoshop : étalonnage et ambiance orangée, textures papier des cartes, effet déchiré, relief et éclaboussure du titre, intégration des personnages et composition du bloc de crédits façon affiche hollywoodienne.</p>
-          <ul class="tags"><li>Photoshop</li><li>Photomontage</li><li>Colorimétrie</li><li>Textures &amp; effets</li></ul>
-          <p class="credits">Affiche parodique réalisée dans un cadre pédagogique : film, citations de presse et crédits sont fictifs. Les personnages, photos et logos appartiennent à leurs propriétaires respectifs.</p>
-        </div>
-      </article>
-
-      <article class="feature">
-        <a class="feature-media" href="images/affiches/suzie-et-les-suzettes.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand">
-          <img src="images/affiches/suzie-et-les-suzettes-mini.jpg"
-               srcset="images/affiches/suzie-et-les-suzettes-mini.jpg 493w, images/affiches/suzie-et-les-suzettes.jpg 985w"
-               sizes="(max-width: 720px) 90vw, 420px"
-               alt="Affiche en flat design « Superhéroïnes Suzie et les Suzettes » : trois chanteuses masquées vêtues d'un grand S jaune sur scène, sous les projecteurs, devant une foule en silhouette et des petits monstres volants."
-               width="493" height="700" loading="lazy">
-        </a>
-        <div class="feature-body">
-          <p class="eyebrow">Flat design · Exercice de formation</p>
-          <h3>Superhéroïnes : Suzie et les Suzettes</h3>
-          <p>Un exercice de ma formation en infographie : à partir d'un simple titre imposé, imaginer une affiche entièrement en flat design.</p>
-          <p>J'en ai fait un trio de superhéroïnes devenues chanteuses : masques, grand « S » jaune en guise d'emblème, projecteurs et foule en silhouette, avec une accroche qui raconte l'histoire : « Après avoir sauvé la planète, vont-elles pouvoir accomplir leur rêve ? »</p>
-          <ul class="tags"><li>Illustrator</li><li>Flat design</li><li>Illustration vectorielle</li><li>Typographie</li></ul>
-          <p class="credits">Exercice pédagogique non officiel. Le logo Disney+ appartient à son propriétaire.</p>
-        </div>
-      </article>
-
-      <article class="compare-block">
-        <div class="logos-head">
-          <p class="eyebrow">Retouche · Exercice de formation</p>
-          <h3>Armani « Attitude » — publicité revisitée</h3>
-          <p>À partir d'une publicité Giorgio Armani, j'ai remplacé le mannequin d'origine par un portrait de l'acteur Richard Roundtree, retouché sous Photoshop : passage en noir &amp; blanc, contraste, grain et intégration dans la mise en page d'origine. Faites glisser le curseur pour comparer.</p>
-        </div>
-        <div class="compare" style="--pos: 30%">
-          <img src="images/affiches/attitude-revisite.jpg" alt="Version revisitée : portrait en noir et blanc de Richard Roundtree à gauche, flacon de parfum Attitude à droite." width="1600" height="900" loading="lazy">
-          <div class="compare-before">
-            <img src="images/affiches/attitude-original.jpg" alt="Publicité d'origine : profil d'un mannequin en noir et blanc, le poing contre les lèvres, à côté du flacon Attitude." width="1600" height="900" loading="lazy">
-          </div>
-          <span class="compare-label compare-label-before">Original</span>
-          <span class="compare-label compare-label-after">Revisité</span>
-          <span class="compare-handle" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="30" aria-label="Comparer la publicité d'origine et la version revisitée">
-        </div>
-        <ul class="tags"><li>Photoshop</li><li>Retouche portrait</li><li>Noir &amp; blanc</li><li>Intégration</li></ul>
-        <p class="credits">Exercice pédagogique non officiel, sans lien avec la marque. La publicité d'origine, le logo Giorgio Armani et la photo de Richard Roundtree appartiennent à leurs propriétaires respectifs.</p>
-      </article>
-
-      <article class="feature feature-reverse">
-        <a class="feature-media" href="images/affiches/etiquette-vinaigrette.jpg" target="_blank" rel="noopener" aria-label="Voir l'étiquette en grand">
-          <img src="images/affiches/etiquette-vinaigrette-mini.jpg"
-               srcset="images/affiches/etiquette-vinaigrette-mini.jpg 840w, images/affiches/etiquette-vinaigrette.jpg 1800w"
-               sizes="(max-width: 720px) 90vw, 520px"
-               alt="Étiquette « Vinaigrette – Maître artisan » : portrait souriant dans un médaillon vert, titre en arc doré, branches d'olivier de chaque côté sur fond noir, mention « Huile d'olive algérienne de Skikda »."
-               width="840" height="700" loading="lazy">
-        </a>
-        <div class="feature-body">
-          <p class="eyebrow">Packaging · Étiquette</p>
-          <h3>Vinaigrette « Maître artisan »</h3>
-          <p>Une étiquette pour une vinaigrette à l'huile d'olive algérienne de Skikda. Le portrait de l'artisan, placé dans un médaillon sous un titre en arc, donne au produit un côté fait maison et personnel.</p>
-          <p>Fond noir, filets dorés et branches d'olivier encadrent la composition pour un rendu à la fois chaleureux et haut de gamme.</p>
-          <ul class="tags"><li>Packaging</li><li>Photoshop</li><li>Détourage</li><li>Typographie</li></ul>
-        </div>
-      </article>
-
-      <article class="logos">
-        <div class="logos-head">
-          <p class="eyebrow">Identité visuelle · Exercice de formation</p>
-          <h3>Nautilus Club — trois pistes de logo</h3>
-          <p>Le sujet était imposé : un club de plongée nommé « Nautilus Club ». La conception graphique est entièrement personnelle. Trois directions différentes, de la plus colorée à la plus graphique, pour explorer l'univers sous-marin.</p>
-        </div>
-        <div class="logos-grid">
-          <figure>
-            <a href="images/affiches/nautilus-retro.jpg" target="_blank" rel="noopener">
-              <img src="images/affiches/nautilus-retro.jpg" alt="Logo Nautilus Club : plongeur en silhouette blanche dans un cercle à bandes horizontales bleu clair, bleu roi et bleu nuit, titre en arc au-dessus." width="344" height="380" loading="lazy">
-            </a>
-            <figcaption><strong>Rétro</strong> Cercle à bandes dans des dégradés de bleus, titre en arc.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/affiches/nautilus-badge.jpg" target="_blank" rel="noopener">
-              <img src="images/affiches/nautilus-badge.jpg" alt="Logo Nautilus Club : écusson hexagonal noir et blanc avec un masque de plongée, des poissons, des coraux et le nom en lettres détourées." width="555" height="768" loading="lazy">
-            </a>
-            <figcaption><strong>Écusson</strong> Badge hexagonal monochrome : masque, poissons et coraux.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/affiches/nautilus-flat.jpg" target="_blank" rel="noopener">
-              <img src="images/affiches/nautilus-flat.jpg" alt="Logo Nautilus Club : plongeur et gros poisson en silhouettes gris anthracite dans un cercle bleu canard, soleil orange au-dessus de la ligne d'eau." width="592" height="714" loading="lazy">
-            </a>
-            <figcaption><strong>Flat</strong> Silhouettes, ligne d'eau et soleil orange en aplats.</figcaption>
-          </figure>
-        </div>
-        <ul class="tags"><li>Illustrator</li><li>Logo</li><li>Vectoriel</li><li>Déclinaisons</li></ul>
-      </article>
     </section>
 
     <!-- LIVRE PHOTO -->
@@ -395,48 +316,252 @@
           <p class="credits">Captures d'archive du site tel qu'il a été livré.</p>
         </div>
       </article>
+    </section>
 
-      <article class="feature feature-reverse">
-        <a class="feature-media browser-frame" href="crt-overlay.html" aria-label="Découvrir Player CRT Overlay">
-          <img src="images/crt-overlay/tv-4-3-annees-80-mini.jpg"
-               srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w"
-               sizes="(max-width: 720px) 90vw, 520px"
-               alt="Player CRT Overlay : l'accueil de Google TV avec le préréglage « TV 4/3 années 80 », image 4/3 dans une TV argentée à haut-parleurs."
-               width="640" height="360" loading="lazy">
+    <!-- ANCIENS PROJETS -->
+    <section id="anciens" class="section container decoupe">
+      <div class="ecran">
+      <h2 class="section-title">Anciens projets</h2>
+      <p class="section-intro">D'anciennes créations retrouvées dans mes archives, mises en situation : dans la rue, sur un objet ou dans un livre.</p>
+      <div class="anciens">
+        <figure class="large">
+          <a href="images/anciens/abribus-indiana.webp" target="_blank" rel="noopener" data-lightbox data-caption="Indiana Jones : affiche en abribus"><img src="images/anciens/abribus-indiana.webp" alt="L'affiche « Indiana Jones et le monde perdu » dans un abribus, en pleine rue." width="1100" height="787" loading="lazy"></a>
+          <figcaption><strong>Indiana Jones</strong> Affiche en abribus</figcaption>
+        </figure>
+        <figure class="large">
+          <a href="images/anciens/panneau-joke.webp" target="_blank" rel="noopener" data-lightbox data-caption="The Joke : affiche sur un panneau de rue"><img src="images/anciens/panneau-joke.webp" alt="L'affiche parodique « The Joke » sur un panneau d'affichage, dans une allée ombragée." width="1100" height="825" loading="lazy"></a>
+          <figcaption><strong>The Joke</strong> Affiche sur un panneau de rue</figcaption>
+        </figure>
+      </div>
+      </div>
+
+      <div class="ecran">
+      <div class="anciens">
+        <figure class="objet">
+          <a href="images/anciens/boite-snes.webp" target="_blank" rel="noopener" data-lightbox data-caption="Indiana Jones : boîte de jeu Super Nintendo"><img src="images/anciens/boite-snes.webp" alt="La boîte en 3D du jeu Super Nintendo imaginaire « Indiana Jones et le monde perdu », usée par le temps." width="742" height="1100" loading="lazy"></a>
+          <figcaption><strong>Indiana Jones</strong> Boîte de jeu Super Nintendo</figcaption>
+        </figure>
+        <figure class="borne">
+          <a href="images/anciens/borne-suzie.webp" target="_blank" rel="noopener" data-lightbox data-caption="Suzie et les Suzettes : affiche sur une borne"><img src="images/anciens/borne-suzie.webp" alt="L'affiche « Superhéroïnes Suzie et les Suzettes » sur une borne, dans un hall lumineux." width="1100" height="733" loading="lazy"></a>
+          <figcaption><strong>Suzie et les Suzettes</strong> Affiche sur une borne</figcaption>
+        </figure>
+        <figure class="gourde">
+          <a href="images/anciens/gourde-nautilus.webp" target="_blank" rel="noopener" data-lightbox data-caption="Nautilus Club : logo sur une gourde"><img src="images/anciens/gourde-nautilus.webp" alt="Un homme tend une gourde jaune portant le logo rétro du Nautilus Club." width="450" height="375" loading="lazy"></a>
+          <figcaption><strong>Nautilus Club</strong> Logo sur une gourde</figcaption>
+        </figure>
+      </div>
+      </div>
+
+      <div class="ecran">
+      <div class="anciens">
+        <figure class="large">
+          <a href="images/anciens/livre-nature.webp" target="_blank" rel="noopener" data-lightbox data-caption="Livre photo : double page « Nature Wild »"><img src="images/anciens/livre-nature.webp" alt="Le livre ouvert sur la double page « Nature Wild » : un éléphant et une montagne en noir et blanc." width="1100" height="733" loading="lazy"></a>
+          <figcaption><strong>Livre photo</strong> Double page « Nature Wild »</figcaption>
+        </figure>
+        <figure class="large">
+          <a href="images/anciens/livre-pride.webp" target="_blank" rel="noopener" data-lightbox data-caption="Livre photo : doubles pages « Pride » et « Smile »"><img src="images/anciens/livre-pride.webp" alt="Le livre ouvert sur les pages « Pride » et « Smile » : portraits en noir et blanc." width="1100" height="722" loading="lazy"></a>
+          <figcaption><strong>Livre photo</strong> Doubles pages « Pride » et « Smile »</figcaption>
+        </figure>
+      </div>
+      <p class="credits">Mises en situation de projets personnels et d'exercices de formation, non officiels et sans but commercial. Les marques, personnages et logos appartiennent à leurs propriétaires respectifs.</p>
+      </div>
+    </section>
+
+    <!-- AFFICHES -->
+    <section id="affiches" class="section container decoupe">
+      <div class="ecran ecran-galerie">
+      <h2 class="section-title">Graphisme &amp; illustrations</h2>
+      <ul class="galerie">
+        <li><a href="#g-indiana"><img src="images/affiches/indiana-jones-monde-perdu-mini.jpg" alt="" width="495" height="700" loading="lazy"><span>Indiana Jones</span></a></li>
+        <li><a href="#g-snes"><img src="images/affiches/indiana-jones-snes-mini.jpg" alt="" width="840" height="473" loading="lazy"><span>Jaquette Super Nintendo</span></a></li>
+        <li><a href="#g-joke"><img src="images/affiches/the-joke-mini.jpg" alt="" width="491" height="700" loading="lazy"><span>The Joke</span></a></li>
+        <li><a href="#g-suzie"><img src="images/affiches/suzie-et-les-suzettes-mini.jpg" alt="" width="493" height="700" loading="lazy"><span>Suzie et les Suzettes</span></a></li>
+        <li><a href="#g-armani"><img src="images/affiches/attitude-revisite.jpg" alt="" width="1600" height="900" loading="lazy"><span>Armani « Attitude »</span></a></li>
+        <li><a href="#g-vinaigrette"><img src="images/affiches/etiquette-vinaigrette-mini.jpg" alt="" width="840" height="700" loading="lazy"><span>Vinaigrette</span></a></li>
+        <li><a href="#g-nautilus"><img src="images/affiches/nautilus-retro.jpg" alt="" width="344" height="380" loading="lazy"><span>Nautilus Club</span></a></li>
+      </ul>
+      </div>
+
+      <div class="ecran" id="g-indiana">
+      <article class="feature" data-variants>
+        <a class="feature-media" href="images/affiches/indiana-jones-monde-perdu.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand" data-variant-link>
+          <img src="images/affiches/indiana-jones-monde-perdu-mini.jpg"
+               srcset="images/affiches/indiana-jones-monde-perdu-mini.jpg 495w, images/affiches/indiana-jones-monde-perdu.jpg 989w"
+               sizes="(max-width: 720px) 90vw, 420px"
+               alt="Affiche pulp « Indiana Jones et le monde perdu » : l'aventurier au fouet et une jeune femme sur un sentier de jungle, entourés d'un dinosaure, d'une plante carnivore géante, d'un prêtre fantôme et d'un serpent."
+               width="495" height="700" loading="lazy" data-variant-img>
         </a>
         <div class="feature-body">
-          <p class="eyebrow">Appli Android TV · Test fermé en cours</p>
-          <h3>Player CRT Overlay</h3>
-          <p>Mon appli Android TV : elle transforme la télé en vieux téléviseur cathodique, par-dessus YouTube, Kodi et toutes les autres applis (scanlines, masque de phosphores, cadres de TV), avec un lecteur vidéo à vrai tube bombé.</p>
-          <a class="btn btn-primary" href="crt-overlay.html">Découvrir l'appli et devenir testeur</a>
-          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>OpenGL ES</li><li>Android TV</li></ul>
+          <p class="eyebrow">Fan art · Photomontage</p>
+          <h3>Indiana Jones et le monde perdu</h3>
+          <p>Une affiche imaginaire composée à partir de photos de figurines, retravaillées et assemblées pour retrouver l'esprit des affiches de films d'aventure des années 70 et des magazines pulp et de bande dessinée d'autrefois.</p>
+          <p>J'ai ensuite imaginé que le jeu vidéo était vraiment sorti sur Super Nintendo… et qu'à côté de sa boîte, on retrouvait dans un vide-grenier la vieille bande dessinée tirée de l'aventure, usée et abîmée par le temps.</p>
+          <div class="variants" role="group" aria-label="Versions de l'affiche">
+            <button aria-pressed="true"
+                    data-src="images/affiches/indiana-jones-monde-perdu-mini.jpg"
+                    data-srcset="images/affiches/indiana-jones-monde-perdu-mini.jpg 495w, images/affiches/indiana-jones-monde-perdu.jpg 989w"
+                    data-full="images/affiches/indiana-jones-monde-perdu.jpg"
+                    data-alt="Affiche pulp « Indiana Jones et le monde perdu » : l'aventurier au fouet et une jeune femme sur un sentier de jungle, entourés d'un dinosaure, d'une plante carnivore géante, d'un prêtre fantôme et d'un serpent.">
+              <img src="images/affiches/indiana-jones-monde-perdu-mini.jpg" alt="" width="495" height="700" loading="lazy">
+              <span>Affiche</span>
+            </button>
+            <button aria-pressed="false"
+                    data-src="images/affiches/indiana-jones-comic-mini.jpg"
+                    data-srcset="images/affiches/indiana-jones-comic-mini.jpg 495w, images/affiches/indiana-jones-comic.jpg 989w"
+                    data-full="images/affiches/indiana-jones-comic.jpg"
+                    data-alt="Version bande dessinée usée : la même scène de jungle sur une couverture aux couleurs plus contrastées, papier froissé, coins abîmés et toiles d'araignée.">
+              <img src="images/affiches/indiana-jones-comic-mini.jpg" alt="" width="495" height="700" loading="lazy">
+              <span>BD usée</span>
+            </button>
+          </div>
+          <ul class="tags"><li>Photomontage</li><li>Retouche</li><li>Figurines</li><li>Style pulp / rétro</li></ul>
         </div>
       </article>
+      </div>
 
+      <div class="ecran" id="g-snes">
+      <figure class="wide-figure">
+        <a href="images/affiches/indiana-jones-snes.jpg" target="_blank" rel="noopener">
+          <img src="images/affiches/indiana-jones-snes-mini.jpg"
+               srcset="images/affiches/indiana-jones-snes-mini.jpg 840w, images/affiches/indiana-jones-snes.jpg 1500w"
+               sizes="(max-width: 1040px) 95vw, 1040px"
+               alt="Jaquette de jeu Super Nintendo imaginaire « Indiana Jones et le monde perdu » : scène de jungle panoramique avec l'aventurier, le dinosaure, la plante carnivore, le prêtre fantôme et la jeune femme, bandeau rouge Super Nintendo à droite."
+               width="840" height="473" loading="lazy">
+        </a>
+        <figcaption><strong>Version jaquette de jeu Super Nintendo.</strong> La même aventure recomposée en format panoramique, comme la boîte d'un jeu des années 90 qui n'a jamais existé.</figcaption>
+      </figure>
+      <p class="credits">Créations personnelles non officielles (fan art), sans but commercial. Indiana Jones, Nintendo, Super Nintendo et Lucasfilm Games appartiennent à leurs propriétaires respectifs.</p>
+      </div>
+
+      <div class="ecran" id="g-joke">
+      <article class="feature feature-reverse feature-portrait">
+        <a class="feature-media" href="images/affiches/the-joke.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand">
+          <img src="images/affiches/the-joke-mini.jpg"
+               srcset="images/affiches/the-joke-mini.jpg 491w, images/affiches/the-joke.jpg 981w"
+               sizes="(max-width: 720px) 90vw, 420px"
+               alt="Affiche de film parodique « The Joke » : le Joker tient une carte à jouer au-dessus d'une ville embrumée sous un ciel orange ; devant lui, trois cartes texturées montrent des super-héros, au-dessus d'un grand titre violet éclaboussé de rouge."
+               width="491" height="700" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <p class="eyebrow">Photomontage · Exercice de formation</p>
+          <h3>The Joke — affiche de cinéma</h3>
+          <p>Un exercice de formation : créer une affiche de film de A à Z. Le Joker distribue les cartes, et chaque carte devient le portrait d'un personnage, au-dessus d'une ville noyée dans la brume.</p>
+          <p>Tout est retravaillé sous Photoshop : étalonnage et ambiance orangée, textures papier des cartes, effet déchiré, relief et éclaboussure du titre, intégration des personnages et composition du bloc de crédits façon affiche hollywoodienne.</p>
+          <ul class="tags"><li>Photoshop</li><li>Photomontage</li><li>Colorimétrie</li><li>Textures &amp; effets</li></ul>
+          <p class="credits">Affiche parodique réalisée dans un cadre pédagogique : film, citations de presse et crédits sont fictifs. Les personnages, photos et logos appartiennent à leurs propriétaires respectifs.</p>
+        </div>
+      </article>
+      </div>
+
+      <div class="ecran" id="g-suzie">
       <article class="feature">
-        <a class="feature-media browser-frame" href="4d-pinball.html" aria-label="Découvrir 4D Pinball">
-          <img src="images/4d-pinball/accueil.webp" alt="4D Pinball : la table Galaxie vue de biais, avec sa fusée et ses bumpers allumés." width="1024" height="424" loading="lazy">
+        <a class="feature-media" href="images/affiches/suzie-et-les-suzettes.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand">
+          <img src="images/affiches/suzie-et-les-suzettes-mini.jpg"
+               srcset="images/affiches/suzie-et-les-suzettes-mini.jpg 493w, images/affiches/suzie-et-les-suzettes.jpg 985w"
+               sizes="(max-width: 720px) 90vw, 420px"
+               alt="Affiche en flat design « Superhéroïnes Suzie et les Suzettes » : trois chanteuses masquées vêtues d'un grand S jaune sur scène, sous les projecteurs, devant une foule en silhouette et des petits monstres volants."
+               width="493" height="700" loading="lazy">
         </a>
         <div class="feature-body">
-          <p class="eyebrow">Jeu Android · Version test disponible</p>
-          <h3>4D Pinball</h3>
-          <p>Un flipper 3D où l'écran devient la vitre de la machine : penchez le téléphone, et la table prend du relief. <strong>La table Galaxie est jouable gratuitement en version test</strong>, et la version complète comptera six tables.</p>
-          <a class="btn btn-primary" href="4d-pinball.html">Découvrir le jeu et l'essayer</a>
+          <p class="eyebrow">Flat design · Exercice de formation</p>
+          <h3>Superhéroïnes : Suzie et les Suzettes</h3>
+          <p>Un exercice de ma formation en infographie : à partir d'un simple titre imposé, imaginer une affiche entièrement en flat design.</p>
+          <p>J'en ai fait un trio de superhéroïnes devenues chanteuses : masques, grand « S » jaune en guise d'emblème, projecteurs et foule en silhouette, avec une accroche qui raconte l'histoire : « Après avoir sauvé la planète, vont-elles pouvoir accomplir leur rêve ? »</p>
+          <ul class="tags"><li>Illustrator</li><li>Flat design</li><li>Illustration vectorielle</li><li>Typographie</li></ul>
+          <p class="credits">Exercice pédagogique non officiel. Le logo Disney+ appartient à son propriétaire.</p>
         </div>
       </article>
+      </div>
+
+      <div class="ecran" id="g-armani">
+      <article class="compare-block">
+        <div class="logos-head">
+          <p class="eyebrow">Retouche · Exercice de formation</p>
+          <h3>Armani « Attitude » — publicité revisitée</h3>
+          <p>À partir d'une publicité Giorgio Armani, j'ai remplacé le mannequin d'origine par un portrait de l'acteur Richard Roundtree, retouché sous Photoshop : passage en noir &amp; blanc, contraste, grain et intégration dans la mise en page d'origine. Faites glisser le curseur pour comparer.</p>
+        </div>
+        <div class="compare" style="--pos: 30%">
+          <img src="images/affiches/attitude-revisite.jpg" alt="Version revisitée : portrait en noir et blanc de Richard Roundtree à gauche, flacon de parfum Attitude à droite." width="1600" height="900" loading="lazy">
+          <div class="compare-before">
+            <img src="images/affiches/attitude-original.jpg" alt="Publicité d'origine : profil d'un mannequin en noir et blanc, le poing contre les lèvres, à côté du flacon Attitude." width="1600" height="900" loading="lazy">
+          </div>
+          <span class="compare-label compare-label-before">Original</span>
+          <span class="compare-label compare-label-after">Revisité</span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="30" aria-label="Comparer la publicité d'origine et la version revisitée">
+        </div>
+        <ul class="tags"><li>Photoshop</li><li>Retouche portrait</li><li>Noir &amp; blanc</li><li>Intégration</li></ul>
+        <p class="credits">Exercice pédagogique non officiel, sans lien avec la marque. La publicité d'origine, le logo Giorgio Armani et la photo de Richard Roundtree appartiennent à leurs propriétaires respectifs.</p>
+      </article>
+      </div>
+
+      <div class="ecran" id="g-vinaigrette">
+      <article class="feature feature-reverse">
+        <a class="feature-media" href="images/affiches/etiquette-vinaigrette.jpg" target="_blank" rel="noopener" aria-label="Voir l'étiquette en grand">
+          <img src="images/affiches/etiquette-vinaigrette-mini.jpg"
+               srcset="images/affiches/etiquette-vinaigrette-mini.jpg 840w, images/affiches/etiquette-vinaigrette.jpg 1800w"
+               sizes="(max-width: 720px) 90vw, 520px"
+               alt="Étiquette « Vinaigrette – Maître artisan » : portrait souriant dans un médaillon vert, titre en arc doré, branches d'olivier de chaque côté sur fond noir, mention « Huile d'olive algérienne de Skikda »."
+               width="840" height="700" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <p class="eyebrow">Packaging · Étiquette</p>
+          <h3>Vinaigrette « Maître artisan »</h3>
+          <p>Une étiquette pour une vinaigrette à l'huile d'olive algérienne de Skikda. Le portrait de l'artisan, placé dans un médaillon sous un titre en arc, donne au produit un côté fait maison et personnel.</p>
+          <p>Fond noir, filets dorés et branches d'olivier encadrent la composition pour un rendu à la fois chaleureux et haut de gamme.</p>
+          <ul class="tags"><li>Packaging</li><li>Photoshop</li><li>Détourage</li><li>Typographie</li></ul>
+        </div>
+      </article>
+      </div>
+
+      <div class="ecran" id="g-nautilus">
+      <article class="logos">
+        <div class="logos-head">
+          <p class="eyebrow">Identité visuelle · Exercice de formation</p>
+          <h3>Nautilus Club — trois pistes de logo</h3>
+          <p>Le sujet était imposé : un club de plongée nommé « Nautilus Club ». La conception graphique est entièrement personnelle. Trois directions différentes, de la plus colorée à la plus graphique, pour explorer l'univers sous-marin.</p>
+        </div>
+        <div class="logos-grid">
+          <figure>
+            <a href="images/affiches/nautilus-retro.jpg" target="_blank" rel="noopener">
+              <img src="images/affiches/nautilus-retro.jpg" alt="Logo Nautilus Club : plongeur en silhouette blanche dans un cercle à bandes horizontales bleu clair, bleu roi et bleu nuit, titre en arc au-dessus." width="344" height="380" loading="lazy">
+            </a>
+            <figcaption><strong>Rétro</strong> Cercle à bandes dans des dégradés de bleus, titre en arc.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/affiches/nautilus-badge.jpg" target="_blank" rel="noopener">
+              <img src="images/affiches/nautilus-badge.jpg" alt="Logo Nautilus Club : écusson hexagonal noir et blanc avec un masque de plongée, des poissons, des coraux et le nom en lettres détourées." width="555" height="768" loading="lazy">
+            </a>
+            <figcaption><strong>Écusson</strong> Badge hexagonal monochrome : masque, poissons et coraux.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/affiches/nautilus-flat.jpg" target="_blank" rel="noopener">
+              <img src="images/affiches/nautilus-flat.jpg" alt="Logo Nautilus Club : plongeur et gros poisson en silhouettes gris anthracite dans un cercle bleu canard, soleil orange au-dessus de la ligne d'eau." width="592" height="714" loading="lazy">
+            </a>
+            <figcaption><strong>Flat</strong> Silhouettes, ligne d'eau et soleil orange en aplats.</figcaption>
+          </figure>
+        </div>
+        <ul class="tags"><li>Illustrator</li><li>Logo</li><li>Vectoriel</li><li>Déclinaisons</li></ul>
+      </article>
+      </div>
     </section>
 
     <!-- À PROPOS -->
-    <section id="apropos" class="section container">
+    <section id="apropos" class="section container decoupe">
+      <div class="ecran">
       <h2 class="section-title">À propos &amp; parcours</h2>
       <div class="about">
         <div class="avatar" aria-hidden="true">KL</div>
         <div>
           <p>Infographiste basé à Mulhouse, titulaire d'un titre RNCP, je suis formé à toute la chaîne graphique : création, mise en page, préparation de fichiers, BAT, impression numérique et finition. J'ai travaillé en imprimerie et signalétique sur presses Canon et Konica Minolta.</p>
-          <p>J'ai aussi une double compétence web (HTML, CSS, JavaScript, PHP) et plus de 15 ans d'expérience de la relation client. Rigoureux et curieux, je suis à l'aise avec les outils d'IA créative, que j'utilise pour mes vidéos et mes visuels.</p>
+          <p>J'ai aussi une double compétence web (HTML, CSS, JavaScript, PHP) et plus de 15 ans d'expérience de la relation client.</p>
+          <p>Curieux, je mène mes propres projets de l'idée au résultat, avec l'aide de l'IA : une appli Android TV, un jeu de flipper 3D, une webcam à décor virtuel, des vidéos animées et des pièces imprimées en 3D.</p>
           <p>Je suis éligible à la POE (Préparation Opérationnelle à l'Emploi).</p>
         </div>
       </div>
+      </div>
+
+      <div class="ecran">
       <div class="atelier">
         <h3 class="timeline-title">En atelier : impression numérique</h3>
         <div class="atelier-grid">
@@ -582,7 +707,9 @@
         </div>
         <p class="credits">Illustrations flat design réalisées avec Claude pour évoquer le matériel utilisé, sans reprendre les visuels des fabricants.</p>
       </div>
+      </div>
 
+      <div class="ecran">
       <div class="timeline-grid">
         <div>
           <h3 class="timeline-title">Expérience</h3>
@@ -640,6 +767,7 @@
           <ul class="tags"><li>Création visuelle</li><li>IA générative</li><li>Impression 3D</li><li>Astronomie</li><li>Histoire</li><li>Cinéma</li></ul>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- COMPÉTENCES -->
@@ -694,10 +822,17 @@
     </section>
   </main>
 
+  <button type="button" class="fleche fleche-prec" aria-label="Écran précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button type="button" class="fleche fleche-suiv" aria-label="Écran suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+
+  <nav class="panneaux" aria-label="Sections"><span class="titre" aria-live="polite"></span></nav>
+
   <footer class="site-footer">
     <p>© <span id="year"></span> Kamel LEKCIR — Infographiste print &amp; digital, Mulhouse</p>
   </footer>
 
   <script src="script.js"></script>
+  <script type="module" src="js/accueil-avatar.js"></script>
+  <script type="module" src="js/navigation.js"></script>
 </body>
 </html>

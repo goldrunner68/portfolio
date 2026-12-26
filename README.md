@@ -10,12 +10,16 @@ Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, h
 |--------|---------|
 | `index.html` | Tout le contenu de la page (textes, sections, liens) |
 | `crt-overlay.html`, `4d-pinball.html` | Pages de Player CRT Overlay et de 4D Pinball (présentation, test fermé, questions) |
-| `style.css` | L'apparence : couleurs, mise en page, thème clair/sombre, mobile |
+| `style.css` | L'apparence commune à toutes les pages : couleurs, mise en page, thème clair/sombre, mobile |
+| `accueil.css` | Styles propres à l'accueil : avatar, écrans qui défilent de gauche à droite (ordinateur), flèches, suivi des sections |
 | `script.js` | Thème, menu mobile, livre photo, variantes d'affiches, comparateur avant/après, vidéos YouTube au clic, animations |
+| `js/accueil-avatar.js`, `js/avatar.js`, `js/mains.js` | Avatar dessiné qui salue à l'accueil (dessin repris du projet Pièce virtuelle) |
+| `js/navigation.js` | Ordinateur : passage d'un écran à l'autre (molette, clavier, flèches rondes, suivi des sections) |
 | `images/3d/` | Photos des modèles imprimés en 3D (MakerWorld) |
 | `images/affiches/` | Affiches, étiquette, logos, publicité revisitée |
 | `images/livre-nb/` | Pages du livre photo noir & blanc (+ `mini/` pour les miniatures) |
-| `images/projets/` | Captures des sites web |
+| `images/projets/` | Captures des sites web et de Pièce virtuelle |
+| `images/anciens/` | Anciens projets mis en situation |
 | `images/4d-pinball/`, `images/videos/` | Images du jeu 4D Pinball et miniature de sa vidéo |
 | `images/logo-ampoule.png`, `favicon.png`, `apple-touch-icon.png` | Logo et icônes du site |
 
@@ -23,9 +27,13 @@ Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, h
 
 Pour toute modification HTML, CSS ou JavaScript, **toujours utiliser le plugin `modern-web-guidance`** (guide de l'équipe Chrome de Google) : consulter ses conseils avant d'écrire le code, puis vérifier le résultat (décision de Kamel, 23/12/2026). Choix gardés malgré le guide : thème sombre par défaut.
 
+## Sections de l'accueil
+
+Sur ordinateur (au moins 1081 × 560 px), chaque section occupe un écran et on avance de gauche à droite. Une section longue porte la classe `decoupe` et contient plusieurs blocs `<div class="ecran">` : un bloc = un écran. Sur téléphone et tablette, la page reste verticale. Le suivi des sections se construit tout seul à partir des `<section>` de la page.
+
 ## Ajouter une réalisation
 
-- **Une affiche ou un visuel** : copier un bloc `<article class="feature">` dans la section `#affiches` d'`index.html`, puis changer l'image et le texte. Ajouter `feature-reverse` à la classe pour placer l'image à droite.
+- **Une affiche ou un visuel** : copier un bloc `<div class="ecran">` avec son `<article class="feature">` dans la section `#affiches` d'`index.html`, puis changer l'identifiant, l'image et le texte, et ajouter sa vignette dans la liste `galerie`. Ajouter `feature-reverse` à la classe pour placer l'image à droite.
 - **Un modèle 3D** : copier un bloc `<article class="card">` dans la section `#impression-3d`.
 - **Une vidéo YouTube** : copier un bloc `<figure class="video">` dans la section `#videos` et remplacer l'identifiant de la vidéo (`data-youtube` et l'adresse de la miniature).
 
