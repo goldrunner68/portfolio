@@ -29,11 +29,12 @@ Pour toute modification HTML, CSS ou JavaScript, **toujours utiliser le plugin `
 
 ## Sections de l'accueil
 
-Sur ordinateur (au moins 1081 × 560 px), chaque section occupe un écran et on avance de gauche à droite. Une section longue porte la classe `decoupe` et contient plusieurs blocs `<div class="ecran">` : un bloc = un écran. Sur téléphone et tablette, la page reste verticale. Le suivi des sections se construit tout seul à partir des `<section>` de la page.
+Sur ordinateur (au moins 1081 × 560 px), chaque section occupe un écran et on avance de gauche à droite. Une section longue porte la classe `decoupe` et contient plusieurs blocs `<div class="ecran">` : un bloc = un écran. Sur téléphone et tablette, la page reste verticale. Tous les écrans partagent le même **cadre de composition invisible** (largeur `--cl`, hauteur `--ch`, proportions du nombre d'or, réglés dans `accueil.css`) : le contenu va d'un bord à l'autre et les titres sont au même endroit. Pour afficher ce cadre, ajouter la classe `voir-cadre` à `<body>`. Le suivi des sections se construit tout seul à partir des `<section>` de la page.
 
 ## Ajouter une réalisation
 
-- **Une affiche ou un visuel** : copier un bloc `<div class="ecran">` avec son `<article class="feature">` dans la section `#affiches` d'`index.html`, puis changer l'identifiant, l'image et le texte, et ajouter sa vignette dans la liste `galerie`. Ajouter `feature-reverse` à la classe pour placer l'image à droite.
+- **Une vidéo ou un modèle 3D** : dans `#videos` ou `#impression-3d`, ajouter une vignette (`<button>` dans `.variants`) et sa fiche (`<div data-fiche inert>`), dans le même ordre. Les fiches sont superposées : la place ne change pas d'un texte à l'autre. Pour une vidéo, `data-video` est l'identifiant YouTube.
+- **Une affiche ou un visuel** : copier un bloc `<div class="ecran">` avec son `<article class="feature">` dans la section `#affiches` d'`index.html`, puis changer l'identifiant, l'image et le texte, et ajouter sa vignette dans la liste `sommaire`. Ajouter `feature-reverse` à la classe pour placer l'image à droite : les images alternent droite/gauche d'un écran à l'autre (zigzag), garder cette alternance. `feature-large` donne une grande image en largeur ; `data-variants` active les vignettes qui changent l'image et sa légende.
 - **Un modèle 3D** : copier un bloc `<article class="card">` dans la section `#impression-3d`.
 - **Une vidéo YouTube** : copier un bloc `<figure class="video">` dans la section `#videos` et remplacer l'identifiant de la vidéo (`data-youtube` et l'adresse de la miniature).
 

@@ -119,17 +119,27 @@ if (book) {
 document.querySelectorAll("[data-variants]").forEach((block) => {
   const img = block.querySelector("[data-variant-img]");
   const link = block.querySelector("[data-variant-link]");
+  const legende = block.querySelector("[data-variant-legende]");
+  const fiches = block.querySelectorAll("[data-fiche]"); // textes superposés : un seul visible, la place ne change pas
+  const video = block.querySelector("[data-youtube]");
   const buttons = block.querySelectorAll(".variants button");
-  buttons.forEach((btn) =>
+  buttons.forEach((btn, i) =>
     btn.addEventListener("click", () => {
       if (btn.getAttribute("aria-pressed") === "true") return;
       buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn));
+      fiches.forEach((f, j) => (f.inert = j !== i));
+      if (video) {
+        arreterVideo(video);
+        video.dataset.youtube = btn.dataset.video;
+        video.setAttribute("aria-label", `Lire la vidéo : ${btn.dataset.titre}`);
+      }
       img.classList.add("fading");
       setTimeout(() => {
-        img.srcset = btn.dataset.srcset;
+        if (btn.dataset.srcset) img.srcset = btn.dataset.srcset;
         img.src = btn.dataset.src;
         img.alt = btn.dataset.alt;
-        link.href = btn.dataset.full;
+        if (link) link.href = btn.dataset.full;
+        if (legende) legende.textContent = btn.dataset.legende;
         img.onload = () => img.classList.remove("fading");
         if (img.complete) img.classList.remove("fading");
       }, 200);
@@ -138,8 +148,17 @@ document.querySelectorAll("[data-variants]").forEach((block) => {
 });
 
 // Vidéos YouTube : chargées seulement au clic (plus léger, plus respectueux de la vie privée)
+const affiches = new WeakMap();
+function arreterVideo(btn) {
+  if (!affiches.has(btn)) return;
+  btn.replaceChildren(...affiches.get(btn));
+  affiches.delete(btn);
+  btn.style.cursor = "";
+}
 document.querySelectorAll("[data-youtube]").forEach((btn) =>
   btn.addEventListener("click", () => {
+    if (affiches.has(btn)) return;
+    affiches.set(btn, [...btn.childNodes]);
     const iframe = document.createElement("iframe");
     iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.youtube}?autoplay=1&rel=0`;
     iframe.title = btn.getAttribute("aria-label").replace("Lire la vidéo : ", "");
@@ -148,7 +167,7 @@ document.querySelectorAll("[data-youtube]").forEach((btn) =>
     btn.replaceChildren(iframe);
     btn.removeAttribute("aria-label");
     btn.style.cursor = "default";
-  }, { once: true })
+  })
 );
 
 // Comparateurs avant / après

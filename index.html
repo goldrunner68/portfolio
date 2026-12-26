@@ -62,20 +62,38 @@
     <section id="applis" class="section container decoupe">
       <div class="ecran">
       <h2 class="section-title">Applis &amp; jeux</h2>
-      <article class="feature feature-reverse">
-        <a class="feature-media browser-frame" href="crt-overlay.html" aria-label="Découvrir Player CRT Overlay">
+      <article class="feature feature-reverse" data-variants>
+        <a class="feature-media browser-frame" href="images/crt-overlay/tv-4-3-annees-80.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
           <img src="images/crt-overlay/tv-4-3-annees-80-mini.jpg"
                srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w"
-               sizes="(max-width: 720px) 90vw, 520px"
+               sizes="(max-width: 720px) 90vw, 780px"
                alt="Player CRT Overlay : l'accueil de Google TV avec le préréglage « TV 4/3 années 80 », image 4/3 dans une TV argentée à haut-parleurs."
-               width="640" height="360" loading="lazy">
+               width="640" height="360" loading="lazy" data-variant-img>
         </a>
         <div class="feature-body">
           <p class="eyebrow">Appli Android TV · Test fermé en cours</p>
           <h3>Player CRT Overlay</h3>
           <p>Mon appli Android TV : elle transforme la télé en vieux téléviseur cathodique, par-dessus YouTube, Kodi et toutes les autres applis (scanlines, masque de phosphores, cadres de TV), avec un lecteur vidéo à vrai tube bombé.</p>
-          <a class="btn btn-primary" href="crt-overlay.html">Découvrir l'appli et devenir testeur</a>
+          <div class="variants variants-large" role="group" aria-label="Rendus">
+            <button aria-pressed="true" data-src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" data-srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w" data-full="images/crt-overlay/tv-4-3-annees-80.jpg" data-alt="Player CRT Overlay : l'accueil de Google TV avec le préréglage « TV 4/3 années 80 », image 4/3 dans une TV argentée à haut-parleurs.">
+              <img src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" alt="" width="640" height="360" loading="lazy">
+              <span>Années 80</span>
+            </button>
+            <button aria-pressed="false" data-src="images/crt-overlay/vieille-tv-mini.jpg" data-srcset="images/crt-overlay/vieille-tv-mini.jpg 640w, images/crt-overlay/vieille-tv.jpg 1280w" data-full="images/crt-overlay/vieille-tv.jpg" data-alt="Préréglage Vieille TV fatiguée : tube très bombé aux coins sombres, entre deux haut-parleurs.">
+              <img src="images/crt-overlay/vieille-tv-mini.jpg" alt="" width="640" height="360" loading="lazy">
+              <span>Vieille TV</span>
+            </button>
+            <button aria-pressed="false" data-src="images/crt-overlay/arcade-4-3-mini.jpg" data-srcset="images/crt-overlay/arcade-4-3-mini.jpg 640w, images/crt-overlay/arcade-4-3.jpg 1280w" data-full="images/crt-overlay/arcade-4-3.jpg" data-alt="Préréglage Arcade 4/3 : image 4/3 dans un meuble de borne d'arcade noir, avec voyant et boutons.">
+              <img src="images/crt-overlay/arcade-4-3-mini.jpg" alt="" width="640" height="360" loading="lazy">
+              <span>Arcade 4/3</span>
+            </button>
+            <button aria-pressed="false" data-src="images/crt-overlay/lecteur-tube-bombe-mini.jpg" data-srcset="images/crt-overlay/lecteur-tube-bombe-mini.jpg 640w, images/crt-overlay/lecteur-tube-bombe.jpg 1280w" data-full="images/crt-overlay/lecteur-tube-bombe.jpg" data-alt="Le lecteur intégré : une vidéo de rue courbée par le tube bombé, avec ses coins arrondis.">
+              <img src="images/crt-overlay/lecteur-tube-bombe-mini.jpg" alt="" width="640" height="360" loading="lazy">
+              <span>Lecteur vidéo</span>
+            </button>
+          </div>
           <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>OpenGL ES</li><li>Android TV</li></ul>
+          <a class="btn btn-primary" href="crt-overlay.html">Découvrir l'appli et devenir testeur</a>
         </div>
       </article>
       </div>
@@ -89,6 +107,12 @@
           <p class="eyebrow">Jeu Android · Version test disponible</p>
           <h3>4D Pinball</h3>
           <p>Un flipper 3D où l'écran devient la vitre de la machine : penchez le téléphone, et la table prend du relief. <strong>La table Galaxie est jouable gratuitement en version test</strong>, et la version complète comptera six tables.</p>
+          <div class="variants tables-mini" role="group" aria-label="Quelques tables">
+            <a href="images/4d-pinball/table-galaxie.webp" target="_blank" rel="noopener" data-lightbox data-caption="Galaxie"><img src="images/4d-pinball/table-galaxie.webp" alt="La table Galaxie vue de dessus." width="540" height="1200" loading="lazy"><span>Galaxie</span></a>
+            <a href="images/4d-pinball/table-asteroides.webp" target="_blank" rel="noopener" data-lightbox data-caption="Astéroïdes"><img src="images/4d-pinball/table-asteroides.webp" alt="La table Astéroïdes vue de dessus." width="540" height="1200" loading="lazy"><span>Astéroïdes</span></a>
+            <a href="images/4d-pinball/table-circuit.webp" target="_blank" rel="noopener" data-lightbox data-caption="Grand Circuit"><img src="images/4d-pinball/table-circuit.webp" alt="La table Grand Circuit vue de dessus." width="540" height="1200" loading="lazy"><span>Grand Circuit</span></a>
+            <a href="images/4d-pinball/table-jackpot.webp" target="_blank" rel="noopener" data-lightbox data-caption="Jackpot"><img src="images/4d-pinball/table-jackpot.webp" alt="La table Jackpot vue de dessus." width="540" height="1200" loading="lazy"><span>Jackpot</span></a>
+          </div>
           <a class="btn btn-primary" href="4d-pinball.html">Découvrir le jeu et l'essayer</a>
         </div>
       </article>
@@ -130,41 +154,43 @@
 
     <!-- VIDÉOS -->
     <section id="videos" class="section container">
-      <h2 class="section-title">Vidéos</h2>
-      <p class="section-intro">De petites histoires animées en flat design, au format vertical, réalisées avec l'aide de Claude (IA) et publiées sur ma chaîne YouTube. Et la bande-annonce de mon jeu Android, 4D Pinball.</p>
-
-      <div class="videos">
-        <figure class="video">
-          <button class="video-frame" data-youtube="Aopsh6P9Se8" aria-label="Lire la vidéo : Soirée humour à Strasbourg avec Houria les yeux verts">
-            <img src="https://i.ytimg.com/vi/Aopsh6P9Se8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <figcaption><strong>Soirée humour à Strasbourg avec Houria les yeux verts</strong> Petite histoire animée en flat design.</figcaption>
-        </figure>
-        <figure class="video">
-          <button class="video-frame" data-youtube="gg8sOaEjfvs" aria-label="Lire la vidéo : La balade à vélo le long du Rhin, rencontre avec un héron">
-            <img src="https://i.ytimg.com/vi/gg8sOaEjfvs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <figcaption><strong>La balade à vélo le long du Rhin</strong> Rencontre avec un héron, en flat design.</figcaption>
-        </figure>
-        <figure class="video">
-          <button class="video-frame" data-youtube="CU0bR6XWr9c" aria-label="Lire la vidéo : 4D Pinball, jeu de flipper 3D pour Android">
-            <img src="images/videos/4d-pinball.jpg" alt="" loading="lazy" width="675" height="1200">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <figcaption><strong>4D Pinball</strong> Jeu de flipper 3D gratuit pour Android, en test fermé : l'écran devient la vitre du flipper. <a href="4d-pinball.html">Essayer la version test</a></figcaption>
-        </figure>
-      </div>
-      <p class="credits">La vidéo ne se charge depuis YouTube qu'au clic. <a href="https://www.youtube.com/@kml-lek" target="_blank" rel="noopener">Voir la chaîne YouTube ↗</a> · <a href="https://www.youtube.com/@mbdg.dev.player.crt.overlay" target="_blank" rel="noopener">Voir la chaîne Mbdg ↗</a></p>
+      <article class="feature feature-portrait" data-variants>
+        <h2 class="section-title">Vidéos</h2>
+        <button class="video-frame" data-youtube="Aopsh6P9Se8" aria-label="Lire la vidéo : Soirée humour à Strasbourg avec Houria les yeux verts">
+          <img src="images/videos/soiree-humour.webp" alt="" width="404" height="720" loading="lazy" data-variant-img>
+          <span class="video-play" aria-hidden="true"></span>
+        </button>
+        <div class="feature-body">
+          <p>De petites histoires animées en flat design, au format vertical, réalisées avec l'aide de Claude (IA) et publiées sur ma chaîne YouTube. Et la bande-annonce de mon jeu Android, 4D Pinball.</p>
+          <div class="variants variants-videos" role="group" aria-label="Choisir une vidéo">
+            <button aria-pressed="true" data-src="images/videos/soiree-humour.webp" data-alt="" data-video="Aopsh6P9Se8" data-titre="Soirée humour à Strasbourg avec Houria les yeux verts">
+              <img src="images/videos/soiree-humour.webp" alt="" width="404" height="720" loading="lazy">
+              <span>Soirée</span>
+            </button>
+            <button aria-pressed="false" data-src="images/videos/balade-velo.webp" data-alt="" data-video="gg8sOaEjfvs" data-titre="La balade à vélo le long du Rhin">
+              <img src="images/videos/balade-velo.webp" alt="" width="404" height="720" loading="lazy">
+              <span>Balade</span>
+            </button>
+            <button aria-pressed="false" data-src="images/videos/4d-pinball.jpg" data-alt="" data-video="CU0bR6XWr9c" data-titre="4D Pinball">
+              <img src="images/videos/4d-pinball.jpg" alt="" width="675" height="1200" loading="lazy">
+              <span>4D Pinball</span>
+            </button>
+          </div>
+          <div class="fiches" aria-live="polite">
+            <div data-fiche><h3>Soirée humour à Strasbourg avec Houria les yeux verts</h3><p>Petite histoire animée en flat design.</p></div>
+            <div data-fiche inert><h3>La balade à vélo le long du Rhin</h3><p>Rencontre avec un héron, en flat design.</p></div>
+            <div data-fiche inert><h3>4D Pinball</h3><p>Jeu de flipper 3D gratuit pour Android, en test fermé : l'écran devient la vitre du flipper. <a href="4d-pinball.html">Essayer la version test</a></p></div>
+          </div>
+          <p class="credits">La vidéo ne se charge depuis YouTube qu'au clic. <a href="https://www.youtube.com/@kml-lek" target="_blank" rel="noopener">Voir la chaîne YouTube ↗</a> · <a href="https://www.youtube.com/@mbdg.dev.player.crt.overlay" target="_blank" rel="noopener">Voir la chaîne Mbdg ↗</a></p>
+        </div>
+      </article>
     </section>
 
     <!-- IMPRESSION 3D -->
     <section id="impression-3d" class="section container decoupe">
       <div class="ecran">
       <h2 class="section-title">Impression 3D</h2>
-      <p class="section-intro">Des objets utiles du quotidien, modélisés sur FreeCAD puis imprimés en 3D : une pièce de rechange conçue de A à Z, et des modèles partagés gratuitement sur MakerWorld, la plateforme de Bambu Lab.</p>
-      <article class="feature feature-showcase" data-variants>
+      <article class="feature feature-reverse feature-portrait feature-showcase" data-variants>
         <a class="feature-media feature-stage" href="images/3d/aspirateur/imprimee-en-place.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
           <img src="images/3d/aspirateur/imprimee-en-place.jpg" srcset="images/3d/aspirateur/imprimee-en-place.jpg" alt="La pièce imprimée en 3D (filament marron), montée sur l'aspirateur laveur à la place de la pièce d'origine." width="904" height="1200" loading="lazy" data-variant-img>
         </a>
@@ -216,44 +242,49 @@
       </div>
 
       <div class="ecran">
-      <div class="projects">
-        <article class="card">
-          <a class="card-img" href="https://makerworld.com/fr/models/2662258-pigeons-repulse-reactor-360" target="_blank" rel="noopener">
-            <img src="images/3d/repulsif-pigeons.jpg" alt="Réacteur répulsif à pigeons imprimé en 3D, fixé sur une barre de balcon." loading="lazy" width="800" height="600">
-          </a>
-          <div class="card-body">
-            <h3>Réacteur répulsif à pigeons 360</h3>
-            <p>Un de mes premiers projets en plusieurs pièces : un moulinet anti-pigeons qui se fixe sur une barre de balcon de 50 mm, avec une vis M5 et du papier aluminium à l'intérieur pour faire fuir les oiseaux.</p>
-            <ul class="tags"><li>PLA</li><li>Assemblage multi-pièces</li><li>3 h 30</li></ul>
-            <div class="card-links"><a href="https://makerworld.com/fr/models/2662258-pigeons-repulse-reactor-360" target="_blank" rel="noopener">Voir sur MakerWorld ↗</a></div>
+      <article class="feature feature-large" data-variants>
+        <a class="feature-media cadre-43" href="https://makerworld.com/fr/models/2662258-pigeons-repulse-reactor-360" target="_blank" rel="noopener" aria-label="Voir ce modèle sur MakerWorld" data-variant-link>
+          <img src="images/3d/repulsif-pigeons.jpg" srcset="images/3d/repulsif-pigeons.jpg" alt="Réacteur répulsif à pigeons imprimé en 3D, fixé sur une barre de balcon." width="800" height="600" loading="lazy" data-variant-img>
+        </a>
+        <div class="feature-body">
+          <p class="eyebrow">Modèles partagés gratuitement sur MakerWorld</p>
+          <div class="fiches" aria-live="polite">
+            <div data-fiche>
+              <h3>Réacteur répulsif à pigeons 360</h3>
+              <p>Un de mes premiers projets en plusieurs pièces : un moulinet anti-pigeons qui se fixe sur une barre de balcon de 50 mm, avec une vis M5 et du papier aluminium à l'intérieur pour faire fuir les oiseaux.</p>
+              <ul class="tags"><li>PLA</li><li>Assemblage multi-pièces</li><li>3 h 30</li></ul>
+              <p class="lien"><a href="https://makerworld.com/fr/models/2662258-pigeons-repulse-reactor-360" target="_blank" rel="noopener">Voir sur MakerWorld ↗</a></p>
+            </div>
+            <div data-fiche inert>
+              <h3>Crochet porte-sac</h3>
+              <p>Un crochet simple et léger pour accrocher un sac au guidon du vélo, prévu pour un tube d'environ 22 mm de diamètre.</p>
+              <ul class="tags"><li>PETG</li><li>7 g</li><li>20 min</li></ul>
+              <p class="lien"><a href="https://makerworld.com/fr/models/2747993-bag-hook" target="_blank" rel="noopener">Voir sur MakerWorld ↗</a></p>
+            </div>
+            <div data-fiche inert>
+              <h3>Support de filtre 67 mm pour Pixel 6</h3>
+              <p>Un adaptateur sur mesure pour monter un filtre photo de 67 mm (ND, polarisant…) sur un Pixel 6 sans retirer la coque, livré avec sa boîte de rangement pour protéger le filtre.</p>
+              <ul class="tags"><li>PLA</li><li>Photo &amp; vidéo mobile</li><li>3 h 12</li></ul>
+              <p class="lien"><a href="https://makerworld.com/fr/models/2778280-67mm-filter-mount-for-pixel-6-case-storage-box" target="_blank" rel="noopener">Voir sur MakerWorld ↗</a></p>
+            </div>
           </div>
-        </article>
-
-        <article class="card">
-          <a class="card-img" href="https://makerworld.com/fr/models/2747993-bag-hook" target="_blank" rel="noopener">
-            <img src="images/3d/crochet-porte-sac.jpg" alt="Crochet imprimé en 3D pour accrocher un sac au guidon d'un vélo." loading="lazy" width="800" height="600">
-          </a>
-          <div class="card-body">
-            <h3>Crochet porte-sac</h3>
-            <p>Un crochet simple et léger pour accrocher un sac au guidon du vélo, prévu pour un tube d'environ 22 mm de diamètre.</p>
-            <ul class="tags"><li>PETG</li><li>7 g</li><li>20 min</li></ul>
-            <div class="card-links"><a href="https://makerworld.com/fr/models/2747993-bag-hook" target="_blank" rel="noopener">Voir sur MakerWorld ↗</a></div>
+          <div class="variants variants-large" role="group" aria-label="Modèles 3D">
+            <button aria-pressed="true" data-src="images/3d/repulsif-pigeons.jpg" data-srcset="images/3d/repulsif-pigeons.jpg" data-full="https://makerworld.com/fr/models/2662258-pigeons-repulse-reactor-360" data-alt="Réacteur répulsif à pigeons imprimé en 3D, fixé sur une barre de balcon.">
+              <img src="images/3d/repulsif-pigeons.jpg" alt="" width="800" height="600" loading="lazy">
+              <span>Anti-pigeons</span>
+            </button>
+            <button aria-pressed="false" data-src="images/3d/crochet-porte-sac.jpg" data-srcset="images/3d/crochet-porte-sac.jpg" data-full="https://makerworld.com/fr/models/2747993-bag-hook" data-alt="Crochet imprimé en 3D pour accrocher un sac au guidon d'un vélo.">
+              <img src="images/3d/crochet-porte-sac.jpg" alt="" width="800" height="600" loading="lazy">
+              <span>Porte-sac</span>
+            </button>
+            <button aria-pressed="false" data-src="images/3d/support-filtre-pixel6.jpg" data-srcset="images/3d/support-filtre-pixel6.jpg" data-full="https://makerworld.com/fr/models/2778280-67mm-filter-mount-for-pixel-6-case-storage-box" data-alt="Adaptateur imprimé en 3D pour monter un filtre photo de 67 mm sur un Google Pixel 6, avec sa boîte de rangement.">
+              <img src="images/3d/support-filtre-pixel6.jpg" alt="" width="800" height="600" loading="lazy">
+              <span>Filtre 67 mm</span>
+            </button>
           </div>
-        </article>
-
-        <article class="card">
-          <a class="card-img" href="https://makerworld.com/fr/models/2778280-67mm-filter-mount-for-pixel-6-case-storage-box" target="_blank" rel="noopener">
-            <img src="images/3d/support-filtre-pixel6.jpg" alt="Adaptateur imprimé en 3D pour monter un filtre photo de 67 mm sur un Google Pixel 6, avec sa boîte de rangement." loading="lazy" width="800" height="600">
-          </a>
-          <div class="card-body">
-            <h3>Support de filtre 67 mm pour Pixel 6</h3>
-            <p>Un adaptateur sur mesure pour monter un filtre photo de 67 mm (ND, polarisant…) sur un Pixel 6 sans retirer la coque, livré avec sa boîte de rangement pour protéger le filtre.</p>
-            <ul class="tags"><li>PLA</li><li>Photo &amp; vidéo mobile</li><li>3 h 12</li></ul>
-            <div class="card-links"><a href="https://makerworld.com/fr/models/2778280-67mm-filter-mount-for-pixel-6-case-storage-box" target="_blank" rel="noopener">Voir sur MakerWorld ↗</a></div>
-          </div>
-        </article>
-      </div>
-      <p class="credits"><a href="https://makerworld.com/fr/@user_2615144218/upload" target="_blank" rel="noopener">Voir tous mes modèles sur MakerWorld ↗</a></p>
+          <p class="credits"><a href="https://makerworld.com/fr/@user_2615144218/upload" target="_blank" rel="noopener">Voir tous mes modèles sur MakerWorld ↗</a></p>
+        </div>
+      </article>
       </div>
     </section>
 
@@ -279,9 +310,8 @@
 
     <!-- PROJETS -->
     <section id="projets" class="section container">
-      <h2 class="section-title">Projets web</h2>
-
-      <article class="feature" data-variants>
+      <article class="feature feature-portrait" data-variants>
+        <h2 class="section-title">Projets web</h2>
         <a class="feature-media browser-frame" href="images/projets/bhv-accueil.jpg" target="_blank" rel="noopener" aria-label="Voir la capture en grand" data-variant-link>
           <img src="images/projets/bhv-accueil.jpg"
                srcset="images/projets/bhv-accueil.jpg 495w"
@@ -319,71 +349,77 @@
     </section>
 
     <!-- ANCIENS PROJETS -->
-    <section id="anciens" class="section container decoupe">
-      <div class="ecran">
+    <section id="anciens" class="section container">
       <h2 class="section-title">Anciens projets</h2>
-      <p class="section-intro">D'anciennes créations retrouvées dans mes archives, mises en situation : dans la rue, sur un objet ou dans un livre.</p>
-      <div class="anciens">
-        <figure class="large">
-          <a href="images/anciens/abribus-indiana.webp" target="_blank" rel="noopener" data-lightbox data-caption="Indiana Jones : affiche en abribus"><img src="images/anciens/abribus-indiana.webp" alt="L'affiche « Indiana Jones et le monde perdu » dans un abribus, en pleine rue." width="1100" height="787" loading="lazy"></a>
-          <figcaption><strong>Indiana Jones</strong> Affiche en abribus</figcaption>
-        </figure>
-        <figure class="large">
-          <a href="images/anciens/panneau-joke.webp" target="_blank" rel="noopener" data-lightbox data-caption="The Joke : affiche sur un panneau de rue"><img src="images/anciens/panneau-joke.webp" alt="L'affiche parodique « The Joke » sur un panneau d'affichage, dans une allée ombragée." width="1100" height="825" loading="lazy"></a>
-          <figcaption><strong>The Joke</strong> Affiche sur un panneau de rue</figcaption>
-        </figure>
-      </div>
-      </div>
-
-      <div class="ecran">
-      <div class="anciens">
-        <figure class="objet">
-          <a href="images/anciens/boite-snes.webp" target="_blank" rel="noopener" data-lightbox data-caption="Indiana Jones : boîte de jeu Super Nintendo"><img src="images/anciens/boite-snes.webp" alt="La boîte en 3D du jeu Super Nintendo imaginaire « Indiana Jones et le monde perdu », usée par le temps." width="742" height="1100" loading="lazy"></a>
-          <figcaption><strong>Indiana Jones</strong> Boîte de jeu Super Nintendo</figcaption>
-        </figure>
-        <figure class="borne">
-          <a href="images/anciens/borne-suzie.webp" target="_blank" rel="noopener" data-lightbox data-caption="Suzie et les Suzettes : affiche sur une borne"><img src="images/anciens/borne-suzie.webp" alt="L'affiche « Superhéroïnes Suzie et les Suzettes » sur une borne, dans un hall lumineux." width="1100" height="733" loading="lazy"></a>
-          <figcaption><strong>Suzie et les Suzettes</strong> Affiche sur une borne</figcaption>
-        </figure>
-        <figure class="gourde">
-          <a href="images/anciens/gourde-nautilus.webp" target="_blank" rel="noopener" data-lightbox data-caption="Nautilus Club : logo sur une gourde"><img src="images/anciens/gourde-nautilus.webp" alt="Un homme tend une gourde jaune portant le logo rétro du Nautilus Club." width="450" height="375" loading="lazy"></a>
-          <figcaption><strong>Nautilus Club</strong> Logo sur une gourde</figcaption>
-        </figure>
-      </div>
-      </div>
-
-      <div class="ecran">
-      <div class="anciens">
-        <figure class="large">
-          <a href="images/anciens/livre-nature.webp" target="_blank" rel="noopener" data-lightbox data-caption="Livre photo : double page « Nature Wild »"><img src="images/anciens/livre-nature.webp" alt="Le livre ouvert sur la double page « Nature Wild » : un éléphant et une montagne en noir et blanc." width="1100" height="733" loading="lazy"></a>
-          <figcaption><strong>Livre photo</strong> Double page « Nature Wild »</figcaption>
-        </figure>
-        <figure class="large">
-          <a href="images/anciens/livre-pride.webp" target="_blank" rel="noopener" data-lightbox data-caption="Livre photo : doubles pages « Pride » et « Smile »"><img src="images/anciens/livre-pride.webp" alt="Le livre ouvert sur les pages « Pride » et « Smile » : portraits en noir et blanc." width="1100" height="722" loading="lazy"></a>
-          <figcaption><strong>Livre photo</strong> Doubles pages « Pride » et « Smile »</figcaption>
-        </figure>
-      </div>
-      <p class="credits">Mises en situation de projets personnels et d'exercices de formation, non officiels et sans but commercial. Les marques, personnages et logos appartiennent à leurs propriétaires respectifs.</p>
-      </div>
+      <article class="feature feature-reverse feature-large" data-variants>
+        <a class="feature-media cadre-32" href="images/anciens/abribus-indiana.webp" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+          <img src="images/anciens/abribus-indiana.webp" srcset="images/anciens/abribus-indiana.webp" alt="L'affiche « Indiana Jones et le monde perdu » dans un abribus, en pleine rue." width="1100" height="787" loading="lazy" data-variant-img>
+        </a>
+        <div class="feature-body">
+          <h3>Dans la rue, sur un objet ou dans un livre</h3>
+          <p>D'anciennes créations retrouvées dans mes archives, mises en situation.</p>
+          <div class="variants variants-wrap" role="group" aria-label="Mises en situation">
+            <button aria-pressed="true" data-src="images/anciens/abribus-indiana.webp" data-srcset="images/anciens/abribus-indiana.webp" data-full="images/anciens/abribus-indiana.webp" data-legende="Indiana Jones : affiche en abribus" data-alt="L'affiche « Indiana Jones et le monde perdu » dans un abribus, en pleine rue.">
+              <img src="images/anciens/abribus-indiana.webp" alt="" width="1100" height="787" loading="lazy">
+              <span>Abribus</span>
+            </button>
+            <button aria-pressed="false" data-src="images/anciens/panneau-joke.webp" data-srcset="images/anciens/panneau-joke.webp" data-full="images/anciens/panneau-joke.webp" data-legende="The Joke : affiche sur un panneau de rue" data-alt="L'affiche parodique « The Joke » sur un panneau d'affichage, dans une allée ombragée.">
+              <img src="images/anciens/panneau-joke.webp" alt="" width="1100" height="825" loading="lazy">
+              <span>Panneau</span>
+            </button>
+            <button aria-pressed="false" data-src="images/anciens/boite-snes.webp" data-srcset="images/anciens/boite-snes.webp" data-full="images/anciens/boite-snes.webp" data-legende="Indiana Jones : boîte de jeu Super Nintendo" data-alt="La boîte en 3D du jeu Super Nintendo imaginaire « Indiana Jones et le monde perdu », usée par le temps.">
+              <img src="images/anciens/boite-snes.webp" alt="" width="742" height="1100" loading="lazy">
+              <span>Boîte</span>
+            </button>
+            <button aria-pressed="false" data-src="images/anciens/borne-suzie.webp" data-srcset="images/anciens/borne-suzie.webp" data-full="images/anciens/borne-suzie.webp" data-legende="Suzie et les Suzettes : affiche sur une borne" data-alt="L'affiche « Superhéroïnes Suzie et les Suzettes » sur une borne, dans un hall lumineux.">
+              <img src="images/anciens/borne-suzie.webp" alt="" width="1100" height="733" loading="lazy">
+              <span>Borne</span>
+            </button>
+            <button aria-pressed="false" data-src="images/anciens/gourde-nautilus.webp" data-srcset="images/anciens/gourde-nautilus.webp" data-full="images/anciens/gourde-nautilus.webp" data-legende="Nautilus Club : logo sur une gourde" data-alt="Un homme tend une gourde jaune portant le logo rétro du Nautilus Club.">
+              <img src="images/anciens/gourde-nautilus.webp" alt="" width="450" height="375" loading="lazy">
+              <span>Gourde</span>
+            </button>
+            <button aria-pressed="false" data-src="images/anciens/livre-nature.webp" data-srcset="images/anciens/livre-nature.webp" data-full="images/anciens/livre-nature.webp" data-legende="Livre photo : double page « Nature Wild »" data-alt="Le livre ouvert sur la double page « Nature Wild » : un éléphant et une montagne en noir et blanc.">
+              <img src="images/anciens/livre-nature.webp" alt="" width="1100" height="733" loading="lazy">
+              <span>Livre 1</span>
+            </button>
+            <button aria-pressed="false" data-src="images/anciens/livre-pride.webp" data-srcset="images/anciens/livre-pride.webp" data-full="images/anciens/livre-pride.webp" data-legende="Livre photo : doubles pages « Pride » et « Smile »" data-alt="Le livre ouvert sur les pages « Pride » et « Smile » : portraits en noir et blanc.">
+              <img src="images/anciens/livre-pride.webp" alt="" width="1100" height="722" loading="lazy">
+              <span>Livre 2</span>
+            </button>
+          </div>
+          <p class="legende" data-variant-legende aria-live="polite">Indiana Jones : affiche en abribus</p>
+          <p class="credits">Mises en situation de projets personnels et d'exercices de formation, non officiels et sans but commercial. Les marques, personnages et logos appartiennent à leurs propriétaires respectifs.</p>
+        </div>
+      </article>
     </section>
 
     <!-- AFFICHES -->
     <section id="affiches" class="section container decoupe">
-      <div class="ecran ecran-galerie">
+      <div class="ecran">
       <h2 class="section-title">Graphisme &amp; illustrations</h2>
-      <ul class="galerie">
-        <li><a href="#g-indiana"><img src="images/affiches/indiana-jones-monde-perdu-mini.jpg" alt="" width="495" height="700" loading="lazy"><span>Indiana Jones</span></a></li>
-        <li><a href="#g-snes"><img src="images/affiches/indiana-jones-snes-mini.jpg" alt="" width="840" height="473" loading="lazy"><span>Jaquette Super Nintendo</span></a></li>
-        <li><a href="#g-joke"><img src="images/affiches/the-joke-mini.jpg" alt="" width="491" height="700" loading="lazy"><span>The Joke</span></a></li>
-        <li><a href="#g-suzie"><img src="images/affiches/suzie-et-les-suzettes-mini.jpg" alt="" width="493" height="700" loading="lazy"><span>Suzie et les Suzettes</span></a></li>
-        <li><a href="#g-armani"><img src="images/affiches/attitude-revisite.jpg" alt="" width="1600" height="900" loading="lazy"><span>Armani « Attitude »</span></a></li>
-        <li><a href="#g-vinaigrette"><img src="images/affiches/etiquette-vinaigrette-mini.jpg" alt="" width="840" height="700" loading="lazy"><span>Vinaigrette</span></a></li>
-        <li><a href="#g-nautilus"><img src="images/affiches/nautilus-retro.jpg" alt="" width="344" height="380" loading="lazy"><span>Nautilus Club</span></a></li>
-      </ul>
+      <article class="feature feature-large">
+        <a class="feature-media" href="#g-indiana" aria-label="Voir le projet Indiana Jones">
+          <img src="images/affiches/indiana-jones-snes-mini.jpg" srcset="images/affiches/indiana-jones-snes-mini.jpg 840w, images/affiches/indiana-jones-snes.jpg 1500w" sizes="(max-width: 720px) 90vw, 780px" alt="" width="840" height="473" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <h3>Affiches, packaging et logos</h3>
+          <p>Sept projets : cliquez sur une vignette pour voir le détail.</p>
+          <div class="variants variants-wrap sommaire" role="group" aria-label="Projets de graphisme">
+            <a href="#g-indiana"><img src="images/affiches/indiana-jones-monde-perdu-mini.jpg" alt="" width="495" height="700" loading="lazy"><span>Indiana</span></a>
+            <a href="#g-snes"><img src="images/affiches/indiana-jones-snes-mini.jpg" alt="" width="840" height="473" loading="lazy"><span>Jaquette</span></a>
+            <a href="#g-joke"><img src="images/affiches/the-joke-mini.jpg" alt="" width="491" height="700" loading="lazy"><span>The Joke</span></a>
+            <a href="#g-suzie"><img src="images/affiches/suzie-et-les-suzettes-mini.jpg" alt="" width="493" height="700" loading="lazy"><span>Suzie</span></a>
+            <a href="#g-armani"><img src="images/affiches/attitude-revisite.jpg" alt="" width="1600" height="900" loading="lazy"><span>Armani</span></a>
+            <a href="#g-vinaigrette"><img src="images/affiches/etiquette-vinaigrette-mini.jpg" alt="" width="840" height="700" loading="lazy"><span>Vinaigrette</span></a>
+            <a href="#g-nautilus"><img src="images/affiches/nautilus-retro.jpg" alt="" width="344" height="380" loading="lazy"><span>Nautilus</span></a>
+          </div>
+        </div>
+      </article>
       </div>
 
       <div class="ecran" id="g-indiana">
-      <article class="feature" data-variants>
+      <article class="feature feature-reverse feature-portrait" data-variants>
         <a class="feature-media" href="images/affiches/indiana-jones-monde-perdu.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand" data-variant-link>
           <img src="images/affiches/indiana-jones-monde-perdu-mini.jpg"
                srcset="images/affiches/indiana-jones-monde-perdu-mini.jpg 495w, images/affiches/indiana-jones-monde-perdu.jpg 989w"
@@ -420,17 +456,20 @@
       </div>
 
       <div class="ecran" id="g-snes">
-      <figure class="wide-figure">
-        <a href="images/affiches/indiana-jones-snes.jpg" target="_blank" rel="noopener">
+      <article class="feature feature-large">
+        <a class="feature-media" href="images/affiches/indiana-jones-snes.jpg" target="_blank" rel="noopener">
           <img src="images/affiches/indiana-jones-snes-mini.jpg"
                srcset="images/affiches/indiana-jones-snes-mini.jpg 840w, images/affiches/indiana-jones-snes.jpg 1500w"
-               sizes="(max-width: 1040px) 95vw, 1040px"
+               sizes="(max-width: 720px) 90vw, 780px"
                alt="Jaquette de jeu Super Nintendo imaginaire « Indiana Jones et le monde perdu » : scène de jungle panoramique avec l'aventurier, le dinosaure, la plante carnivore, le prêtre fantôme et la jeune femme, bandeau rouge Super Nintendo à droite."
                width="840" height="473" loading="lazy">
         </a>
-        <figcaption><strong>Version jaquette de jeu Super Nintendo.</strong> La même aventure recomposée en format panoramique, comme la boîte d'un jeu des années 90 qui n'a jamais existé.</figcaption>
-      </figure>
-      <p class="credits">Créations personnelles non officielles (fan art), sans but commercial. Indiana Jones, Nintendo, Super Nintendo et Lucasfilm Games appartiennent à leurs propriétaires respectifs.</p>
+        <div class="feature-body">
+          <h3>Version jaquette de jeu Super Nintendo</h3>
+          <p>La même aventure recomposée en format panoramique, comme la boîte d'un jeu des années 90 qui n'a jamais existé.</p>
+          <p class="credits">Créations personnelles non officielles (fan art), sans but commercial. Indiana Jones, Nintendo, Super Nintendo et Lucasfilm Games appartiennent à leurs propriétaires respectifs.</p>
+        </div>
+      </article>
       </div>
 
       <div class="ecran" id="g-joke">
@@ -496,7 +535,7 @@
       </div>
 
       <div class="ecran" id="g-vinaigrette">
-      <article class="feature feature-reverse">
+      <article class="feature">
         <a class="feature-media" href="images/affiches/etiquette-vinaigrette.jpg" target="_blank" rel="noopener" aria-label="Voir l'étiquette en grand">
           <img src="images/affiches/etiquette-vinaigrette-mini.jpg"
                srcset="images/affiches/etiquette-vinaigrette-mini.jpg 840w, images/affiches/etiquette-vinaigrette.jpg 1800w"
@@ -515,33 +554,31 @@
       </div>
 
       <div class="ecran" id="g-nautilus">
-      <article class="logos">
-        <div class="logos-head">
+      <article class="feature feature-reverse feature-portrait" data-variants>
+        <a class="feature-media cadre-logo" href="images/affiches/nautilus-retro.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+          <img src="images/affiches/nautilus-retro.jpg" srcset="images/affiches/nautilus-retro.jpg" alt="Logo Nautilus Club : plongeur en silhouette blanche dans un cercle à bandes horizontales bleu clair, bleu roi et bleu nuit, titre en arc au-dessus." width="344" height="380" loading="lazy" data-variant-img>
+        </a>
+        <div class="feature-body">
           <p class="eyebrow">Identité visuelle · Exercice de formation</p>
           <h3>Nautilus Club — trois pistes de logo</h3>
           <p>Le sujet était imposé : un club de plongée nommé « Nautilus Club ». La conception graphique est entièrement personnelle. Trois directions différentes, de la plus colorée à la plus graphique, pour explorer l'univers sous-marin.</p>
+          <div class="variants variants-logos" role="group" aria-label="Pistes de logo">
+            <button aria-pressed="true" data-src="images/affiches/nautilus-retro.jpg" data-srcset="images/affiches/nautilus-retro.jpg" data-full="images/affiches/nautilus-retro.jpg" data-legende="Cercle à bandes dans des dégradés de bleus, titre en arc." data-alt="Logo Nautilus Club : plongeur en silhouette blanche dans un cercle à bandes horizontales bleu clair, bleu roi et bleu nuit, titre en arc au-dessus.">
+              <img src="images/affiches/nautilus-retro.jpg" alt="" width="344" height="380" loading="lazy">
+              <span>Rétro</span>
+            </button>
+            <button aria-pressed="false" data-src="images/affiches/nautilus-badge.jpg" data-srcset="images/affiches/nautilus-badge.jpg" data-full="images/affiches/nautilus-badge.jpg" data-legende="Badge hexagonal monochrome : masque, poissons et coraux." data-alt="Logo Nautilus Club : écusson hexagonal noir et blanc avec un masque de plongée, des poissons, des coraux et le nom en lettres détourées.">
+              <img src="images/affiches/nautilus-badge.jpg" alt="" width="555" height="768" loading="lazy">
+              <span>Écusson</span>
+            </button>
+            <button aria-pressed="false" data-src="images/affiches/nautilus-flat.jpg" data-srcset="images/affiches/nautilus-flat.jpg" data-full="images/affiches/nautilus-flat.jpg" data-legende="Silhouettes, ligne d'eau et soleil orange en aplats." data-alt="Logo Nautilus Club : plongeur et gros poisson en silhouettes gris anthracite dans un cercle bleu canard, soleil orange au-dessus de la ligne d'eau.">
+              <img src="images/affiches/nautilus-flat.jpg" alt="" width="592" height="714" loading="lazy">
+              <span>Flat</span>
+            </button>
+          </div>
+          <p class="legende" data-variant-legende aria-live="polite">Cercle à bandes dans des dégradés de bleus, titre en arc.</p>
+          <ul class="tags"><li>Illustrator</li><li>Logo</li><li>Vectoriel</li><li>Déclinaisons</li></ul>
         </div>
-        <div class="logos-grid">
-          <figure>
-            <a href="images/affiches/nautilus-retro.jpg" target="_blank" rel="noopener">
-              <img src="images/affiches/nautilus-retro.jpg" alt="Logo Nautilus Club : plongeur en silhouette blanche dans un cercle à bandes horizontales bleu clair, bleu roi et bleu nuit, titre en arc au-dessus." width="344" height="380" loading="lazy">
-            </a>
-            <figcaption><strong>Rétro</strong> Cercle à bandes dans des dégradés de bleus, titre en arc.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/affiches/nautilus-badge.jpg" target="_blank" rel="noopener">
-              <img src="images/affiches/nautilus-badge.jpg" alt="Logo Nautilus Club : écusson hexagonal noir et blanc avec un masque de plongée, des poissons, des coraux et le nom en lettres détourées." width="555" height="768" loading="lazy">
-            </a>
-            <figcaption><strong>Écusson</strong> Badge hexagonal monochrome : masque, poissons et coraux.</figcaption>
-          </figure>
-          <figure>
-            <a href="images/affiches/nautilus-flat.jpg" target="_blank" rel="noopener">
-              <img src="images/affiches/nautilus-flat.jpg" alt="Logo Nautilus Club : plongeur et gros poisson en silhouettes gris anthracite dans un cercle bleu canard, soleil orange au-dessus de la ligne d'eau." width="592" height="714" loading="lazy">
-            </a>
-            <figcaption><strong>Flat</strong> Silhouettes, ligne d'eau et soleil orange en aplats.</figcaption>
-          </figure>
-        </div>
-        <ul class="tags"><li>Illustrator</li><li>Logo</li><li>Vectoriel</li><li>Déclinaisons</li></ul>
       </article>
       </div>
     </section>
@@ -549,164 +586,39 @@
     <!-- À PROPOS -->
     <section id="apropos" class="section container decoupe">
       <div class="ecran">
-      <h2 class="section-title">À propos &amp; parcours</h2>
-      <div class="about">
-        <div class="avatar" aria-hidden="true">KL</div>
-        <div>
+      <article class="feature feature-portrait">
+        <h2 class="section-title">À propos &amp; parcours</h2>
+        <div class="feature-media portrait"><canvas data-portrait role="img" aria-label="Portrait dessiné de Kamel LEKCIR : cheveux blancs bouclés, lunettes et chemise noire" width="800" height="1000"></canvas></div>
+        <div class="feature-body">
           <p>Infographiste basé à Mulhouse, titulaire d'un titre RNCP, je suis formé à toute la chaîne graphique : création, mise en page, préparation de fichiers, BAT, impression numérique et finition. J'ai travaillé en imprimerie et signalétique sur presses Canon et Konica Minolta.</p>
           <p>J'ai aussi une double compétence web (HTML, CSS, JavaScript, PHP) et plus de 15 ans d'expérience de la relation client.</p>
           <p>Curieux, je mène mes propres projets de l'idée au résultat, avec l'aide de l'IA : une appli Android TV, un jeu de flipper 3D, une webcam à décor virtuel, des vidéos animées et des pièces imprimées en 3D.</p>
           <p>Je suis éligible à la POE (Préparation Opérationnelle à l'Emploi).</p>
         </div>
-      </div>
+      </article>
       </div>
 
       <div class="ecran">
-      <div class="atelier">
-        <h3 class="timeline-title">En atelier : impression numérique</h3>
-        <div class="atelier-grid">
-          <figure class="atelier-fig">
-            <svg viewBox="0 30 480 240" role="img" aria-label="Illustration : presse numérique de production avec magasins papier et finisseur, poste de travail affichant une imposition de cartes sur deux feuilles">
-              <rect class="scene-bg" y="30" width="480" height="240" rx="14"/>
-              <ellipse cx="180" cy="256" rx="170" ry="9" fill="#000" opacity=".12"/>
-              <!-- finisseur -->
-              <rect x="20" y="130" width="82" height="120" rx="3" fill="#8f99a6"/>
-              <rect x="20" y="124" width="82" height="9" rx="2" fill="#6b7480"/>
-              <line x1="61" y1="140" x2="61" y2="244" stroke="#7a8490" stroke-width="2"/>
-              <polygon points="24,124 12,104 16,102 34,124" fill="#5b6470"/>
-              <rect x="10" y="98" width="18" height="5" rx="1" fill="#fff" transform="rotate(-58 19 100)"/>
-              <rect x="40" y="108" width="40" height="16" rx="2" fill="#6b7480"/>
-              <rect x="44" y="103" width="32" height="5" fill="#fff"/>
-              <rect x="44" y="100" width="32" height="3" fill="#38bdf8"/>
-              <!-- moteur -->
-              <rect x="102" y="96" width="92" height="16" rx="3" fill="#3a404a"/>
-              <rect x="110" y="90" width="76" height="7" rx="2" fill="#2b3038"/>
-              <rect x="102" y="112" width="92" height="104" fill="#1e3a8a"/>
-              <rect x="102" y="112" width="92" height="6" fill="#2748a8"/>
-              <line x1="160" y1="122" x2="160" y2="210" stroke="#17306f" stroke-width="2"/>
-              <rect x="166" y="150" width="4" height="22" rx="2" fill="#17306f"/>
-              <rect x="102" y="216" width="92" height="34" fill="#2b3038"/>
-              <rect x="114" y="224" width="68" height="4" rx="2" fill="#4b525d"/>
-              <rect x="114" y="238" width="68" height="4" rx="2" fill="#4b525d"/>
-              <!-- écran tactile -->
-              <line x1="186" y1="98" x2="200" y2="84" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/>
-              <rect x="190" y="52" width="48" height="34" rx="4" fill="#2b3038"/>
-              <rect x="194" y="56" width="40" height="26" rx="2" fill="#7dd3fc"/>
-              <rect x="197" y="60" width="14" height="8" rx="1" fill="#fff"/>
-              <rect x="214" y="60" width="17" height="8" rx="1" fill="#fff" opacity=".7"/>
-              <rect x="197" y="71" width="34" height="7" rx="1" fill="#0ea5e9"/>
-              <!-- magasins papier -->
-              <rect x="194" y="120" width="140" height="130" rx="3" fill="#a7b0bb"/>
-              <rect x="194" y="114" width="140" height="9" rx="2" fill="#8f99a6"/>
-              <rect x="202" y="134" width="124" height="32" rx="2" fill="#b9c1ca"/>
-              <rect x="202" y="172" width="124" height="32" rx="2" fill="#b9c1ca"/>
-              <rect x="202" y="210" width="124" height="32" rx="2" fill="#b9c1ca"/>
-              <rect x="236" y="146" width="62" height="6" rx="3" fill="#4b525d"/>
-              <rect x="236" y="184" width="62" height="6" rx="3" fill="#4b525d"/>
-              <rect x="236" y="222" width="62" height="6" rx="3" fill="#4b525d"/>
-              <circle cx="30" cy="252" r="3" fill="#2b3038"/><circle cx="96" cy="252" r="3" fill="#2b3038"/>
-              <circle cx="110" cy="252" r="3" fill="#2b3038"/><circle cx="186" cy="252" r="3" fill="#2b3038"/>
-              <circle cx="204" cy="252" r="3" fill="#2b3038"/><circle cx="324" cy="252" r="3" fill="#2b3038"/>
-              <!-- poste de travail : imposition -->
-              <rect x="344" y="206" width="128" height="8" rx="2" fill="#8b6b4f"/>
-              <rect x="352" y="214" width="6" height="38" fill="#6f5440"/>
-              <rect x="458" y="214" width="6" height="38" fill="#6f5440"/>
-              <rect x="350" y="118" width="116" height="76" rx="5" fill="#2b3038"/>
-              <rect x="355" y="123" width="106" height="62" rx="2" fill="#f1f5f9"/>
-              <rect x="355" y="123" width="106" height="7" fill="#2563eb"/>
-              <rect x="355" y="130" width="12" height="55" fill="#e2e8f0"/>
-              <rect x="371" y="135" width="40" height="44" fill="#fff" stroke="#cbd5e1"/>
-              <rect x="415" y="135" width="40" height="44" fill="#fff" stroke="#cbd5e1"/>
-              <g fill="#38bdf8">
-                <rect x="374" y="138" width="10" height="11"/><rect x="386" y="138" width="10" height="11"/><rect x="398" y="138" width="10" height="11"/>
-                <rect x="374" y="151" width="10" height="11"/><rect x="386" y="151" width="10" height="11"/><rect x="398" y="151" width="10" height="11"/>
-                <rect x="374" y="164" width="10" height="11"/><rect x="386" y="164" width="10" height="11"/><rect x="398" y="164" width="10" height="11"/>
-              </g>
-              <g fill="#cbd5e1">
-                <rect x="418" y="138" width="10" height="11"/><rect x="430" y="138" width="10" height="11"/><rect x="442" y="138" width="10" height="11"/>
-                <rect x="418" y="151" width="10" height="11"/><rect x="430" y="151" width="10" height="11"/><rect x="442" y="151" width="10" height="11"/>
-                <rect x="418" y="164" width="10" height="11"/><rect x="430" y="164" width="10" height="11"/><rect x="442" y="164" width="10" height="11"/>
-              </g>
-              <rect x="401" y="194" width="14" height="10" fill="#3a404a"/>
-              <rect x="388" y="203" width="40" height="4" rx="2" fill="#3a404a"/>
-            </svg>
-            <figcaption><strong>Konica Minolta · Accurio Flux</strong> : imposition, gestion des travaux et tirages de test</figcaption>
-          </figure>
-
-          <figure class="atelier-fig">
-            <svg viewBox="0 30 480 240" role="img" aria-label="Illustration : poste de travail affichant une file d'impression et un contrôle couleur CMJN, à côté d'une presse numérique avec magasins papier et finisseur livret">
-              <rect class="scene-bg" y="30" width="480" height="240" rx="14"/>
-              <ellipse cx="305" cy="256" rx="160" ry="9" fill="#000" opacity=".12"/>
-              <!-- poste de travail : file d'impression -->
-              <rect x="8" y="206" width="128" height="8" rx="2" fill="#8b6b4f"/>
-              <rect x="16" y="214" width="6" height="38" fill="#6f5440"/>
-              <rect x="122" y="214" width="6" height="38" fill="#6f5440"/>
-              <rect x="14" y="118" width="116" height="76" rx="5" fill="#2b3038"/>
-              <rect x="19" y="123" width="106" height="62" rx="2" fill="#f8fafc"/>
-              <rect x="19" y="123" width="106" height="7" fill="#1f2937"/>
-              <g>
-                <rect x="23" y="135" width="7" height="7" fill="#cbd5e1"/><rect x="33" y="137" width="36" height="4" rx="2" fill="#94a3b8"/><rect x="73" y="137" width="11" height="4" rx="2" fill="#22c55e"/>
-                <rect x="23" y="145" width="7" height="7" fill="#cbd5e1"/><rect x="33" y="147" width="30" height="4" rx="2" fill="#94a3b8"/><rect x="73" y="147" width="11" height="4" rx="2" fill="#f59e0b"/>
-                <rect x="23" y="155" width="7" height="7" fill="#cbd5e1"/><rect x="33" y="157" width="38" height="4" rx="2" fill="#94a3b8"/><rect x="73" y="157" width="11" height="4" rx="2" fill="#3b82f6"/>
-                <rect x="23" y="165" width="7" height="7" fill="#cbd5e1"/><rect x="33" y="167" width="26" height="4" rx="2" fill="#94a3b8"/><rect x="73" y="167" width="11" height="4" rx="2" fill="#22c55e"/>
-                <rect x="23" y="175" width="61" height="4" rx="2" fill="#e2e8f0"/><rect x="23" y="175" width="38" height="4" rx="2" fill="#3b82f6"/>
-              </g>
-              <line x1="89" y1="133" x2="89" y2="182" stroke="#e2e8f0"/>
-              <rect x="94" y="134" width="26" height="34" fill="#fff" stroke="#cbd5e1"/>
-              <rect x="97" y="137" width="20" height="14" fill="#a78bfa"/>
-              <circle cx="111" cy="141" r="3" fill="#facc15"/>
-              <rect x="97" y="154" width="20" height="2" fill="#cbd5e1"/><rect x="97" y="159" width="14" height="2" fill="#cbd5e1"/>
-              <rect x="94" y="172" width="6" height="6" fill="#06b6d4"/><rect x="101" y="172" width="6" height="6" fill="#ec4899"/>
-              <rect x="108" y="172" width="6" height="6" fill="#facc15"/><rect x="115" y="172" width="6" height="6" fill="#111827"/>
-              <rect x="65" y="194" width="14" height="10" fill="#3a404a"/>
-              <rect x="52" y="203" width="40" height="4" rx="2" fill="#3a404a"/>
-              <!-- magasins papier -->
-              <rect x="150" y="132" width="92" height="118" rx="3" fill="#cfd4da"/>
-              <rect x="150" y="126" width="92" height="9" rx="2" fill="#b4bac2"/>
-              <rect x="157" y="145" width="78" height="28" rx="2" fill="#e3e6ea"/>
-              <rect x="157" y="179" width="78" height="28" rx="2" fill="#e3e6ea"/>
-              <rect x="157" y="213" width="78" height="28" rx="2" fill="#e3e6ea"/>
-              <rect x="176" y="156" width="40" height="5" rx="2.5" fill="#6b7280"/>
-              <rect x="176" y="190" width="40" height="5" rx="2.5" fill="#6b7280"/>
-              <rect x="176" y="224" width="40" height="5" rx="2.5" fill="#6b7280"/>
-              <!-- moteur -->
-              <rect x="246" y="92" width="92" height="14" rx="3" fill="#9ca3af"/>
-              <rect x="256" y="86" width="72" height="7" rx="2" fill="#6b7280"/>
-              <rect x="242" y="106" width="100" height="110" fill="#f1f2f4"/>
-              <rect x="242" y="106" width="100" height="5" fill="#dfe2e6"/>
-              <line x1="292" y1="118" x2="292" y2="210" stroke="#d3d7dc" stroke-width="2"/>
-              <rect x="252" y="118" width="26" height="3" rx="1.5" fill="#dc2626"/>
-              <circle cx="330" cy="120" r="3" fill="#22c55e"/>
-              <rect x="298" y="150" width="4" height="22" rx="2" fill="#c6cbd1"/>
-              <rect x="242" y="216" width="100" height="34" fill="#cfd4da"/>
-              <rect x="254" y="224" width="76" height="4" rx="2" fill="#9ca3af"/>
-              <rect x="254" y="238" width="76" height="4" rx="2" fill="#9ca3af"/>
-              <!-- écran tactile -->
-              <line x1="336" y1="98" x2="348" y2="82" stroke="#4b5563" stroke-width="5" stroke-linecap="round"/>
-              <rect x="334" y="50" width="48" height="34" rx="4" fill="#374151"/>
-              <rect x="338" y="54" width="40" height="26" rx="2" fill="#93c5fd"/>
-              <rect x="341" y="58" width="16" height="9" rx="1" fill="#fff"/>
-              <rect x="360" y="58" width="15" height="9" rx="1" fill="#fff" opacity=".7"/>
-              <rect x="341" y="70" width="34" height="6" rx="1" fill="#2563eb"/>
-              <!-- finisseur livret -->
-              <rect x="342" y="128" width="112" height="122" rx="3" fill="#e3e6ea"/>
-              <rect x="342" y="122" width="112" height="9" rx="2" fill="#c6cbd1"/>
-              <line x1="398" y1="140" x2="398" y2="244" stroke="#cfd4da" stroke-width="2"/>
-              <polygon points="454,146 474,134 476,139 454,154" fill="#9ca3af"/>
-              <rect x="455" y="133" width="18" height="4" fill="#fff" transform="rotate(-31 464 135)"/>
-              <polygon points="454,196 472,190 472,196 454,204" fill="#9ca3af"/>
-              <rect x="356" y="150" width="30" height="20" rx="2" fill="#cfd4da"/>
-              <rect x="360" y="146" width="22" height="4" fill="#fff"/>
-              <rect x="360" y="143" width="22" height="3" fill="#ec4899"/>
-              <circle cx="160" cy="252" r="3" fill="#4b5563"/><circle cx="232" cy="252" r="3" fill="#4b5563"/>
-              <circle cx="252" cy="252" r="3" fill="#4b5563"/><circle cx="332" cy="252" r="3" fill="#4b5563"/>
-              <circle cx="352" cy="252" r="3" fill="#4b5563"/><circle cx="444" cy="252" r="3" fill="#4b5563"/>
-            </svg>
-            <figcaption><strong>Canon · Fiery</strong> : file d'impression, gestion de la couleur et contrôle de conformité</figcaption>
-          </figure>
+      <article class="feature feature-reverse feature-large" data-variants>
+        <a class="feature-media cadre-atelier" href="images/atelier/konica-minolta.svg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+          <img src="images/atelier/konica-minolta.svg" srcset="images/atelier/konica-minolta.svg" alt="Illustration : presse numérique de production avec magasins papier et finisseur, poste de travail affichant une imposition de cartes sur deux feuilles" width="960" height="480" loading="lazy" data-variant-img>
+        </a>
+        <div class="feature-body">
+          <h3>En atelier : impression numérique</h3>
+          <div class="variants variants-large" role="group" aria-label="Presses">
+            <button aria-pressed="true" data-src="images/atelier/konica-minolta.svg" data-srcset="images/atelier/konica-minolta.svg" data-full="images/atelier/konica-minolta.svg" data-legende="Konica Minolta · Accurio Flux : imposition, gestion des travaux et tirages de test" data-alt="Illustration : presse numérique de production avec magasins papier et finisseur, poste de travail affichant une imposition de cartes sur deux feuilles">
+              <img src="images/atelier/konica-minolta.svg" alt="" width="960" height="480" loading="lazy">
+              <span>Konica Minolta</span>
+            </button>
+            <button aria-pressed="false" data-src="images/atelier/canon.svg" data-srcset="images/atelier/canon.svg" data-full="images/atelier/canon.svg" data-legende="Canon · Fiery : file d'impression, gestion de la couleur et contrôle de conformité" data-alt="Illustration : poste de travail affichant une file d'impression et un contrôle couleur CMJN, à côté d'une presse numérique avec magasins papier et finisseur livret">
+              <img src="images/atelier/canon.svg" alt="" width="960" height="480" loading="lazy">
+              <span>Canon</span>
+            </button>
+          </div>
+          <p class="legende" data-variant-legende aria-live="polite">Konica Minolta · Accurio Flux : imposition, gestion des travaux et tirages de test</p>
+          <p class="credits">Illustrations flat design réalisées avec Claude pour évoquer le matériel utilisé, sans reprendre les visuels des fabricants.</p>
         </div>
-        <p class="credits">Illustrations flat design réalisées avec Claude pour évoquer le matériel utilisé, sans reprendre les visuels des fabricants.</p>
-      </div>
+      </article>
       </div>
 
       <div class="ecran">
@@ -833,6 +745,7 @@
 
   <script src="script.js"></script>
   <script type="module" src="js/accueil-avatar.js"></script>
+  <script type="module" src="js/portrait.js"></script>
   <script type="module" src="js/navigation.js"></script>
 </body>
 </html>
