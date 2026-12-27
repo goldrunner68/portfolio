@@ -35,6 +35,7 @@ Sur ordinateur (au moins 1081 × 560 px), chaque section occupe un écran et on 
 
 - **Une vidéo ou un modèle 3D** : dans `#videos` ou `#impression-3d`, ajouter une vignette (`<button>` dans `.variants`) et sa fiche (`<div data-fiche inert>`), dans le même ordre. Les fiches sont superposées : la place ne change pas d'un texte à l'autre. Pour une vidéo, `data-video` est l'identifiant YouTube.
 - **Une affiche ou un visuel** : copier un bloc `<div class="ecran">` avec son `<article class="feature">` dans la section `#affiches` d'`index.html`, puis changer l'identifiant, l'image et le texte, et ajouter sa vignette dans la liste `sommaire`. Ajouter `feature-reverse` à la classe pour placer l'image à droite : les images alternent droite/gauche d'un écran à l'autre (zigzag), garder cette alternance. `feature-large` donne une grande image en largeur ; `data-variants` active les vignettes qui changent l'image et sa légende.
+- **Les étapes d'une création** : voir la fiche `#g-indiana` : une vignette par étape dans `variants variants-etapes`, avec sa légende dans `data-legende`.
 - **Un modèle 3D** : copier un bloc `<article class="card">` dans la section `#impression-3d`.
 - **Une vidéo YouTube** : copier un bloc `<figure class="video">` dans la section `#videos` et remplacer l'identifiant de la vidéo (`data-youtube` et l'adresse de la miniature).
 

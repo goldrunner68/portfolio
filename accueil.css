@@ -36,6 +36,14 @@
 .cadre-logo img { padding: 6%; }
 .variants-logos button { width: 104px; }
 .variants-logos img { aspect-ratio: 1; object-fit: contain; background: #fff; padding: 6px; }
+/* Étapes d'une affiche : vignettes égales sur une ligne, quatre par ligne sur téléphone */
+.variants-etapes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; margin-top: .5rem; }
+@media (min-width: 1081px) { .variants-etapes { max-width: 90dvh; } }
+.variants-etapes button { width: auto; min-width: 0; }
+.variants-etapes span { font-size: .7rem; white-space: nowrap; }
+@media (max-width: 720px) { .variants-etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#g-indiana .legende { min-height: 1.6em; font-weight: 600; }
+#g-indiana .credits { text-align: left; margin-top: .8rem; }
 .legende { min-height: 3.2em; margin: .6rem 0 .4rem; font-size: .92rem; color: var(--text); }
 .sommaire a { width: 78px; border-radius: 8px; overflow: hidden; background: var(--surface); color: var(--muted); text-align: center; text-decoration: none; box-shadow: 0 0 0 1px var(--border); transition: box-shadow .2s, color .2s; }
 .sommaire a:hover { color: var(--text); box-shadow: 0 0 0 2px var(--accent); }
