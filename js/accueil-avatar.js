@@ -9,13 +9,13 @@ const cible = { x: 0, y: 0 }, vue = { x: 0, y: 0, s: .4, c: 0 };
 let salut = 0, visible = false, pause = calme.matches, image = 0, avant = 0, clin = 1800, dernier = -1e9;
 // Bras qui salue, en pixels de la photo d'origine (visage centré en 910, 410). k = 0 : le long du corps, 1 : levé ; onde : balancement.
 // L'avant-bras passe devant le buste, puis la main se retourne : on voit le dos, puis la paume.
-const mel = (a, b, t) => a + (b - a) * t, teinte = (a, b, t) => `rgb(${a.map((v, i) => Math.round(mel(v, b[i], t)))})`;
+const mel = (a, b, t) => a + (b - a) * t;
 function bras(e, X, Y, k, onde) {
   if (k <= 0) return;
   const P = (a, b) => [X + (a - 910) * e, Y + (b - 410) * e], epaule = P(634, 814), coude = P(mel(548, 428, k) + onde * 6, mel(1230, 1015, k));
   const angle = mel(Math.PI, .13, k) + onde * .17, l = mel(420, 365, k) * (1 - .4 * Math.sin(Math.PI * k)) * e, d = [Math.sin(angle), -Math.cos(angle)], p = [coude[0] + d[0] * l, coude[1] + d[1] * l];
-  const T = [31, 30, 37], tour = Math.cos(Math.PI * doux((k - .55) / .35));
-  tracerBras(ctx, e, epaule, coude, p, d, teinte([21, 20, 26], T, k), tour < 0 ? POSES.ouverte : POSES.dos, angle + onde * .16, tour < 0 ? 1 : -1, Math.max(.22, Math.abs(tour)));
+  const tour = Math.cos(Math.PI * doux((k - .55) / .35));
+  tracerBras(ctx, e, epaule, coude, p, d, 'rgb(31 30 37)', tour < 0 ? POSES.ouverte : POSES.dos, angle + onde * .16, tour < 0 ? 1 : -1, Math.max(.22, Math.abs(tour)));
 }
 function tracerBras(x, e, epaule, coude, p, d, manche, pose, angle, miroir, large) {
   const pt = (h, w) => [p[0] - d[0] * h * e - d[1] * w * e, p[1] - d[1] * h * e + d[0] * w * e], boule = (q, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(...q, r * e, 0, 7); x.fill(); };
@@ -68,7 +68,7 @@ function dessinerEntree(W, H, e, X, Y) {
   dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, devant.width, devant.height);
   // Le corps qui dépasse du cadre à gauche
   dctx.save(); dctx.beginPath(); dctx.rect(0, 0, Math.round(m.x * r) + 1, m.y * r + H); dctx.clip(); dctx.translate(m.x * r + px + gx, m.y * r + py); dctx.rotate(penche); dctx.translate(-px, -py); dctx.drawImage(corps, 0, 0); dctx.restore();
-  tracerBras(dctx, e, epaule, coude, main, d, teinte([21, 20, 26], [31, 30, 37], Math.min(1, va * 1.5)), t > 1000 && t < 2480 ? POSES.poing : t > 3130 && t < 4060 ? POSES.index : POSES.ouverte, mel(Math.atan2(d[0], -d[1]), AD, pousse * (1 - leve)), 1, 1);
+  tracerBras(dctx, e, epaule, coude, main, d, 'rgb(31 30 37)', t > 1000 && t < 2480 ? POSES.poing : t > 3130 && t < 4060 ? POSES.index : POSES.ouverte, mel(Math.atan2(d[0], -d[1]), AD, pousse * (1 - leve)), 1, 1);
 }
 function dessiner() {
   const W = toile.width, H = toile.height; if (!W) return; const e = W * bloc.clientWidth / toile.clientWidth / 1120, X = 675 * e, Y = (grand.matches ? 226 : 245) * e;
