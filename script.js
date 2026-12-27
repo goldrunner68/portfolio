@@ -185,7 +185,8 @@ const observer = new IntersectionObserver(
         observer.unobserve(e.target);
       }
     }),
-  { threshold: 0.12 }
+  // Distance fixe, pas un pourcentage : une section plus haute que l'écran ne l'atteindrait jamais
+  { rootMargin: "0px 0px -60px 0px" }
 );
 document.querySelectorAll(".section, .card").forEach((el) => {
   el.classList.add("reveal");
