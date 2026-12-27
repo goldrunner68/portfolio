@@ -1,6 +1,5 @@
 /* Styles propres à la page d'accueil (les autres pages n'utilisent que style.css) */
 .variants-large button { width: 118px; }
-@media (max-width: 720px) { .variants-large { flex-wrap: wrap; } }
 /* Grande image d'un côté, texte et vignettes de l'autre. Le cadre garde sa taille quand l'image change. */
 .feature-large { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .feature-large.feature-reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
@@ -27,7 +26,7 @@
 .variants-videos { margin-bottom: 1.1rem; }
 .video-frame img.fading { opacity: 0; }
 #videos .credits { text-align: left; }
-@media (max-width: 720px) { .fiches + .variants-large { display: grid; grid-template-columns: repeat(3, 1fr); } .fiches + .variants-large button { width: auto; min-width: 0; } #videos .video-frame { max-width: 320px; margin-inline: auto; } }
+@media (max-width: 720px) { #videos .video-frame { max-width: 320px; margin-inline: auto; } }
 .cadre-32 { aspect-ratio: 3 / 2; background: radial-gradient(circle at 50% 40%, #4a4f5c, #1c1e24 80%); }
 .cadre-logo { aspect-ratio: 1; background: #fff; }
 .cadre-atelier { aspect-ratio: 2; background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
@@ -36,12 +35,11 @@
 .cadre-logo img { padding: 6%; }
 .variants-logos button { width: 104px; }
 .variants-logos img { aspect-ratio: 1; object-fit: contain; background: #fff; padding: 6px; }
-/* Étapes d'une affiche : vignettes égales sur une ligne, quatre par ligne sur téléphone */
+/* Étapes d'une affiche : vignettes égales sur une ligne */
 .variants-etapes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; margin-top: .5rem; }
 @media (min-width: 1081px) { .variants-etapes { max-width: 90dvh; } }
 .variants-etapes button { width: auto; min-width: 0; }
 .variants-etapes span { font-size: .7rem; white-space: nowrap; }
-@media (max-width: 720px) { .variants-etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #g-indiana .legende { min-height: 1.6em; font-weight: 600; }
 #g-indiana .credits { text-align: left; margin-top: .8rem; }
 .legende { min-height: 3.2em; margin: .6rem 0 .4rem; font-size: .92rem; color: var(--text); }
@@ -52,8 +50,16 @@
 .variants + .btn, .variants + .tags + .btn { margin-top: 1.25rem; }
 .tables-mini a { width: 104px; border-radius: 8px; overflow: hidden; background: var(--surface); color: var(--muted); text-align: center; text-decoration: none; box-shadow: 0 0 0 1px var(--border); transition: box-shadow .2s, color .2s; }
 .tables-mini a:hover { color: var(--text); box-shadow: 0 0 0 2px var(--accent); }
-@media (max-width: 720px) { .tables-mini { gap: .5rem; } .tables-mini a { flex: 1 1 0; width: auto; min-width: 0; } .tables-mini span { font-size: .68rem; } }
 .tables-mini img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
+
+/* Téléphone : les vignettes occupent toute la largeur, quatre par ligne (trois s'il y en a deux, trois, cinq ou six) ; une ligne incomplète est centrée */
+@media (max-width: 720px) {
+  main .variants.variants { --n: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  main .variants.variants:is(:has(> :last-child:nth-child(-n + 3)), :has(> :last-child:nth-child(5)), :has(> :last-child:nth-child(6))) { --n: 3; }
+  main .variants.variants > * { flex: 0 0 auto; width: calc((100% - (var(--n) - 1) * .5rem) / var(--n) - .1px); min-width: 0; }
+  main .variants.variants span { font-size: .7rem; }
+}
+.ecran:focus, main > section:focus { outline: none; }
 
 /* Accueil : avatar qui salue */
 .hero-salut { padding-bottom: 0; align-items: stretch; gap: 1rem; }
@@ -107,7 +113,6 @@
     content: ""; position: absolute; z-index: 5; left: calc((var(--vw) - var(--cl)) / 2); top: calc((var(--h) - var(--ch)) / 2); width: var(--cl); height: var(--ch); outline: 1px solid #f5b428; pointer-events: none;
     background: linear-gradient(90deg, transparent 38.1%, #f5b42899 38.1% 38.3%, transparent 38.3% 61.7%, #f5b42899 61.7% 61.9%, transparent 61.9%);
   }
-  .ecran:focus, main > section:focus { outline: none; }
   .ecran + .ecran { margin-top: 0; }
   main > section.reveal { transform: none; }
   main > .decoupe.reveal { opacity: 1; }
@@ -259,4 +264,27 @@
   /* Thème clair : cadre neutre, sans violet */
   [data-theme="light"] .hero-salut .avatar-salut::before { background: rgb(31 30 37 / .09); }
   [data-theme="light"] .hero-salut .avatar-salut::after { border: 1.5px solid #1f1e25; }
+}
+
+/* Changement d'écran sur ordinateur : l'écran suivant est une feuille qui arrive du côté où l'on va et se pose sur le tas (js/navigation.js) */
+@media (min-width: 1081px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  main { view-transition-name: feuille; background: var(--bg); }
+  .fleche-prec { view-transition-name: fleche-prec; }
+  .fleche-suiv { view-transition-name: fleche-suiv; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(root), ::view-transition-old(fleche-prec), ::view-transition-old(fleche-suiv) { display: none; }
+  ::view-transition-image-pair(feuille) { isolation: auto; }
+  ::view-transition-old(feuille) { animation: dessous var(--duree) ease-out both; }
+  ::view-transition-new(feuille) { animation: cote-pose var(--duree) both; }
+  html { --cote: 1; --duree: 1s; }
+  html[data-sens="gauche"] { --cote: -1; }
+}
+@keyframes dessous { 35%, to { filter: brightness(.5); } }
+/* Vu du dessus de la table : la feuille est plus grande tant qu'elle est près des yeux, puis elle descend se poser.
+   L'ombre est large et loin quand la feuille est haute, fine et proche quand elle touche le tas. */
+@keyframes cote-pose {
+  /* un seul mouvement : la feuille se réduit pendant tout le trajet et atteint sa taille normale en se calant */
+  0% { opacity: .6; transform: translateX(calc(var(--cote) * 145%)) scale(1.9); box-shadow: 0 90px 130px rgb(0 0 0 / .75); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
+  92% { opacity: 1; transform: translateX(0) scale(1); box-shadow: 0 2px 8px rgb(0 0 0 / .5); }
+  100% { transform: translateX(0) scale(1); box-shadow: 0 0 0 rgb(0 0 0 / 0); }
 }

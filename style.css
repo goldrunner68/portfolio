@@ -236,7 +236,7 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 .feature-body > p:not(.eyebrow):not(.credits) { color: var(--muted); max-width: 55ch; margin-bottom: 1rem; }
 @media (max-width: 720px) {
   .feature, .feature-reverse, .feature-reverse.feature-portrait { grid-template-columns: 1fr; }
-  .feature-media { max-width: 360px; margin-inline: auto; }
+  .feature-media { width: 100%; max-width: 360px; margin-inline: auto; } /* largeur fixée : la place est réservée avant le chargement de l'image */
   .feature-reverse .feature-media { order: 0; max-width: 100%; }
   .feature-reverse.feature-portrait .feature-media { max-width: 360px; }
 }

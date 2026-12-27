@@ -31,6 +31,8 @@ Pour toute modification HTML, CSS ou JavaScript, **toujours utiliser le plugin `
 
 Sur ordinateur (au moins 1081 × 560 px), chaque section occupe un écran et on avance de gauche à droite. Une section longue porte la classe `decoupe` et contient plusieurs blocs `<div class="ecran">` : un bloc = un écran. Sur téléphone et tablette, la page reste verticale. Tous les écrans partagent le même **cadre de composition invisible** (largeur `--cl`, hauteur `--ch`, proportions du nombre d'or, réglés dans `accueil.css`) : le contenu va d'un bord à l'autre et les titres sont au même endroit. Pour afficher ce cadre, ajouter la classe `voir-cadre` à `<body>`. Le suivi des sections se construit tout seul à partir des `<section>` de la page.
 
+Sur ordinateur, le changement d'écran imite une feuille qui arrive du côté où l'on va et se pose sur le tas : mouvement et durée à la fin d'`accueil.css` (`cote-pose`, `--duree`), déclenchement dans `aller()` de `js/navigation.js`. Sans effet si le visiteur a demandé moins d'animations.
+
 ## Ajouter une réalisation
 
 - **Une vidéo ou un modèle 3D** : dans `#videos` ou `#impression-3d`, ajouter une vignette (`<button>` dans `.variants`) et sa fiche (`<div data-fiche inert>`), dans le même ordre. Les fiches sont superposées : la place ne change pas d'un texte à l'autre. Pour une vidéo, `data-video` est l'identifiant YouTube.
