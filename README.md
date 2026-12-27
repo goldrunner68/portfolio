@@ -13,7 +13,7 @@ Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, h
 | `style.css` | L'apparence commune à toutes les pages : couleurs, mise en page, thème clair/sombre, mobile |
 | `accueil.css` | Styles propres à l'accueil : avatar, écrans qui défilent de gauche à droite (ordinateur), flèches, suivi des sections |
 | `script.js` | Thème, menu mobile, livre photo, variantes d'affiches, comparateur avant/après, vidéos YouTube au clic, animations |
-| `js/accueil-avatar.js`, `js/avatar.js`, `js/mains.js` | Avatar dessiné qui salue à l'accueil (dessin repris du projet Pièce virtuelle) |
+| `js/accueil-avatar.js`, `js/avatar.js`, `js/mains.js` | Avatar dessiné qui salue à l'accueil (dessin repris du projet Pièce virtuelle). Sur ordinateur, une fois par visite : il tire le texte par le R, puis redresse la lettre ; un clic, une touche ou la molette passe à la fin |
 | `js/navigation.js` | Ordinateur : passage d'un écran à l'autre (molette, clavier, flèches rondes, suivi des sections) |
 | `images/3d/` | Photos des modèles imprimés en 3D (MakerWorld) |
 | `images/affiches/` | Affiches, étiquette, logos, publicité revisitée |

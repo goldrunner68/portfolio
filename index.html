@@ -12,6 +12,11 @@
       document.querySelector('meta[name="color-scheme"]').content = "light";
       document.querySelector('meta[name="theme-color"]').content = "#fbfaf7";
     }
+    // Entrée animée de l'accueil (ordinateur, une fois par visite) : le texte attend hors de l'écran ; affiché quoi qu'il arrive au bout de 3 s
+    if ((!location.hash || location.hash === "#accueil") && !sessionStorage.getItem("entree") && matchMedia("(min-width: 1081px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.dataset.panneau = "attente";
+      setTimeout(() => delete document.documentElement.dataset.panneau, 3000);
+    }
   </script>
   <title>Kamel LEKCIR — Infographiste print &amp; digital</title>
   <meta name="description" content="Portfolio de Kamel LEKCIR, infographiste print &amp; digital à Mulhouse : impression 3D, vidéos, affiches, photo noir &amp; blanc et sites web.">

@@ -243,14 +243,15 @@
   .hero-salut .hero-note { font-size: .85rem; margin-bottom: 1.25rem; }
 }
 
-/* Cadre de l'avatar : le fond reste derrière lui, le trait passe devant ; tous deux s'effacent vers le haut */
+/* Cadre de l'avatar : le fond reste derrière lui, le trait passe devant ; tous deux s'effacent vers le haut.
+   Hauteur liée à la largeur : le buste est coupé à la poitrine (plus haut, le corps paraît allongé) */
 @media (min-width: 1081px) and (min-height: 560px) {
   main > section.container.hero-salut:not(.decoupe) {
-    --l: var(--cl); --a: min(var(--l) * .5, var(--ch) * 1.04); flex-direction: row; align-items: center; gap: 1.5rem; justify-content: space-between;
+    --l: var(--cl); --a: min(var(--l) * .52, var(--ch)); flex-direction: row; align-items: center; gap: 1.5rem; justify-content: space-between;
     padding: calc((var(--h) - var(--ch)) / 2) calc((var(--vw) - var(--cl)) / 2);
   }
   .hero-salut .avatar-salut { align-self: center; margin-right: calc(var(--a) * .064); }
-  .hero-salut .avatar-salut canvas { aspect-ratio: auto; height: var(--ch); width: 106.4%; border-bottom-right-radius: 28px; }
+  .hero-salut .avatar-salut canvas { aspect-ratio: auto; height: calc(var(--a) * .97); width: 106.4%; border-bottom-right-radius: 28px; }
   .hero-salut .avatar-salut::before, .hero-salut .avatar-salut::after { content: ""; display: block; position: absolute; inset: 0 -6.4% 0 4.5%; border-radius: 28px; pointer-events: none; }
   .hero-salut .avatar-salut::before {
     background: color-mix(in srgb, var(--accent) 26%, transparent);
@@ -287,4 +288,14 @@
   0% { opacity: .6; transform: translateX(calc(var(--cote) * 145%)) scale(1.9); box-shadow: 0 90px 130px rgb(0 0 0 / .75); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
   92% { opacity: 1; transform: translateX(0) scale(1); box-shadow: 0 2px 8px rgb(0 0 0 / .5); }
   100% { transform: translateX(0) scale(1); box-shadow: 0 0 0 rgb(0 0 0 / 0); }
+}
+
+/* Entrée de l'accueil : l'avatar se penche, tire le texte par le R, puis redresse la lettre (js/accueil-avatar.js) */
+.bras-panneau { display: none; }
+.lettre { display: inline-block; font: inherit; color: inherit; transform-origin: 55% 95%; }
+@media (min-width: 1081px) and (min-height: 560px) {
+  html[data-panneau] .hero-salut .hero-text { visibility: hidden; }
+  .hero-salut .hero-text { position: relative; z-index: 1; }
+  .tire .hero-text { will-change: transform; }
+  .tire .bras-panneau { display: block; position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 }
