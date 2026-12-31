@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#121214">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f4f5">
   <script>
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
-    if (document.documentElement.dataset.theme === "light") {
-      document.querySelector('meta[name="color-scheme"]').content = "light";
-      document.querySelector('meta[name="theme-color"]').content = "#fbfaf7";
+    // Thème appliqué avant l'affichage : clair par défaut (papier), sauf si le visiteur a choisi le sombre
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    if (document.documentElement.dataset.theme === "dark") {
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+      document.querySelector('meta[name="theme-color"]').content = "#101418";
     }
   </script>
   <title>4D Pinball — Le flipper Android en relief, version test disponible</title>
@@ -21,7 +22,10 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bon-a-tirer.css">
+  <link rel="stylesheet" href="bon-a-tirer-pages.css">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -44,7 +48,7 @@
     <!-- EN-TÊTE -->
     <section class="hero app-hero pinball-hero container">
       <div class="hero-text">
-        <p class="badge-test"><span aria-hidden="true">●</span> Version test disponible : table Galaxie</p>
+        <p class="badge-test"><span aria-hidden="true">●</span> Version test disponible&nbsp;: table Galaxie</p>
         <h1 id="contenu" tabindex="-1">4D Pinball</h1>
         <p class="tagline">Votre écran devient la vitre d'un flipper. Penchez le téléphone, et la table prend du relief.</p>
         <div class="hero-actions">
@@ -52,7 +56,7 @@
           <a href="#tables" class="btn btn-ghost">Voir les 6 tables</a>
         </div>
       </div>
-      <img class="app-hero-free" src="images/4d-pinball/banniere.webp" alt="La table Galaxie de 4D Pinball vue de biais, avec sa fusée, ses bumpers allumés et sa rampe transparente." width="1024" height="500" fetchpriority="high">
+      <div class="hero-visuel"><img class="app-hero-free" src="images/4d-pinball/banniere.webp" alt="La table Galaxie de 4D Pinball vue de biais, avec sa fusée, ses bumpers allumés et sa rampe transparente." width="1024" height="500" fetchpriority="high"></div>
     </section>
 
     <!-- VERSION TEST -->
@@ -69,7 +73,7 @@
               <div>
                 <h3>Rejoignez le groupe des testeurs</h3>
                 <p>L'adhésion est immédiate. Les autres membres ne voient pas votre adresse.</p>
-                <a class="btn btn-primary" href="https://groups.google.com/g/4d-pinball-testers" target="_blank" rel="noopener">Rejoindre le groupe ↗</a>
+                <a class="btn btn-primary" href="https://groups.google.com/g/4d-pinball-testers" target="_blank" rel="noopener">Rejoindre le groupe&nbsp;↗</a>
               </div>
             </li>
             <li class="step">
@@ -77,12 +81,12 @@
               <div>
                 <h3>Devenez testeur et installez le jeu</h3>
                 <p>Ouvrez le lien, acceptez de devenir testeur, puis installez 4D Pinball depuis le Play Store.</p>
-                <a class="btn btn-primary" href="https://play.google.com/apps/testing/dev.mbdg.flipper4d" target="_blank" rel="noopener">S'inscrire au test ↗</a>
+                <a class="btn btn-primary" href="https://play.google.com/apps/testing/dev.mbdg.flipper4d" target="_blank" rel="noopener">S'inscrire au test&nbsp;↗</a>
               </div>
             </li>
           </ol>
           <div class="notice">
-            <p><strong>Un petit service :</strong> restez inscrit <strong>au moins 14 jours</strong>. Google demande 12 testeurs pendant 14 jours avant de pouvoir sortir le jeu pour tout le monde. Merci !</p>
+            <p><strong>Un petit service&nbsp;:</strong> restez inscrit <strong>au moins 14 jours</strong>. Google demande 12 testeurs pendant 14 jours avant de pouvoir sortir le jeu pour tout le monde. Merci&nbsp;!</p>
           </div>
         </div>
       </div>
@@ -90,7 +94,7 @@
 
     <!-- LES TABLES -->
     <section id="tables" class="section container">
-      <h2 class="section-title">La version complète : 6 tables</h2>
+      <h2 class="section-title">La version complète&nbsp;: 6 tables</h2>
       <p class="section-intro">Galaxie restera gratuite. Les cinq autres tables arriveront dans une prochaine mise à jour, à débloquer par un achat dans l'appli. Elles ne sont pas dans la version test.</p>
       <div class="app-gallery tables-gallery">
         <figure class="table-dispo">
@@ -136,9 +140,9 @@
           <h3>Des sensations de flipper</h3>
           <ul class="app-list">
             <li>Une bille en acier qui roule, rebondit et s'amortit sur les batteurs</li>
-            <li>Un lanceur à ressort : tirez, dosez, relâchez</li>
+            <li>Un lanceur à ressort&nbsp;: tirez, dosez, relâchez</li>
             <li>Des sons et des vibrations à chaque choc</li>
-            <li>Un coup sec bouscule la bille, mais trois d'affilée et c'est TILT !</li>
+            <li>Un coup sec bouscule la bille, mais trois d'affilée et c'est TILT&nbsp;!</li>
           </ul>
         </div>
         <div>
@@ -193,28 +197,28 @@
       <h2 class="section-title">Questions fréquentes</h2>
       <div class="faq">
         <details>
-          <summary>Que contient la version test ?</summary>
-          <p>La table Galaxie en entier : parties en 3 ou 5 billes, top 10 et effet de relief. Les cinq autres tables viendront plus tard.</p>
+          <summary>Que contient la version test&nbsp;?</summary>
+          <p>La table Galaxie en entier&nbsp;: parties en 3 ou 5 billes, top 10 et effet de relief. Les cinq autres tables viendront plus tard.</p>
         </details>
         <details>
-          <summary>Est-ce que je dois payer ?</summary>
+          <summary>Est-ce que je dois payer&nbsp;?</summary>
           <p>Non, la version test est gratuite, et la table Galaxie le restera. Les autres tables se débloqueront par un achat dans l'appli, quand elles sortiront.</p>
         </details>
         <details>
-          <summary>Est-ce que ça marche sur mon téléphone ?</summary>
-          <p>Oui, s'il est sous Android 12 ou plus récent. L'effet de relief utilise le gyroscope : sans gyroscope, le jeu fonctionne, mais la vue reste fixe. Le jeu n'existe pas sur iPhone.</p>
+          <summary>Est-ce que ça marche sur mon téléphone&nbsp;?</summary>
+          <p>Oui, s'il est sous Android 12 ou plus récent. L'effet de relief utilise le gyroscope&nbsp;: sans gyroscope, le jeu fonctionne, mais la vue reste fixe. Le jeu n'existe pas sur iPhone.</p>
         </details>
         <details>
-          <summary>Quand sort la version complète ?</summary>
+          <summary>Quand sort la version complète&nbsp;?</summary>
           <p>La date n'est pas encore fixée. Le jeu doit d'abord terminer son test avec Google.</p>
         </details>
         <details>
-          <summary>Quelles données sont collectées ?</summary>
-          <p>Aucune : le jeu n'a ni compte, ni publicité, ni pistage. Voir la <a href="https://goldrunner68.github.io/4d-pinball-privacy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+          <summary>Quelles données sont collectées&nbsp;?</summary>
+          <p>Aucune&nbsp;: le jeu n'a ni compte, ni publicité, ni pistage. Voir la <a href="https://goldrunner68.github.io/4d-pinball-privacy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
         </details>
         <details>
-          <summary>Comment signaler un bug ou une idée ?</summary>
-          <p>Écrivez-moi à <a href="mailto:mbdg.dev@laposte.net">mbdg.dev@laposte.net</a>.</p>
+          <summary>Comment signaler un bug ou une idée&nbsp;?</summary>
+          <p>Écrivez-moi&nbsp;: <button type="button" class="lien-mail" data-mail="dGVuLmV0c29wYWxAdmVkLmdkYm0=">afficher l'adresse mail</button>.</p>
         </details>
       </div>
     </section>

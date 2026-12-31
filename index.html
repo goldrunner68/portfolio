@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#121214">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f4f5">
   <script>
-    // Thème appliqué avant l'affichage : sombre par défaut, sauf si le visiteur a choisi le clair
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
-    if (document.documentElement.dataset.theme === "light") {
-      document.querySelector('meta[name="color-scheme"]').content = "light";
-      document.querySelector('meta[name="theme-color"]').content = "#fbfaf7";
+    // Thème appliqué avant l'affichage : clair par défaut (papier), sauf si le visiteur a choisi le sombre
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    if (document.documentElement.dataset.theme === "dark") {
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+      document.querySelector('meta[name="theme-color"]').content = "#101418";
     }
     // Entrée animée de l'accueil (ordinateur, une fois par visite) : le texte attend hors de l'écran ; affiché quoi qu'il arrive au bout de 3 s
     if ((!location.hash || location.hash === "#accueil") && !sessionStorage.getItem("entree") && matchMedia("(min-width: 1081px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)").matches) {
@@ -20,10 +20,23 @@
   </script>
   <title>Kamel LEKCIR — Infographiste print &amp; digital</title>
   <meta name="description" content="Portfolio de Kamel LEKCIR, infographiste print &amp; digital à Mulhouse : impression 3D, vidéos, affiches, photo noir &amp; blanc et sites web.">
+  <meta property="og:title" content="Kamel LEKCIR — Infographiste print &amp; digital">
+  <meta property="og:description" content="Portfolio de Kamel LEKCIR, infographiste print &amp; digital à Mulhouse : impression 3D, vidéos, affiches, photo noir &amp; blanc et sites web.">
+  <meta property="og:image" content="https://goldrunner68.github.io/portfolio/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Avatar dessiné de Kamel LEKCIR qui salue de la main, à côté de son nom en grand">
+  <meta property="og:url" content="https://goldrunner68.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="bon-a-tirer.css">
+  <link rel="stylesheet" href="bon-a-tirer-accueil.css">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -32,16 +45,16 @@
       <a href="#accueil" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
       <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
       <ul class="nav-links">
-        <li><a href="crt-overlay.html">Appli TV</a></li>
-        <li><a href="4d-pinball.html">Flipper</a></li>
-        <li><a href="#videos">Vidéos</a></li>
-        <li><a href="#impression-3d">3D</a></li>
-        <li><a href="#livre">Livre photo</a></li>
-        <li><a href="#projets">Projets web</a></li>
-        <li><a href="#affiches">Graphisme</a></li>
-        <li><a href="#apropos">À propos</a></li>
-        <li><a href="#competences">Compétences</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#applis" data-nom="Applis &amp; jeux">Applis &amp; jeux</a></li>
+        <li><a href="#videos" data-nom="Vidéos">Vidéos</a></li>
+        <li><a href="#impression-3d" data-nom="3D">3D</a></li>
+        <li><a href="#livre" data-nom="Livre photo">Livre photo</a></li>
+        <li><a href="#projets" data-nom="Projets web">Projets web</a></li>
+        <li><a href="#anciens" data-nom="Anciens projets">Anciens projets</a></li>
+        <li><a href="#affiches" data-nom="Graphisme">Graphisme</a></li>
+        <li><a href="#apropos" data-nom="À propos">À propos</a></li>
+        <li><a href="#competences" data-nom="Compétences">Compétences</a></li>
+        <li><a href="#contact" data-nom="Contact">Contact</a></li>
         <li><button class="theme-toggle" aria-label="Changer de thème">◐</button></li>
       </ul>
     </nav>
@@ -57,7 +70,7 @@
       <p class="tagline">Infographiste print &amp; digital : PAO, prépresse et impression numérique. Je crée aussi des applis, un jeu, des vidéos animées et des objets imprimés en 3D.</p>
       <p class="hero-note"><span aria-hidden="true">●</span> Expérience en imprimerie sur presses Canon et Konica Minolta — <a href="#apropos">voir mon parcours</a></p>
       <div class="hero-actions">
-        <a href="#applis" class="btn btn-primary">Voir mes réalisations</a>
+        <a href="#affiches" class="btn btn-primary">Voir mes réalisations</a>
         <a href="#contact" class="btn btn-ghost">Me contacter</a>
       </div>
       </div>
@@ -67,20 +80,21 @@
     <section id="applis" class="section container decoupe">
       <div class="ecran">
       <h2 class="section-title">Applis &amp; jeux</h2>
-      <article class="feature feature-reverse" data-variants>
-        <a class="feature-media browser-frame" href="images/crt-overlay/tv-4-3-annees-80.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
-          <img src="images/crt-overlay/tv-4-3-annees-80-mini.jpg"
-               srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w"
+      <article class="feature" data-variants>
+        <div class="visuel">
+        <a class="feature-media browser-frame" href="images/crt-overlay/lecteur-tube-bombe.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link data-lightbox>
+          <img src="images/crt-overlay/lecteur-tube-bombe-mini.jpg"
+               srcset="images/crt-overlay/lecteur-tube-bombe-mini.jpg 640w, images/crt-overlay/lecteur-tube-bombe.jpg 1280w"
                sizes="(max-width: 720px) 90vw, 780px"
-               alt="Player CRT Overlay : l'accueil de Google TV avec le préréglage « TV 4/3 années 80 », image 4/3 dans une TV argentée à haut-parleurs."
+               alt="Le lecteur intégré : une vidéo de rue courbée par le tube bombé, avec ses coins arrondis."
                width="640" height="360" loading="lazy" data-variant-img>
         </a>
-        <div class="feature-body">
-          <p class="eyebrow">Appli Android TV · Test fermé en cours</p>
-          <h3>Player CRT Overlay</h3>
-          <p>Mon appli Android TV : elle transforme la télé en vieux téléviseur cathodique, par-dessus YouTube, Kodi et toutes les autres applis (scanlines, masque de phosphores, cadres de TV), avec un lecteur vidéo à vrai tube bombé.</p>
-          <div class="variants variants-large" role="group" aria-label="Rendus">
-            <button aria-pressed="true" data-src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" data-srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w" data-full="images/crt-overlay/tv-4-3-annees-80.jpg" data-alt="Player CRT Overlay : l'accueil de Google TV avec le préréglage « TV 4/3 années 80 », image 4/3 dans une TV argentée à haut-parleurs.">
+        <div class="variants variants-large" role="group" aria-label="Rendus">
+            <button aria-pressed="true" data-src="images/crt-overlay/lecteur-tube-bombe-mini.jpg" data-srcset="images/crt-overlay/lecteur-tube-bombe-mini.jpg 640w, images/crt-overlay/lecteur-tube-bombe.jpg 1280w" data-full="images/crt-overlay/lecteur-tube-bombe.jpg" data-alt="Le lecteur intégré : une vidéo de rue courbée par le tube bombé, avec ses coins arrondis.">
+              <img src="images/crt-overlay/lecteur-tube-bombe-mini.jpg" alt="" width="640" height="360" loading="lazy">
+              <span>Lecteur vidéo</span>
+            </button>
+            <button aria-pressed="false" data-src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" data-srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w" data-full="images/crt-overlay/tv-4-3-annees-80.jpg" data-alt="Player CRT Overlay : l'accueil de Google TV avec le préréglage « TV 4/3 années 80 », image 4/3 dans une TV argentée à haut-parleurs.">
               <img src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" alt="" width="640" height="360" loading="lazy">
               <span>Années 80</span>
             </button>
@@ -92,11 +106,12 @@
               <img src="images/crt-overlay/arcade-4-3-mini.jpg" alt="" width="640" height="360" loading="lazy">
               <span>Arcade 4/3</span>
             </button>
-            <button aria-pressed="false" data-src="images/crt-overlay/lecteur-tube-bombe-mini.jpg" data-srcset="images/crt-overlay/lecteur-tube-bombe-mini.jpg 640w, images/crt-overlay/lecteur-tube-bombe.jpg 1280w" data-full="images/crt-overlay/lecteur-tube-bombe.jpg" data-alt="Le lecteur intégré : une vidéo de rue courbée par le tube bombé, avec ses coins arrondis.">
-              <img src="images/crt-overlay/lecteur-tube-bombe-mini.jpg" alt="" width="640" height="360" loading="lazy">
-              <span>Lecteur vidéo</span>
-            </button>
           </div>
+        </div>
+        <div class="feature-body">
+          <p class="eyebrow">Appli Android TV · Test fermé en cours</p>
+          <h3>Player CRT Overlay</h3>
+          <p>Mon appli Android TV : elle transforme la télé en vieux téléviseur cathodique, par-dessus YouTube, Kodi et toutes les autres applis (scanlines, masque de phosphores, cadres de TV), avec un lecteur vidéo à vrai tube bombé.</p>
           <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>OpenGL ES</li><li>Android TV</li></ul>
           <a class="btn btn-primary" href="crt-overlay.html">Découvrir l'appli et devenir testeur</a>
         </div>
@@ -104,7 +119,7 @@
       </div>
 
       <div class="ecran">
-      <article class="feature">
+      <article class="feature feature-reverse">
         <a class="feature-media browser-frame" href="4d-pinball.html" aria-label="Découvrir 4D Pinball">
           <img src="images/4d-pinball/accueil.webp" alt="4D Pinball : la table Galaxie vue de biais, avec sa fusée et ses bumpers allumés." width="1024" height="424" loading="lazy">
         </a>
@@ -113,10 +128,10 @@
           <h3>4D Pinball</h3>
           <p>Un flipper 3D où l'écran devient la vitre de la machine : penchez le téléphone, et la table prend du relief. <strong>La table Galaxie est jouable gratuitement en version test</strong>, et la version complète comptera six tables.</p>
           <div class="variants tables-mini" role="group" aria-label="Quelques tables">
-            <a href="images/4d-pinball/table-galaxie.webp" target="_blank" rel="noopener" data-lightbox data-caption="Galaxie"><img src="images/4d-pinball/table-galaxie.webp" alt="La table Galaxie vue de dessus." width="540" height="1200" loading="lazy"><span>Galaxie</span></a>
-            <a href="images/4d-pinball/table-asteroides.webp" target="_blank" rel="noopener" data-lightbox data-caption="Astéroïdes"><img src="images/4d-pinball/table-asteroides.webp" alt="La table Astéroïdes vue de dessus." width="540" height="1200" loading="lazy"><span>Astéroïdes</span></a>
-            <a href="images/4d-pinball/table-circuit.webp" target="_blank" rel="noopener" data-lightbox data-caption="Grand Circuit"><img src="images/4d-pinball/table-circuit.webp" alt="La table Grand Circuit vue de dessus." width="540" height="1200" loading="lazy"><span>Grand Circuit</span></a>
-            <a href="images/4d-pinball/table-jackpot.webp" target="_blank" rel="noopener" data-lightbox data-caption="Jackpot"><img src="images/4d-pinball/table-jackpot.webp" alt="La table Jackpot vue de dessus." width="540" height="1200" loading="lazy"><span>Jackpot</span></a>
+            <a href="images/4d-pinball/table-galaxie.webp" target="_blank" rel="noopener" data-lightbox="tables" data-caption="Galaxie"><img src="images/4d-pinball/table-galaxie.webp" alt="La table Galaxie vue de dessus." width="540" height="1200" loading="lazy"><span>Galaxie</span></a>
+            <a href="images/4d-pinball/table-asteroides.webp" target="_blank" rel="noopener" data-lightbox="tables" data-caption="Astéroïdes"><img src="images/4d-pinball/table-asteroides.webp" alt="La table Astéroïdes vue de dessus." width="540" height="1200" loading="lazy"><span>Astéroïdes</span></a>
+            <a href="images/4d-pinball/table-circuit.webp" target="_blank" rel="noopener" data-lightbox="tables" data-caption="Grand Circuit"><img src="images/4d-pinball/table-circuit.webp" alt="La table Grand Circuit vue de dessus." width="540" height="1200" loading="lazy"><span>Grand Circuit</span></a>
+            <a href="images/4d-pinball/table-jackpot.webp" target="_blank" rel="noopener" data-lightbox="tables" data-caption="Jackpot"><img src="images/4d-pinball/table-jackpot.webp" alt="La table Jackpot vue de dessus." width="540" height="1200" loading="lazy"><span>Jackpot</span></a>
           </div>
           <a class="btn btn-primary" href="4d-pinball.html">Découvrir le jeu et l'essayer</a>
         </div>
@@ -124,16 +139,12 @@
       </div>
 
       <div class="ecran">
-      <article class="feature feature-reverse" id="piece-virtuelle" data-variants>
-        <a class="feature-media browser-frame" href="images/projets/piece-salon.webp" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+      <article class="feature" id="piece-virtuelle" data-variants>
+        <div class="visuel">
+        <a class="feature-media browser-frame" href="images/projets/piece-salon.webp" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link data-lightbox>
           <img src="images/projets/piece-salon.webp" srcset="images/projets/piece-salon.webp" alt="Le personnage dessiné de Kamel devant un salon en 3D : fenêtre, canapé et bibliothèque, en pleine journée." width="960" height="540" loading="lazy" data-variant-img>
         </a>
-        <div class="feature-body">
-          <p class="eyebrow">Appli Windows · Projet personnel</p>
-          <h3>Pièce virtuelle</h3>
-          <p>Une webcam qui change de décor : le fond est remplacé en direct par une pièce en 3D, dessinée avec la même perspective que la vraie caméra.</p>
-          <p>Je peux aussi laisser ma place à <strong>mon avatar</strong>, un personnage dessiné à plat d'après mes photos. Il suit ma tête, mes yeux, ma bouche et mes mains. Tout est calculé sur mon PC : aucune image n'est envoyée sur Internet.</p>
-          <div class="variants variants-large" role="group" aria-label="Décors">
+        <div class="variants variants-large" role="group" aria-label="Décors">
             <button aria-pressed="true" data-src="images/projets/piece-salon.webp" data-srcset="images/projets/piece-salon.webp" data-full="images/projets/piece-salon.webp" data-alt="Le personnage dessiné de Kamel devant un salon en 3D : fenêtre, canapé et bibliothèque, en pleine journée.">
               <img src="images/projets/piece-salon.webp" alt="" width="960" height="540" loading="lazy">
               <span>Salon</span>
@@ -151,6 +162,12 @@
               <span>Décor seul</span>
             </button>
           </div>
+        </div>
+        <div class="feature-body">
+          <p class="eyebrow">Appli Windows · Projet personnel</p>
+          <h3>Pièce virtuelle</h3>
+          <p>Une webcam qui change de décor : le fond est remplacé en direct par une pièce en 3D, dessinée avec la même perspective que la vraie caméra.</p>
+          <p>Je peux aussi laisser ma place à <strong>mon avatar</strong>, un personnage dessiné à plat d'après mes photos. Il suit ma tête, mes yeux, ma bouche et mes mains. Tout est calculé sur mon PC : aucune image n'est envoyée sur Internet.</p>
           <ul class="tags"><li>Three.js</li><li>WebGL</li><li>JavaScript</li><li>Python</li><li>MediaPipe</li></ul>
         </div>
       </article>
@@ -159,44 +176,47 @@
 
     <!-- VIDÉOS -->
     <section id="videos" class="section container">
-      <article class="feature feature-portrait" data-variants>
+      <div class="videos-texte">
         <h2 class="section-title">Vidéos</h2>
-        <button class="video-frame" data-youtube="Aopsh6P9Se8" aria-label="Lire la vidéo : Soirée humour à Strasbourg avec Houria les yeux verts">
-          <img src="images/videos/soiree-humour.webp" alt="" width="404" height="720" loading="lazy" data-variant-img>
-          <span class="video-play" aria-hidden="true"></span>
-        </button>
-        <div class="feature-body">
-          <p>De petites histoires animées en flat design, au format vertical, réalisées avec l'aide de Claude (IA) et publiées sur ma chaîne YouTube. Et la bande-annonce de mon jeu Android, 4D Pinball.</p>
-          <div class="variants variants-videos" role="group" aria-label="Choisir une vidéo">
-            <button aria-pressed="true" data-src="images/videos/soiree-humour.webp" data-alt="" data-video="Aopsh6P9Se8" data-titre="Soirée humour à Strasbourg avec Houria les yeux verts">
-              <img src="images/videos/soiree-humour.webp" alt="" width="404" height="720" loading="lazy">
-              <span>Soirée</span>
-            </button>
-            <button aria-pressed="false" data-src="images/videos/balade-velo.webp" data-alt="" data-video="gg8sOaEjfvs" data-titre="La balade à vélo le long du Rhin">
-              <img src="images/videos/balade-velo.webp" alt="" width="404" height="720" loading="lazy">
-              <span>Balade</span>
-            </button>
-            <button aria-pressed="false" data-src="images/videos/4d-pinball.jpg" data-alt="" data-video="CU0bR6XWr9c" data-titre="4D Pinball">
-              <img src="images/videos/4d-pinball.jpg" alt="" width="675" height="1200" loading="lazy">
-              <span>4D Pinball</span>
-            </button>
-          </div>
-          <div class="fiches" aria-live="polite">
-            <div data-fiche><h3>Soirée humour à Strasbourg avec Houria les yeux verts</h3><p>Petite histoire animée en flat design.</p></div>
-            <div data-fiche inert><h3>La balade à vélo le long du Rhin</h3><p>Rencontre avec un héron, en flat design.</p></div>
-            <div data-fiche inert><h3>4D Pinball</h3><p>Jeu de flipper 3D gratuit pour Android, en test fermé : l'écran devient la vitre du flipper. <a href="4d-pinball.html">Essayer la version test</a></p></div>
-          </div>
-          <p class="credits">La vidéo ne se charge depuis YouTube qu'au clic. <a href="https://www.youtube.com/@kml-lek" target="_blank" rel="noopener">Voir la chaîne YouTube ↗</a> · <a href="https://www.youtube.com/@mbdg.dev.player.crt.overlay" target="_blank" rel="noopener">Voir la chaîne Mbdg ↗</a></p>
-        </div>
-      </article>
+        <p>De petites histoires animées en flat design, au format vertical, réalisées avec l'aide de Claude (IA) et publiées sur ma chaîne YouTube. Et la bande-annonce de mon jeu Android, 4D Pinball.</p>
+        <p class="credits">La vidéo ne se charge depuis YouTube qu'au clic.</p>
+        <a class="btn btn-primary" href="https://www.youtube.com/@kml-lek" target="_blank" rel="noopener">Voir la chaîne YouTube ↗</a>
+        <p class="lien"><a href="https://www.youtube.com/@mbdg.dev.player.crt.overlay" target="_blank" rel="noopener">Voir la chaîne Mbdg ↗</a></p>
+      </div>
+      <ul class="trois-videos">
+        <li>
+          <button class="video-frame" data-youtube="Aopsh6P9Se8" aria-label="Lire la vidéo : Soirée humour à Strasbourg avec Houria les yeux verts">
+            <img src="images/videos/soiree-humour.webp" alt="" width="404" height="720" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <h3>Soirée humour à Strasbourg avec Houria les yeux verts</h3>
+          <p>Petite histoire animée en flat design.</p>
+        </li>
+        <li>
+          <button class="video-frame" data-youtube="gg8sOaEjfvs" aria-label="Lire la vidéo : La balade à vélo le long du Rhin">
+            <img src="images/videos/balade-velo.webp" alt="" width="404" height="720" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <h3>La balade à vélo le long du Rhin</h3>
+          <p>Rencontre avec un héron, en flat design.</p>
+        </li>
+        <li>
+          <button class="video-frame" data-youtube="CU0bR6XWr9c" aria-label="Lire la vidéo : 4D Pinball">
+            <img src="images/videos/4d-pinball.jpg" alt="" width="675" height="1200" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <h3>4D Pinball</h3>
+          <p>Jeu de flipper 3D gratuit pour Android, en test fermé : l'écran devient la vitre du flipper. <a href="4d-pinball.html">Essayer la version test</a></p>
+        </li>
+      </ul>
     </section>
 
     <!-- IMPRESSION 3D -->
     <section id="impression-3d" class="section container decoupe">
       <div class="ecran">
       <h2 class="section-title">Impression 3D</h2>
-      <article class="feature feature-reverse feature-portrait feature-showcase" data-variants>
-        <a class="feature-media feature-stage" href="images/3d/aspirateur/imprimee-en-place.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+      <article class="feature feature-portrait feature-showcase" data-variants>
+        <a class="feature-media feature-stage" href="images/3d/aspirateur/imprimee-en-place.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link data-lightbox>
           <img src="images/3d/aspirateur/imprimee-en-place.jpg" srcset="images/3d/aspirateur/imprimee-en-place.jpg" alt="La pièce imprimée en 3D (filament marron), montée sur l'aspirateur laveur à la place de la pièce d'origine." width="904" height="1200" loading="lazy" data-variant-img>
         </a>
         <div class="feature-body">
@@ -238,7 +258,7 @@
             <button aria-pressed="false" data-src="images/3d/aspirateur/origine-interieur.jpg" data-srcset="images/3d/aspirateur/origine-interieur.jpg" data-full="images/3d/aspirateur/origine-interieur.jpg"
                     data-alt="L'intérieur de la pièce d'origine moulée, avec ses nervures et ses bossages, utilisé comme référence.">
               <img src="images/3d/aspirateur/origine-interieur-mini.jpg" alt="" loading="lazy">
-              <span>Origine (dos)</span>
+              <span>Dos</span>
             </button>
           </div>
           <ul class="tags"><li>FreeCAD</li><li>Rétro-conception</li><li>Relevé de cotes</li><li>Bambu Studio</li><li>Impression 3D</li></ul>
@@ -247,7 +267,7 @@
       </div>
 
       <div class="ecran">
-      <article class="feature feature-large" data-variants>
+      <article class="feature feature-large feature-reverse" data-variants>
         <a class="feature-media cadre-43" href="https://makerworld.com/fr/models/2662258-pigeons-repulse-reactor-360" target="_blank" rel="noopener" aria-label="Voir ce modèle sur MakerWorld" data-variant-link>
           <img src="images/3d/repulsif-pigeons.jpg" srcset="images/3d/repulsif-pigeons.jpg" alt="Réacteur répulsif à pigeons imprimé en 3D, fixé sur une barre de balcon." width="800" height="600" loading="lazy" data-variant-img>
         </a>
@@ -295,7 +315,7 @@
 
     <!-- LIVRE PHOTO -->
     <section id="livre" class="section container">
-      <h2 class="section-title">Livre photo — De la couleur au noir &amp; blanc</h2>
+      <h2 class="section-title">Livre photo<span class="tiret"> — </span><span class="sous-titre">De la couleur au noir &amp; blanc</span></h2>
       <p class="section-intro">Une sélection de portraits et de paysages, retraités en noir &amp; blanc puis mis en page comme un livre photo. Feuilletez-le avec les flèches, le clavier ou en glissant sur mobile.</p>
 
       <div class="book" data-book>
@@ -317,7 +337,7 @@
     <section id="projets" class="section container">
       <article class="feature feature-portrait" data-variants>
         <h2 class="section-title">Projets web</h2>
-        <a class="feature-media browser-frame" href="images/projets/bhv-accueil.jpg" target="_blank" rel="noopener" aria-label="Voir la capture en grand" data-variant-link>
+        <a class="feature-media browser-frame" href="images/projets/bhv-accueil.jpg" target="_blank" rel="noopener" aria-label="Voir la capture en grand" data-variant-link data-lightbox>
           <img src="images/projets/bhv-accueil.jpg"
                srcset="images/projets/bhv-accueil.jpg 495w"
                sizes="(max-width: 720px) 90vw, 420px"
@@ -326,9 +346,9 @@
         </a>
         <div class="feature-body">
           <p class="eyebrow">Site vitrine + back-office · Stage</p>
-          <h3>Brasserie de l'Hôtel de Ville — Mulhouse</h3>
+          <h3>Brasserie de l'Hôtel de Ville&nbsp;— Mulhouse</h3>
           <p>Le site d'un bistrot à vin et restaurant, réalisé pendant mon stage : accueil, carte des plats, boissons et cocktails, événements, galerie photos et contact avec plan d'accès.</p>
-          <p>Le restaurant gère lui-même son contenu : un espace privé, développé en <strong>PHP</strong> avec une base de données <strong>MySQL</strong>, permet d'ajouter, modifier ou supprimer les plats et les menus. Le front est écrit en <strong>HTML, CSS et JavaScript « vanilla »</strong>, sans framework ni bibliothèque externe.</p>
+          <p>Le restaurant gère lui-même son contenu : un espace privé, développé en <strong>PHP</strong> avec une base de données <strong>MySQL</strong>, permet d'ajouter, modifier ou supprimer les plats et les menus. Le front est écrit en <strong>HTML, CSS et JavaScript «&nbsp;vanilla&nbsp;»</strong>, sans framework ni bibliothèque externe.</p>
           <div class="variants" role="group" aria-label="Pages du site">
             <button aria-pressed="true"
                     data-src="images/projets/bhv-accueil.jpg"
@@ -355,15 +375,12 @@
 
     <!-- ANCIENS PROJETS -->
     <section id="anciens" class="section container">
-      <h2 class="section-title">Anciens projets</h2>
       <article class="feature feature-reverse feature-large" data-variants>
-        <a class="feature-media cadre-32" href="images/anciens/abribus-indiana.webp" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+        <div class="visuel">
+        <a class="feature-media cadre-32" href="images/anciens/abribus-indiana.webp" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link data-lightbox>
           <img src="images/anciens/abribus-indiana.webp" srcset="images/anciens/abribus-indiana.webp" alt="L'affiche « Indiana Jones et le monde perdu » dans un abribus, en pleine rue." width="1100" height="787" loading="lazy" data-variant-img>
         </a>
-        <div class="feature-body">
-          <h3>Dans la rue, sur un objet ou dans un livre</h3>
-          <p>D'anciennes créations retrouvées dans mes archives, mises en situation.</p>
-          <div class="variants variants-wrap" role="group" aria-label="Mises en situation">
+        <div class="variants variants-wrap" role="group" aria-label="Mises en situation">
             <button aria-pressed="true" data-src="images/anciens/abribus-indiana.webp" data-srcset="images/anciens/abribus-indiana.webp" data-full="images/anciens/abribus-indiana.webp" data-legende="Indiana Jones : affiche en abribus" data-alt="L'affiche « Indiana Jones et le monde perdu » dans un abribus, en pleine rue.">
               <img src="images/anciens/abribus-indiana.webp" alt="" width="1100" height="787" loading="lazy">
               <span>Abribus</span>
@@ -393,6 +410,10 @@
               <span>Livre 2</span>
             </button>
           </div>
+        </div>
+        <div class="feature-body">
+          <h2 class="section-title">Anciens projets</h2><h3 class="sous-titre">Dans la rue, sur un objet ou dans un livre</h3>
+          <p>D'anciennes créations retrouvées dans mes archives, mises en situation.</p>
           <p class="legende" data-variant-legende aria-live="polite">Indiana Jones : affiche en abribus</p>
           <p class="credits">Mises en situation de projets personnels et d'exercices de formation, non officiels et sans but commercial. Les marques, personnages et logos appartiennent à leurs propriétaires respectifs.</p>
         </div>
@@ -425,7 +446,7 @@
 
       <div class="ecran" id="g-indiana">
       <article class="feature feature-reverse feature-portrait" data-variants>
-        <a class="feature-media" href="images/affiches/indiana-jones-monde-perdu.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand" data-variant-link>
+        <a class="feature-media" href="images/affiches/indiana-jones-monde-perdu.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand" data-variant-link data-lightbox>
           <img src="images/affiches/indiana-jones-monde-perdu-mini.jpg"
                srcset="images/affiches/indiana-jones-monde-perdu-mini.jpg 495w, images/affiches/indiana-jones-monde-perdu.jpg 989w"
                sizes="(max-width: 720px) 90vw, 420px"
@@ -511,7 +532,7 @@
 
       <div class="ecran" id="g-snes">
       <article class="feature feature-large">
-        <a class="feature-media" href="images/affiches/indiana-jones-snes.jpg" target="_blank" rel="noopener">
+        <a class="feature-media" href="images/affiches/indiana-jones-snes.jpg" target="_blank" rel="noopener" aria-label="Voir la jaquette en grand" data-lightbox>
           <img src="images/affiches/indiana-jones-snes-mini.jpg"
                srcset="images/affiches/indiana-jones-snes-mini.jpg 840w, images/affiches/indiana-jones-snes.jpg 1500w"
                sizes="(max-width: 720px) 90vw, 780px"
@@ -528,7 +549,7 @@
 
       <div class="ecran" id="g-joke">
       <article class="feature feature-reverse feature-portrait">
-        <a class="feature-media" href="images/affiches/the-joke.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand">
+        <a class="feature-media" href="images/affiches/the-joke.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand" data-lightbox>
           <img src="images/affiches/the-joke-mini.jpg"
                srcset="images/affiches/the-joke-mini.jpg 491w, images/affiches/the-joke.jpg 981w"
                sizes="(max-width: 720px) 90vw, 420px"
@@ -537,7 +558,7 @@
         </a>
         <div class="feature-body">
           <p class="eyebrow">Photomontage · Exercice de formation</p>
-          <h3>The Joke — affiche de cinéma</h3>
+          <h3>The Joke&nbsp;— affiche de cinéma</h3>
           <p>Un exercice de formation : créer une affiche de film de A à Z. Le Joker distribue les cartes, et chaque carte devient le portrait d'un personnage, au-dessus d'une ville noyée dans la brume.</p>
           <p>Tout est retravaillé sous Photoshop : étalonnage et ambiance orangée, textures papier des cartes, effet déchiré, relief et éclaboussure du titre, intégration des personnages et composition du bloc de crédits façon affiche hollywoodienne.</p>
           <ul class="tags"><li>Photoshop</li><li>Photomontage</li><li>Colorimétrie</li><li>Textures &amp; effets</li></ul>
@@ -548,7 +569,7 @@
 
       <div class="ecran" id="g-suzie">
       <article class="feature">
-        <a class="feature-media" href="images/affiches/suzie-et-les-suzettes.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand">
+        <a class="feature-media" href="images/affiches/suzie-et-les-suzettes.jpg" target="_blank" rel="noopener" aria-label="Voir l'affiche en grand" data-lightbox>
           <img src="images/affiches/suzie-et-les-suzettes-mini.jpg"
                srcset="images/affiches/suzie-et-les-suzettes-mini.jpg 493w, images/affiches/suzie-et-les-suzettes.jpg 985w"
                sizes="(max-width: 720px) 90vw, 420px"
@@ -559,7 +580,7 @@
           <p class="eyebrow">Flat design · Exercice de formation</p>
           <h3>Superhéroïnes : Suzie et les Suzettes</h3>
           <p>Un exercice de ma formation en infographie : à partir d'un simple titre imposé, imaginer une affiche entièrement en flat design.</p>
-          <p>J'en ai fait un trio de superhéroïnes devenues chanteuses : masques, grand « S » jaune en guise d'emblème, projecteurs et foule en silhouette, avec une accroche qui raconte l'histoire : « Après avoir sauvé la planète, vont-elles pouvoir accomplir leur rêve ? »</p>
+          <p>J'en ai fait un trio de superhéroïnes devenues chanteuses : masques, grand «&nbsp;S&nbsp;» jaune en guise d'emblème, projecteurs et foule en silhouette, avec une accroche qui raconte l'histoire : «&nbsp;Après avoir sauvé la planète, vont-elles pouvoir accomplir leur rêve ?&nbsp;»</p>
           <ul class="tags"><li>Illustrator</li><li>Flat design</li><li>Illustration vectorielle</li><li>Typographie</li></ul>
           <p class="credits">Exercice pédagogique non officiel. Le logo Disney+ appartient à son propriétaire.</p>
         </div>
@@ -570,7 +591,7 @@
       <article class="compare-block">
         <div class="logos-head">
           <p class="eyebrow">Retouche · Exercice de formation</p>
-          <h3>Armani « Attitude » — publicité revisitée</h3>
+          <h3>Armani «&nbsp;Attitude&nbsp;»&nbsp;— publicité revisitée</h3>
           <p>À partir d'une publicité Giorgio Armani, j'ai remplacé le mannequin d'origine par un portrait de l'acteur Richard Roundtree, retouché sous Photoshop : passage en noir &amp; blanc, contraste, grain et intégration dans la mise en page d'origine. Faites glisser le curseur pour comparer.</p>
         </div>
         <div class="compare" style="--pos: 30%">
@@ -590,7 +611,7 @@
 
       <div class="ecran" id="g-vinaigrette">
       <article class="feature">
-        <a class="feature-media" href="images/affiches/etiquette-vinaigrette.jpg" target="_blank" rel="noopener" aria-label="Voir l'étiquette en grand">
+        <a class="feature-media" href="images/affiches/etiquette-vinaigrette.jpg" target="_blank" rel="noopener" aria-label="Voir l'étiquette en grand" data-lightbox>
           <img src="images/affiches/etiquette-vinaigrette-mini.jpg"
                srcset="images/affiches/etiquette-vinaigrette-mini.jpg 840w, images/affiches/etiquette-vinaigrette.jpg 1800w"
                sizes="(max-width: 720px) 90vw, 520px"
@@ -599,7 +620,7 @@
         </a>
         <div class="feature-body">
           <p class="eyebrow">Packaging · Étiquette</p>
-          <h3>Vinaigrette « Maître artisan »</h3>
+          <h3>Vinaigrette «&nbsp;Maître artisan&nbsp;»</h3>
           <p>Une étiquette pour une vinaigrette à l'huile d'olive algérienne de Skikda. Le portrait de l'artisan, placé dans un médaillon sous un titre en arc, donne au produit un côté fait maison et personnel.</p>
           <p>Fond noir, filets dorés et branches d'olivier encadrent la composition pour un rendu à la fois chaleureux et haut de gamme.</p>
           <ul class="tags"><li>Packaging</li><li>Photoshop</li><li>Détourage</li><li>Typographie</li></ul>
@@ -609,13 +630,13 @@
 
       <div class="ecran" id="g-nautilus">
       <article class="feature feature-reverse feature-portrait" data-variants>
-        <a class="feature-media cadre-logo" href="images/affiches/nautilus-retro.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+        <a class="feature-media cadre-logo" href="images/affiches/nautilus-retro.jpg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link data-lightbox>
           <img src="images/affiches/nautilus-retro.jpg" srcset="images/affiches/nautilus-retro.jpg" alt="Logo Nautilus Club : plongeur en silhouette blanche dans un cercle à bandes horizontales bleu clair, bleu roi et bleu nuit, titre en arc au-dessus." width="344" height="380" loading="lazy" data-variant-img>
         </a>
         <div class="feature-body">
           <p class="eyebrow">Identité visuelle · Exercice de formation</p>
-          <h3>Nautilus Club — trois pistes de logo</h3>
-          <p>Le sujet était imposé : un club de plongée nommé « Nautilus Club ». La conception graphique est entièrement personnelle. Trois directions différentes, de la plus colorée à la plus graphique, pour explorer l'univers sous-marin.</p>
+          <h3>Nautilus Club&nbsp;— trois pistes de logo</h3>
+          <p>Le sujet était imposé : un club de plongée nommé «&nbsp;Nautilus Club&nbsp;». La conception graphique est entièrement personnelle. Trois directions différentes, de la plus colorée à la plus graphique, pour explorer l'univers sous-marin.</p>
           <div class="variants variants-logos" role="group" aria-label="Pistes de logo">
             <button aria-pressed="true" data-src="images/affiches/nautilus-retro.jpg" data-srcset="images/affiches/nautilus-retro.jpg" data-full="images/affiches/nautilus-retro.jpg" data-legende="Cercle à bandes dans des dégradés de bleus, titre en arc." data-alt="Logo Nautilus Club : plongeur en silhouette blanche dans un cercle à bandes horizontales bleu clair, bleu roi et bleu nuit, titre en arc au-dessus.">
               <img src="images/affiches/nautilus-retro.jpg" alt="" width="344" height="380" loading="lazy">
@@ -641,7 +662,7 @@
     <section id="apropos" class="section container decoupe">
       <div class="ecran">
       <article class="feature feature-portrait">
-        <h2 class="section-title">À propos &amp; parcours</h2>
+        <h2 class="section-title">À propos</h2>
         <div class="feature-media portrait"><canvas data-portrait role="img" aria-label="Portrait dessiné de Kamel LEKCIR : cheveux blancs bouclés, lunettes et chemise noire" width="800" height="1000"></canvas></div>
         <div class="feature-body">
           <p>Infographiste basé à Mulhouse, titulaire d'un titre RNCP, je suis formé à toute la chaîne graphique : création, mise en page, préparation de fichiers, BAT, impression numérique et finition. J'ai travaillé en imprimerie et signalétique sur presses Canon et Konica Minolta.</p>
@@ -655,12 +676,11 @@
 
       <div class="ecran">
       <article class="feature feature-reverse feature-large" data-variants>
-        <a class="feature-media cadre-atelier" href="images/atelier/konica-minolta.svg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link>
+        <div class="visuel">
+        <a class="feature-media cadre-atelier" href="images/atelier/konica-minolta.svg" target="_blank" rel="noopener" aria-label="Voir l'image en grand" data-variant-link data-lightbox>
           <img src="images/atelier/konica-minolta.svg" srcset="images/atelier/konica-minolta.svg" alt="Illustration : presse numérique de production avec magasins papier et finisseur, poste de travail affichant une imposition de cartes sur deux feuilles" width="960" height="480" loading="lazy" data-variant-img>
         </a>
-        <div class="feature-body">
-          <h3>En atelier : impression numérique</h3>
-          <div class="variants variants-large" role="group" aria-label="Presses">
+        <div class="variants variants-large" role="group" aria-label="Presses">
             <button aria-pressed="true" data-src="images/atelier/konica-minolta.svg" data-srcset="images/atelier/konica-minolta.svg" data-full="images/atelier/konica-minolta.svg" data-legende="Konica Minolta · Accurio Flux : imposition, gestion des travaux et tirages de test" data-alt="Illustration : presse numérique de production avec magasins papier et finisseur, poste de travail affichant une imposition de cartes sur deux feuilles">
               <img src="images/atelier/konica-minolta.svg" alt="" width="960" height="480" loading="lazy">
               <span>Konica Minolta</span>
@@ -670,6 +690,9 @@
               <span>Canon</span>
             </button>
           </div>
+        </div>
+        <div class="feature-body">
+          <h3>En atelier : impression numérique</h3>
           <p class="legende" data-variant-legende aria-live="polite">Konica Minolta · Accurio Flux : imposition, gestion des travaux et tirages de test</p>
           <p class="credits">Illustrations flat design réalisées avec Claude pour évoquer le matériel utilisé, sans reprendre les visuels des fabricants.</p>
         </div>
@@ -677,6 +700,7 @@
       </div>
 
       <div class="ecran">
+      <h3 class="grand-titre">Parcours</h3>
       <div class="timeline-grid">
         <div>
           <h3 class="timeline-title">Expérience</h3>
@@ -741,37 +765,41 @@
     <section id="competences" class="section container">
       <h2 class="section-title">Compétences</h2>
       <div class="skills">
-        <div>
+        <div class="aplats">
+        <div class="coeur">
           <h3>PAO &amp; création</h3>
           <ul class="tags"><li>Conception print &amp; digital</li><li>Identité visuelle</li><li>Mise en page</li><li>Retouche photo</li><li>Photomontage</li><li>Maquettes web</li></ul>
         </div>
-        <div>
+        <div class="coeur">
           <h3>Prépresse &amp; impression</h3>
           <ul class="tags"><li>Préparation &amp; contrôle de fichiers</li><li>BAT</li><li>Imposition</li><li>Tirages de test</li><li>Calibrage &amp; maintenance 1er niveau</li><li>Reliure dos carré collé</li></ul>
         </div>
+        </div>
+        <div class="lignes">
         <div>
           <h3>Supports</h3>
-          <ul class="tags"><li>Flyers</li><li>Affiches</li><li>Bâches grand format</li><li>Panneaux Dibond</li><li>Signalétique</li><li>Impression textile DTF</li><li>Thèses</li></ul>
+          <ul class="liste"><li>Flyers</li><li>Affiches</li><li>Bâches grand format</li><li>Panneaux Dibond</li><li>Signalétique</li><li>Impression textile DTF</li><li>Thèses</li></ul>
         </div>
         <div>
           <h3>Logiciels</h3>
-          <ul class="tags"><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>Adobe Premiere Pro</li><li>Fiery (Canon)</li><li>Accurio Flux (Konica Minolta)</li><li>FreeCAD</li></ul>
+          <ul class="liste"><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>Adobe Premiere Pro</li><li>Fiery (Canon)</li><li>Accurio Flux (Konica Minolta)</li><li>FreeCAD</li></ul>
         </div>
         <div>
           <h3>IA générative</h3>
-          <ul class="tags"><li>Remplissage génératif Photoshop</li><li>Midjourney</li><li>ChatGPT</li><li>Claude</li></ul>
+          <ul class="liste"><li>Remplissage génératif Photoshop</li><li>Midjourney</li><li>ChatGPT</li><li>Claude</li></ul>
         </div>
         <div>
           <h3>Web</h3>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>WordPress</li></ul>
+          <ul class="liste"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>WordPress</li></ul>
         </div>
         <div>
           <h3>Vidéo &amp; 3D</h3>
-          <ul class="tags"><li>Dérushage</li><li>Histoires animées en flat design</li><li>Modélisation FreeCAD</li><li>Impression 3D (PLA, PETG)</li></ul>
+          <ul class="liste"><li>Dérushage</li><li>Histoires animées en flat design</li><li>Modélisation FreeCAD</li><li>Impression 3D (PLA, PETG)</li></ul>
         </div>
         <div>
           <h3>Relationnel</h3>
-          <ul class="tags"><li>15 ans de relation client</li><li>Suivi des BAT avec les clients</li><li>Coordination avec les équipes techniques</li></ul>
+          <ul class="liste"><li>15 ans de relation client</li><li>Suivi des BAT avec les clients</li><li>Coordination avec les équipes techniques</li></ul>
+        </div>
         </div>
       </div>
     </section>
@@ -779,20 +807,26 @@
     <!-- CONTACT -->
     <section id="contact" class="section container contact">
       <h2 class="section-title">Contact</h2>
-      <p>Une idée, une question, une opportunité ? Contactez-moi sur LinkedIn.</p>
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/kamel-lekcir-fr/" target="_blank" rel="noopener">Me contacter sur LinkedIn ↗</a>
+      <p>Une idée, une question, une opportunité ? Écrivez-moi par mail ou sur LinkedIn.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-mail" data-mail="dGVuLmV0c29wYWxAdmVkLmdkYm0=">Afficher mon mail</button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/kamel-lekcir-fr/" target="_blank" rel="noopener">Me contacter sur LinkedIn ↗</a>
+      </div>
       <ul class="socials">
-        <li><a href="https://www.linkedin.com/in/kamel-lekcir-fr/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://www.youtube.com/@kml-lek" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="https://makerworld.com/fr/@user_2615144218/upload" target="_blank" rel="noopener">MakerWorld</a></li>
       </ul>
+      <div class="cartes" aria-hidden="true">
+        <div class="carte carte-cyan"><strong>Kamel<br>LEKCIR</strong><span>Infographiste print &amp; digital<br>Mulhouse</span></div>
+        <div class="carte carte-noire"><img src="images/logo-ampoule.png" alt="" width="197" height="478" loading="lazy"></div>
+      </div>
     </section>
   </main>
 
   <button type="button" class="fleche fleche-prec" aria-label="Écran précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
   <button type="button" class="fleche fleche-suiv" aria-label="Écran suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
 
-  <nav class="panneaux" aria-label="Sections"><span class="titre" aria-live="polite"></span></nav>
+  <nav class="panneaux" aria-label="Sections"><div class="points"></div><span class="titre" aria-live="polite"></span></nav>
 
   <footer class="site-footer">
     <p>© <span id="year"></span> Kamel LEKCIR — Infographiste print &amp; digital, Mulhouse</p>

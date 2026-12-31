@@ -95,6 +95,9 @@ ul { list-style: none; }
   display: inline-block; padding: .8rem 1.4rem; border-radius: 999px;
   font-weight: 600; text-decoration: none; transition: transform .15s, opacity .2s;
 }
+button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.btn-mail { min-width: 15.5em; text-align: center; } /* même largeur avant et après l'affichage de l'adresse */
+.lien-mail { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; display: inline-block; min-width: 11.5em; text-align: left; }
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { background: var(--accent); color: var(--accent-contrast); }
 .btn-ghost { border: 1px solid var(--border); }
@@ -256,11 +259,14 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 .variants { display: flex; gap: .75rem; margin: 1.25rem 0 .25rem; }
 .variants button {
   width: 84px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden;
-  background: var(--surface); color: var(--muted); cursor: pointer; opacity: .6;
-  transition: opacity .2s, border-color .2s;
+  background: var(--surface); color: var(--muted); cursor: pointer; transition: border-color .2s, color .2s;
 }
-.variants button:hover { opacity: .9; }
-.variants button[aria-pressed="true"] { opacity: 1; border-color: var(--accent); color: var(--text); }
+/* Seule l'image des vignettes non choisies est atténuée : leur nom reste bien lisible */
+.variants button img { opacity: .6; transition: opacity .2s; }
+.variants button:hover { color: var(--text); }
+.variants button:hover img { opacity: .9; }
+.variants button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); }
+.variants button[aria-pressed="true"] img { opacity: 1; }
 .variants img { display: block; width: 100%; height: auto; }
 .variants span { display: block; font-size: .75rem; font-weight: 600; padding: .3rem 0; }
 .feature-media img { transition: opacity .2s ease; }
@@ -276,7 +282,6 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 .variants-wrap { flex-wrap: wrap; gap: .5rem; }
 .variants-wrap button { width: 70px; }
 .variants-wrap img { aspect-ratio: 1; object-fit: cover; background: #1f2126; }
-.variants-wrap span { font-size: .7rem; }
 .feature-media img.fading { opacity: 0; }
 
 .wide-figure { margin: 3rem 0 0; }
@@ -371,6 +376,9 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 
 /* ---------- Compétences ---------- */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+.skills .liste { margin-top: .5rem; color: var(--muted); font-size: .95rem; }
+.skills .liste li { display: inline; }
+.skills .liste li:not(:last-child)::after { content: "\a0· "; }
 
 /* ---------- Contact ---------- */
 .contact p { color: var(--muted); margin-bottom: 1.5rem; }
@@ -528,6 +536,7 @@ h3 { font-size: 1.1rem; margin-bottom: .5rem; }
   border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff;
   font-size: 1.9rem; line-height: 1; cursor: pointer; transition: background .2s;
 }
+.lb-btn[hidden] { display: none; }
 .lb-btn:hover, .lb-btn:focus-visible { background: rgba(255,255,255,.2); }
 .lb-close { top: 1rem; right: 1rem; font-size: 1.7rem; }
 .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }

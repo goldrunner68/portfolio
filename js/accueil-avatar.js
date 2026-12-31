@@ -68,7 +68,8 @@ function dessinerEntree(W, H, e, X, Y) {
   dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, devant.width, devant.height);
   // Le corps qui dépasse du cadre à gauche
   dctx.save(); dctx.beginPath(); dctx.rect(0, 0, Math.round(m.x * r) + 1, m.y * r + H); dctx.clip(); dctx.translate(m.x * r + px + gx, m.y * r + py); dctx.rotate(penche); dctx.translate(-px, -py); dctx.drawImage(corps, 0, 0); dctx.restore();
-  tracerBras(dctx, e, epaule, coude, main, d, 'rgb(31 30 37)', t > 1000 && t < 2480 ? POSES.poing : t > 3130 && t < 4060 ? POSES.index : POSES.ouverte, mel(Math.atan2(d[0], -d[1]), AD, pousse * (1 - leve)), 1, 1);
+  dctx.save(); dctx.beginPath(); dctx.rect(0, 0, devant.width, m.y * r + H); dctx.clip(); // le bras est coupé au même niveau que le buste
+  tracerBras(dctx, e, epaule, coude, main, d, 'rgb(31 30 37)', t > 1000 && t < 2480 ? POSES.poing : t > 3130 && t < 4060 ? POSES.index : POSES.ouverte, mel(Math.atan2(d[0], -d[1]), AD, pousse * (1 - leve)), 1, 1); dctx.restore();
 }
 function dessiner() {
   const W = toile.width, H = toile.height; if (!W) return; const e = W * bloc.clientWidth / toile.clientWidth / 1120, X = 675 * e, Y = (grand.matches ? 226 : 245) * e;

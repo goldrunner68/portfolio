@@ -7,7 +7,7 @@ const sections = groupes.flatMap(s => s.matches('.decoupe') ? [...s.children] : 
 const groupe = e => groupes.indexOf(e.closest('section')), rang = i => sections.slice(0, i).filter(e => groupe(e) === groupe(sections[i])).length + 1;
 const noms = groupes.map(s => s.id === 'accueil' ? 'Accueil' : s.querySelector('h2').textContent.split(' — ')[0]);
 const titre = barre.querySelector('.titre'), prec = document.querySelector('.fleche-prec'), suiv = document.querySelector('.fleche-suiv');
-const points = noms.map((nom, g) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'point'; b.title = nom; b.setAttribute('aria-label', nom); b.addEventListener('click', () => aller(sections.findIndex(e => groupe(e) === g))); barre.append(b); return b; });
+const points = noms.map((nom, g) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'point'; b.title = nom; b.setAttribute('aria-label', nom); b.addEventListener('click', () => aller(sections.findIndex(e => groupe(e) === g))); barre.querySelector('.points').append(b); return b; });
 const liens = [...document.querySelectorAll('.nav-links a[href^="#"]')];
 let actuel = 0;
 function afficher(i) {

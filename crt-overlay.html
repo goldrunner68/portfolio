@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#121214">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f4f5">
   <script>
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
-    if (document.documentElement.dataset.theme === "light") {
-      document.querySelector('meta[name="color-scheme"]').content = "light";
-      document.querySelector('meta[name="theme-color"]').content = "#fbfaf7";
+    // Thème appliqué avant l'affichage : clair par défaut (papier), sauf si le visiteur a choisi le sombre
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    if (document.documentElement.dataset.theme === "dark") {
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+      document.querySelector('meta[name="theme-color"]').content = "#101418";
     }
   </script>
   <title>Player CRT Overlay — Devenez testeur</title>
@@ -21,7 +22,10 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bon-a-tirer.css">
+  <link rel="stylesheet" href="bon-a-tirer-pages.css">
 </head>
 <!--
   TEST COMPLET : quand les 25 places sont prises, remplacer data-test="ouvert" par data-test="complet"
@@ -50,31 +54,33 @@
         <img class="app-icon" src="images/crt-overlay/icone.png" alt="Icône de Player CRT Overlay : une TV rétro graphite avec une mire de couleur et un bouton lecture" width="96" height="96">
         <p class="eyebrow">Appli Android TV · Test fermé</p>
         <h1 id="contenu" tabindex="-1">Player CRT Overlay</h1>
-        <p class="tagline">Transformez votre Android TV en vieux téléviseur cathodique. <span class="si-ouvert">Je cherche 25 testeurs avant la sortie sur le Play Store, et l'appli leur est offerte !</span><span class="si-complet">Sortie prochaine sur le Play Store.</span></p>
-        <p class="badge-complet si-complet"><span aria-hidden="true">●</span> Test complet : les 25 places sont prises. Merci à tous !</p>
+        <p class="tagline">Transformez votre Android TV en vieux téléviseur cathodique. <span class="si-ouvert">Je cherche 25 testeurs avant la sortie sur le Play Store, et l'appli leur est offerte&nbsp;!</span><span class="si-complet">Sortie prochaine sur le Play Store.</span></p>
+        <p class="badge-complet si-complet"><span aria-hidden="true">●</span> Test complet&nbsp;: les 25 places sont prises. Merci à tous&nbsp;!</p>
         <div class="hero-actions">
           <a href="#rejoindre" class="btn btn-primary si-ouvert">Devenir testeur</a>
           <a href="#appli" class="btn btn-ghost">Découvrir l'appli</a>
         </div>
       </div>
+      <div class="hero-visuel">
       <a class="app-hero-shot" data-lightbox data-caption="TV 4/3 années 80" href="images/crt-overlay/tv-4-3-annees-80.jpg" target="_blank" rel="noopener" aria-label="Voir la capture en grand">
         <img fetchpriority="high" src="images/crt-overlay/tv-4-3-annees-80-mini.jpg" srcset="images/crt-overlay/tv-4-3-annees-80-mini.jpg 640w, images/crt-overlay/tv-4-3-annees-80.jpg 1280w" sizes="(max-width: 720px) 90vw, 520px"
              alt="L'accueil de Google TV avec le préréglage « TV 4/3 années 80 » : image 4/3 dans une TV argentée à haut-parleurs stéréo, scanlines et coins arrondis." width="640" height="360">
       </a>
+      </div>
     </section>
 
     <!-- L'APPLI -->
     <section id="appli" class="section container">
       <h2 class="section-title">L'appli</h2>
-      <p class="section-intro">Player CRT Overlay superpose un effet de tube cathodique à toutes les applis de votre box : YouTube, Kodi, applis de streaming, jeux… Scanlines, masque de phosphores, coins arrondis, vignettage, reflet sur le verre et cadre de TV.</p>
+      <p class="section-intro">Player CRT Overlay superpose un effet de tube cathodique à toutes les applis de votre box&nbsp;: YouTube, Kodi, applis de streaming, jeux… Scanlines, masque de phosphores, coins arrondis, vignettage, reflet sur le verre et cadre de TV.</p>
 
       <div class="app-features">
         <div>
           <h3>Effet CRT sur toutes les applis</h3>
           <ul class="app-list">
-            <li>Scanlines réglées en nombre de lignes (240 à 720) : même rendu en 1080p et en 4K</li>
-            <li>Masques de phosphores : grille RVB, fentes, points</li>
-            <li>Cadres de TV : noir laqué, gris graphite, moniteur pro, anneau chrome, TV 4/3</li>
+            <li>Scanlines réglées en nombre de lignes (240 à 720)&nbsp;: même rendu en 1080p et en 4K</li>
+            <li>Masques de phosphores&nbsp;: grille RVB, fentes, points</li>
+            <li>Cadres de TV&nbsp;: noir laqué, gris graphite, moniteur pro, anneau chrome, TV 4/3</li>
             <li>14 préréglages (Arcade, Moniteur PVM, Trinitron, TV années 90…) et votre réglage perso</li>
           </ul>
         </div>
@@ -84,7 +90,7 @@
             <li>Lit les vidéos d'un NAS (SMB), d'un serveur DLNA ou d'une clé USB</li>
             <li>L'image est réellement courbée par le tube (sphérique, cylindrique ou plat)</li>
             <li>Sous-titres (SRT, ASS, VTT), choix de la piste audio, reprise de la lecture</li>
-            <li>Effet désactivable : il devient alors un simple lecteur vidéo, image normale en plein écran</li>
+            <li>Effet désactivable&nbsp;: il devient alors un simple lecteur vidéo, image normale en plein écran</li>
           </ul>
         </div>
         <div>
@@ -148,18 +154,18 @@
       <h2 class="section-title si-complet">Le test est complet</h2>
 
       <div class="notice notice-complet si-complet">
-        <p><strong>Les 25 places de testeurs sont prises</strong>, et les nouvelles demandes ne sont plus acceptées. Merci à toutes celles et ceux qui ont répondu à l'appel !</p>
-        <p>L'appli sortira bientôt sur le Play Store pour tout le monde. Je l'annoncerai sur LinkedIn : <a href="https://www.linkedin.com/in/kamel-lekcir-fr/" target="_blank" rel="noopener">suivez-moi pour ne pas rater la sortie ↗</a></p>
-        <p><strong>Vous êtes déjà testeur ?</strong> Vous avez reçu votre code par e-mail : suivez les étapes ci-dessous pour vous inscrire au test et installer l'appli.</p>
+        <p><strong>Les 25 places de testeurs sont prises</strong>, et les nouvelles demandes ne sont plus acceptées. Merci à toutes celles et ceux qui ont répondu à l'appel&nbsp;!</p>
+        <p>L'appli sortira bientôt sur le Play Store pour tout le monde. Je l'annoncerai sur LinkedIn&nbsp;: <a href="https://www.linkedin.com/in/kamel-lekcir-fr/" target="_blank" rel="noopener">suivez-moi pour ne pas rater la sortie&nbsp;↗</a></p>
+        <p><strong>Vous êtes déjà testeur&nbsp;?</strong> Vous avez reçu votre code par e-mail&nbsp;: suivez les étapes ci-dessous pour vous inscrire au test et installer l'appli.</p>
       </div>
 
       <p class="section-intro si-ouvert"><strong>25 places seulement, et c'est gratuit</strong> : chaque testeur reçoit un code promo qui offre l'appli. Il vous faut une box ou une TV <strong>Android TV / Google TV (Android 12 ou plus récent)</strong>, un compte Google (Gmail), et habiter en <strong>France, Belgique, Suisse ou au Canada</strong>. Utilisez partout <strong>le même compte Google que sur votre box</strong>.</p>
 
       <div class="notice notice-tv">
-        <p><strong>⚠️ Vérifiez votre TV avant de vous inscrire.</strong> L'appli fonctionne uniquement sur une TV ou une box <strong>Android TV / Google TV</strong>, c'est-à-dire avec le <strong>Play Store de Google</strong> sur la TV : par exemple Xiaomi TV Box, Chromecast avec Google TV, TV Sony, Philips, TCL ou Hisense sous Google TV.</p>
+        <p><strong>⚠️ Vérifiez votre TV avant de vous inscrire.</strong> L'appli fonctionne uniquement sur une TV ou une box <strong>Android TV / Google TV</strong>, c'est-à-dire avec le <strong>Play Store de Google</strong> sur la TV&nbsp;: par exemple Xiaomi TV Box, Chromecast avec Google TV, TV Sony, Philips, TCL ou Hisense sous Google TV.</p>
         <p>Elle ne marche <strong>pas</strong> sur les TV Samsung (Tizen), LG (webOS), Amazon Fire TV, Apple TV, ni sur les box des opérateurs sans Play Store.</p>
         <ul class="app-list">
-          <li><strong>Play Store</strong> : si vous trouvez l'appli « Google Play Store » dans les applis de votre TV, c'est bon.</li>
+          <li><strong>Play Store</strong> : si vous trouvez l'appli «&nbsp;Google Play Store&nbsp;» dans les applis de votre TV, c'est bon.</li>
           <li><strong>Android 12 ou plus récent</strong> : sur la TV, Paramètres → Préférences de l'appareil (ou Système) → À propos → Version d'Android. Sur une TV plus ancienne, l'appli n'apparaît pas.</li>
         </ul>
       </div>
@@ -169,8 +175,8 @@
           <span class="step-num" aria-hidden="true">1</span>
           <div>
             <h3>Demandez à rejoindre le groupe des testeurs</h3>
-            <p>Connectez-vous avec votre compte Google, puis cliquez sur « Demander à rejoindre le groupe ». Les autres membres ne voient pas votre adresse.</p>
-            <a class="btn btn-primary" href="https://groups.google.com/g/crt-overlay-testeurs" target="_blank" rel="noopener">Demander à rejoindre ↗</a>
+            <p>Connectez-vous avec votre compte Google, puis cliquez sur «&nbsp;Demander à rejoindre le groupe&nbsp;». Les autres membres ne voient pas votre adresse.</p>
+            <a class="btn btn-primary" href="https://groups.google.com/g/crt-overlay-testeurs" target="_blank" rel="noopener">Demander à rejoindre&nbsp;↗</a>
           </div>
         </li>
         <li class="step si-ouvert">
@@ -184,15 +190,15 @@
           <span class="step-num" aria-hidden="true">3</span>
           <div>
             <h3>Inscrivez-vous au test et utilisez le code</h3>
-            <p>Ouvrez le lien d'inscription et cliquez sur « Devenir testeur ». Puis utilisez votre code <strong>avant d'installer l'appli</strong> (ne cliquez pas sur « Acheter ») :</p>
+            <p>Ouvrez le lien d'inscription et cliquez sur «&nbsp;Devenir testeur&nbsp;». Puis utilisez votre code <strong>avant d'installer l'appli</strong> (ne cliquez pas sur «&nbsp;Acheter&nbsp;»)&nbsp;:</p>
             <ul class="app-list step-list">
-              <li><strong>Sur votre téléphone</strong> : Play Store → votre photo de profil en haut à droite → « Paiements et abonnements » → « Utiliser un code cadeau » → collez le code.</li>
-              <li><strong>Ou sur un ordinateur</strong> : bouton « Utiliser le code » ci-dessous → collez le code.</li>
+              <li><strong>Sur votre téléphone</strong> : Play Store → votre photo de profil en haut à droite → «&nbsp;Paiements et abonnements&nbsp;» → «&nbsp;Utiliser un code cadeau&nbsp;» → collez le code.</li>
+              <li><strong>Ou sur un ordinateur</strong> : bouton «&nbsp;Utiliser le code&nbsp;» ci-dessous → collez le code.</li>
             </ul>
             <p>L'appli devient alors gratuite pour votre compte.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="https://play.google.com/apps/testing/dev.mbdg.playercrtoverlay" target="_blank" rel="noopener">S'inscrire au test ↗</a>
-              <a class="btn btn-ghost" href="https://play.google.com/redeem" target="_blank" rel="noopener">Utiliser le code ↗</a>
+              <a class="btn btn-primary" href="https://play.google.com/apps/testing/dev.mbdg.playercrtoverlay" target="_blank" rel="noopener">S'inscrire au test&nbsp;↗</a>
+              <a class="btn btn-ghost" href="https://play.google.com/redeem" target="_blank" rel="noopener">Utiliser le code&nbsp;↗</a>
             </div>
           </div>
         </li>
@@ -202,19 +208,19 @@
             <h3>Installez l'appli sur votre TV depuis votre téléphone</h3>
             <p>La TV ou la box doit être allumée et connectée à Internet.</p>
             <ol class="app-list step-list step-list-num">
-              <li>Sur le téléphone, touchez le bouton « Ouvrir sur le Play Store » ci-dessous : la page de Player CRT Overlay s'ouvre dans l'application Play Store.</li>
-              <li>Le téléphone n'est pas compatible (l'appli est faite pour la TV) : c'est normal. Touchez la petite flèche à côté du bouton « Installer » (ou « Installer sur d'autres appareils »).</li>
-              <li>Dans la liste des appareils, cochez votre TV ou votre box Android TV / Google TV, puis touchez « Installer ».</li>
-              <li>Patientez quelques minutes : l'appli s'installe toute seule sur la TV et apparaît dans la liste de ses applis.</li>
+              <li>Sur le téléphone, touchez le bouton «&nbsp;Ouvrir sur le Play Store&nbsp;» ci-dessous&nbsp;: la page de Player CRT Overlay s'ouvre dans l'application Play Store.</li>
+              <li>Le téléphone n'est pas compatible (l'appli est faite pour la TV)&nbsp;: c'est normal. Touchez la petite flèche à côté du bouton «&nbsp;Installer&nbsp;» (ou «&nbsp;Installer sur d'autres appareils&nbsp;»).</li>
+              <li>Dans la liste des appareils, cochez votre TV ou votre box Android TV / Google TV, puis touchez «&nbsp;Installer&nbsp;».</li>
+              <li>Patientez quelques minutes&nbsp;: l'appli s'installe toute seule sur la TV et apparaît dans la liste de ses applis.</li>
             </ol>
-            <p>Votre TV n'apparaît pas dans la liste ? Elle n'est pas une Android TV, elle a une version d'Android plus ancienne que la 12, ou elle n'utilise pas le même compte Google. Autres façons d'installer : sur un ordinateur, même bouton puis « Installer sur l'appareil », ou cherchez « Player CRT Overlay » directement dans le Play Store de la TV.</p>
-            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=dev.mbdg.playercrtoverlay" target="_blank" rel="noopener">Ouvrir sur le Play Store ↗</a>
+            <p>Votre TV n'apparaît pas dans la liste&nbsp;? Elle n'est pas une Android TV, elle a une version d'Android plus ancienne que la 12, ou elle n'utilise pas le même compte Google. Autres façons d'installer&nbsp;: sur un ordinateur, même bouton puis «&nbsp;Installer sur l'appareil&nbsp;», ou cherchez «&nbsp;Player CRT Overlay&nbsp;» directement dans le Play Store de la TV.</p>
+            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=dev.mbdg.playercrtoverlay" target="_blank" rel="noopener">Ouvrir sur le Play Store&nbsp;↗</a>
           </div>
         </li>
       </ol>
 
       <div class="notice">
-        <p><strong>Un petit service :</strong> gardez l'appli installée <strong>au moins 14 jours</strong>. Google demande 12 testeurs pendant 14 jours avant de pouvoir publier l'appli pour tout le monde. Merci !</p>
+        <p><strong>Un petit service&nbsp;:</strong> gardez l'appli installée <strong>au moins 14 jours</strong>. Google demande 12 testeurs pendant 14 jours avant de pouvoir publier l'appli pour tout le monde. Merci&nbsp;!</p>
       </div>
     </section>
 
@@ -223,36 +229,36 @@
       <h2 class="section-title">Questions fréquentes</h2>
       <div class="faq">
         <details>
-          <summary>Est-ce que ça marche sur mon téléphone ?</summary>
+          <summary>Est-ce que ça marche sur mon téléphone&nbsp;?</summary>
           <p>Non, l'appli est faite pour les box et TV Android TV / Google TV (avec le Play Store de Google, Android 12 ou plus récent), et se pilote à la télécommande. Le téléphone sert seulement à l'installer sur la TV.</p>
         </details>
         <details>
-          <summary>Est-ce que ça marche sur ma TV Samsung, LG ou Fire TV ?</summary>
+          <summary>Est-ce que ça marche sur ma TV Samsung, LG ou Fire TV&nbsp;?</summary>
           <p>Non. Ces TV n'utilisent pas Android TV et n'ont pas le Play Store de Google. Il faut une TV ou une box Android TV / Google TV (Android 12 ou plus récent), par exemple une Xiaomi TV Box ou un Chromecast avec Google TV, branchée sur n'importe quelle TV.</p>
         </details>
         <details>
-          <summary>Est-ce que l'effet marche dans YouTube et Netflix ?</summary>
-          <p>Oui, l'effet (scanlines, cadre, coins, reflet) s'affiche par-dessus toutes les applis. Seul le lecteur intégré peut aussi courber réellement l'image : une appli ne peut pas déformer l'image d'une autre.</p>
+          <summary>Est-ce que l'effet marche dans YouTube et Netflix&nbsp;?</summary>
+          <p>Oui, l'effet (scanlines, cadre, coins, reflet) s'affiche par-dessus toutes les applis. Seul le lecteur intégré peut aussi courber réellement l'image&nbsp;: une appli ne peut pas déformer l'image d'une autre.</p>
         </details>
         <details>
-          <summary>Est-ce que je peux couper l'effet rétro ?</summary>
-          <p>Oui, à tout moment. L'effet par-dessus les autres applis s'active ou se coupe d'un appui sur OK. Et le lecteur (NAS, DLNA, clé USB) a son propre réglage « Effet CRT dans le lecteur » : désactivé, il affiche une image normale en plein écran, sans cadre ni effet. Vous pouvez donc aussi vous en servir comme simple lecteur vidéo, avec les sous-titres, le choix de la piste audio et la reprise de la lecture.</p>
+          <summary>Est-ce que je peux couper l'effet rétro&nbsp;?</summary>
+          <p>Oui, à tout moment. L'effet par-dessus les autres applis s'active ou se coupe d'un appui sur OK. Et le lecteur (NAS, DLNA, clé USB) a son propre réglage «&nbsp;Effet CRT dans le lecteur&nbsp;»&nbsp;: désactivé, il affiche une image normale en plein écran, sans cadre ni effet. Vous pouvez donc aussi vous en servir comme simple lecteur vidéo, avec les sous-titres, le choix de la piste audio et la reprise de la lecture.</p>
         </details>
         <details>
-          <summary>Est-ce que je dois payer ?</summary>
-          <p>Non. L'appli sera vendue sur le Play Store, mais les 25 testeurs la reçoivent gratuitement grâce à leur code promo. N'achetez pas l'appli : attendez votre code.</p>
+          <summary>Est-ce que je dois payer&nbsp;?</summary>
+          <p>Non. L'appli sera vendue sur le Play Store, mais les 25 testeurs la reçoivent gratuitement grâce à leur code promo. N'achetez pas l'appli&nbsp;: attendez votre code.</p>
         </details>
         <details>
-          <summary>Quelles données sont collectées ?</summary>
-          <p>Aucune : l'appli n'a ni compte, ni publicité, ni pistage. Votre adresse Gmail sert seulement à Google pour vous donner accès au test. Voir la <a href="https://goldrunner68.github.io/playercrtoverlay-privacy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+          <summary>Quelles données sont collectées&nbsp;?</summary>
+          <p>Aucune&nbsp;: l'appli n'a ni compte, ni publicité, ni pistage. Votre adresse Gmail sert seulement à Google pour vous donner accès au test. Voir la <a href="https://goldrunner68.github.io/playercrtoverlay-privacy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
         </details>
         <details>
-          <summary>Comment quitter le test ?</summary>
-          <p>Depuis le lien d'inscription au test (étape 2), cliquez sur « Quitter le programme », puis quittez le groupe Google si vous le souhaitez.</p>
+          <summary>Comment quitter le test&nbsp;?</summary>
+          <p>Depuis le lien d'inscription au test (étape 2), cliquez sur «&nbsp;Quitter le programme&nbsp;», puis quittez le groupe Google si vous le souhaitez.</p>
         </details>
         <details>
-          <summary>Comment signaler un bug ou une idée ?</summary>
-          <p>Écrivez-moi à <a href="mailto:mbdg.dev@laposte.net">mbdg.dev@laposte.net</a>, ou laissez un avis privé depuis la page de l'appli sur le Play Store.</p>
+          <summary>Comment signaler un bug ou une idée&nbsp;?</summary>
+          <p>Écrivez-moi&nbsp;: <button type="button" class="lien-mail" data-mail="dGVuLmV0c29wYWxAdmVkLmdkYm0=">afficher l'adresse mail</button>, ou laissez un avis privé depuis la page de l'appli sur le Play Store.</p>
         </details>
       </div>
     </section>

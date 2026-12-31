@@ -1,14 +1,14 @@
 // Année dans le pied de page
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Thème clair / sombre : sombre par défaut (appliqué dans le <head>), choix mémorisé dans le navigateur
+// Thème clair / sombre : thème de départ appliqué dans le <head>, choix mémorisé dans le navigateur
 const root = document.documentElement;
 
 // Le navigateur (barre d'adresse, barres de défilement) suit le même thème que la page
 function setTheme(theme) {
   root.dataset.theme = theme;
   document.querySelector('meta[name="color-scheme"]').content = theme;
-  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#121214" : "#fbfaf7";
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
 }
 document.querySelector(".theme-toggle").addEventListener("click", () => {
   setTheme(root.dataset.theme === "dark" ? "light" : "dark");
@@ -16,8 +16,21 @@ document.querySelector(".theme-toggle").addEventListener("click", () => {
 });
 // Thème changé dans un autre onglet du site
 addEventListener("storage", (e) => {
-  if (e.key === "theme") setTheme(e.newValue === "light" ? "light" : "dark");
+  if (e.key === "theme") setTheme(e.newValue === "dark" ? "dark" : "light");
 });
+
+// Adresse mail protégée des robots : absente du code en clair, elle n'est reconstituée qu'au clic du visiteur
+document.querySelectorAll("[data-mail]").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const adresse = [...atob(btn.dataset.mail)].reverse().join("");
+    const lien = document.createElement("a");
+    lien.className = btn.className;
+    lien.href = "mailto:" + adresse;
+    lien.textContent = adresse;
+    btn.replaceWith(lien);
+    lien.focus();
+  })
+);
 
 // Menu mobile
 const toggle = document.querySelector(".nav-toggle");
@@ -151,6 +164,7 @@ document.querySelectorAll("[data-variants]").forEach((block) => {
 const affiches = new WeakMap();
 function arreterVideo(btn) {
   if (!affiches.has(btn)) return;
+  btn.setAttribute("aria-label", "Lire la vidéo : " + btn.querySelector("iframe").title);
   btn.replaceChildren(...affiches.get(btn));
   affiches.delete(btn);
   btn.style.cursor = "";
@@ -158,6 +172,7 @@ function arreterVideo(btn) {
 document.querySelectorAll("[data-youtube]").forEach((btn) =>
   btn.addEventListener("click", () => {
     if (affiches.has(btn)) return;
+    document.querySelectorAll("[data-youtube]").forEach(arreterVideo); // une seule vidéo à la fois
     affiches.set(btn, [...btn.childNodes]);
     const iframe = document.createElement("iframe");
     iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.youtube}?autoplay=1&rel=0`;
@@ -193,7 +208,8 @@ document.querySelectorAll(".section, .card").forEach((el) => {
   observer.observe(el);
 });
 
-// Visionneuse d'images (page Player CRT Overlay) : fermer, précédent / suivant, clavier et glisser
+// Visionneuse d'images : fermer, précédent / suivant, clavier et glisser.
+// Une image à vignettes fait défiler ses vignettes ; les liens de même groupe (data-lightbox="nom", ou sans nom) se suivent.
 const lbLinks = [...document.querySelectorAll("[data-lightbox]")];
 if (lbLinks.length) {
   const box = document.createElement("dialog");
@@ -211,29 +227,44 @@ if (lbLinks.length) {
   const img = box.querySelector(".lb-img");
   const caption = box.querySelector(".lb-caption");
   const count = box.querySelector(".lb-count");
+  const prev = box.querySelector(".lb-prev");
+  const next = box.querySelector(".lb-next");
+  let images = [];
   let current = 0;
 
+  const depuisLien = (a) => ({
+    src: a.href,
+    alt: a.querySelector("img")?.alt || "",
+    titre: a.dataset.caption || a.closest("figure")?.querySelector("figcaption")?.textContent || a.closest("article")?.querySelector("h3")?.textContent || "",
+  });
+  const depuisVignette = (b) => ({ src: b.dataset.full, alt: b.dataset.alt, titre: b.dataset.legende || b.textContent.trim() });
+
   const show = (i) => {
-    current = (i + lbLinks.length) % lbLinks.length;
-    const a = lbLinks[current];
-    const thumb = a.querySelector("img");
-    img.src = a.href;
-    img.alt = thumb ? thumb.alt : "";
-    caption.textContent = a.dataset.caption || a.closest("figure")?.querySelector("figcaption")?.textContent || "";
-    count.textContent = `${current + 1} / ${lbLinks.length}`;
-    new Image().src = lbLinks[(current + 1) % lbLinks.length].href; // préchargement
+    current = (i + images.length) % images.length;
+    const { src, alt, titre } = images[current];
+    img.src = src;
+    img.alt = alt;
+    caption.textContent = titre;
+    count.textContent = images.length > 1 ? `${current + 1} / ${images.length}` : "";
+    if (images.length > 1) new Image().src = images[(current + 1) % images.length].src; // préchargement
   };
 
-  lbLinks.forEach((a, i) =>
+  lbLinks.forEach((a) =>
     a.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // nouvel onglet demandé par le visiteur
       e.preventDefault();
-      show(i);
+      const vignettes = a.matches("[data-variant-link]") ? [...a.closest("[data-variants]").querySelectorAll(".variants button")] : [];
+      const seule = !vignettes.length && a.matches(".feature-media");
+      const groupe = seule ? [a] : lbLinks.filter((l) => l.dataset.lightbox === a.dataset.lightbox && !l.matches(".feature-media"));
+      images = vignettes.length ? vignettes.map(depuisVignette) : groupe.map(depuisLien);
+      prev.hidden = next.hidden = images.length < 2;
+      show(vignettes.length ? vignettes.findIndex((b) => b.getAttribute("aria-pressed") === "true") : groupe.indexOf(a));
       box.showModal();
     })
   );
   box.querySelector(".lb-close").addEventListener("click", () => box.close());
-  box.querySelector(".lb-prev").addEventListener("click", () => show(current - 1));
-  box.querySelector(".lb-next").addEventListener("click", () => show(current + 1));
+  prev.addEventListener("click", () => show(current - 1));
+  next.addEventListener("click", () => show(current + 1));
   box.addEventListener("click", (e) => { if (e.target === box) box.close(); }); // clic sur le fond
   box.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") show(current - 1);
