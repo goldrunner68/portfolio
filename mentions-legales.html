@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f4f5">
+  <script>
+    // Thème appliqué avant l'affichage : clair par défaut (papier), sauf si le visiteur a choisi le sombre
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    if (document.documentElement.dataset.theme === "dark") {
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+      document.querySelector('meta[name="theme-color"]').content = "#101418";
+    }
+  </script>
+  <title>Mentions légales — Kamel LEKCIR</title>
+  <meta name="description" content="Mentions légales du portfolio de Kamel LEKCIR : éditeur, hébergeur, données personnelles et droits.">
+  <meta property="og:title" content="Mentions légales — Kamel LEKCIR">
+  <meta property="og:description" content="Mentions légales du portfolio de Kamel LEKCIR : éditeur, hébergeur, données personnelles et droits.">
+  <meta property="og:image" content="https://goldrunner68.github.io/portfolio/images/partage.jpg">
+  <meta property="og:url" content="https://goldrunner68.github.io/portfolio/mentions-legales.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bon-a-tirer.css">
+  <link rel="stylesheet" href="bon-a-tirer-pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Portfolio</a></li>
+        <li><a href="crt-overlay.html">Player CRT Overlay</a></li>
+        <li><a href="4d-pinball.html">4D Pinball</a></li>
+        <li><button class="theme-toggle" aria-label="Changer de thème">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="plan mentions container">
+      <h1 id="contenu" tabindex="-1">Mentions légales</h1>
+      <div class="mentions-blocs">
+        <div>
+          <h2>Éditeur du site</h2>
+          <p>Kamel LEKCIR, Mulhouse. Site personnel.</p>
+          <p>Contact&nbsp;: <button type="button" class="lien-mail" data-mail="dGVuLmV0c29wYWxAdmVkLmdkYm0=">afficher l'adresse mail</button></p>
+        </div>
+        <div>
+          <h2>Hébergeur</h2>
+          <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+          <p>Contact&nbsp;: <a href="https://support.github.com/" target="_blank" rel="noopener">support.github.com&nbsp;↗</a></p>
+        </div>
+        <div>
+          <h2>Données personnelles</h2>
+          <p>Ce site n'utilise ni publicité ni outil de statistiques. Le choix du thème clair ou sombre est gardé dans votre navigateur. Les vidéos se chargent depuis YouTube seulement si vous cliquez dessus.</p>
+          <p>L'hébergeur enregistre l'adresse IP des visiteurs pour des raisons de sécurité.</p>
+        </div>
+        <div>
+          <h2>Droits</h2>
+          <p>Les créations présentées sont de Kamel LEKCIR, sauf mention contraire. Les fan arts et exercices de formation sont non officiels et sans but commercial.</p>
+          <p>Les marques, personnages, photos et logos cités appartiennent à leurs propriétaires.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Kamel LEKCIR · <a href="index.html">Retour au portfolio</a> · <a href="plan-du-site.html">Plan du site</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

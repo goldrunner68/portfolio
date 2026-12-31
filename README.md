@@ -11,6 +11,7 @@ Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, h
 | `index.html` | Tout le contenu de la page (textes, sections, liens) |
 | `crt-overlay.html`, `4d-pinball.html` | Pages de Player CRT Overlay et de 4D Pinball (présentation, test fermé, questions) |
 | `plan-du-site.html`, `sitemap.xml` | Plan du site pour les visiteurs (lien en pied de page) et pour Google. À compléter à chaque nouvelle page |
+| `mentions-legales.html` | Éditeur, hébergeur, données personnelles et droits (texte validé par Kamel le 31/12/2026) |
 | `style.css` | L'apparence commune à toutes les pages : couleurs, mise en page, thème clair/sombre, mobile |
 | `accueil.css` | Styles propres à l'accueil : avatar, écrans qui défilent de gauche à droite (ordinateur), flèches, suivi des sections |
 | `bon-a-tirer.css` | Design « Bon à tirer » commun à toutes les pages (police, encres cyan/magenta/jaune, traits de coupe, fond perdu), chargé après `style.css` et `accueil.css` |
