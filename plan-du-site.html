@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f4f5">
+  <script>
+    // Thème appliqué avant l'affichage : clair par défaut (papier), sauf si le visiteur a choisi le sombre
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    if (document.documentElement.dataset.theme === "dark") {
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+      document.querySelector('meta[name="theme-color"]').content = "#101418";
+    }
+  </script>
+  <title>Plan du site — Kamel LEKCIR</title>
+  <meta name="description" content="Toutes les pages et sections du portfolio de Kamel LEKCIR, infographiste print &amp; digital à Mulhouse.">
+  <meta property="og:title" content="Plan du site — Kamel LEKCIR">
+  <meta property="og:description" content="Toutes les pages et sections du portfolio de Kamel LEKCIR, infographiste print &amp; digital à Mulhouse.">
+  <meta property="og:image" content="https://goldrunner68.github.io/portfolio/images/partage.jpg">
+  <meta property="og:url" content="https://goldrunner68.github.io/portfolio/plan-du-site.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bon-a-tirer.css">
+  <link rel="stylesheet" href="bon-a-tirer-pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><img src="images/logo-ampoule.png" alt="" width="197" height="478">KL<span>.</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Portfolio</a></li>
+        <li><a href="crt-overlay.html">Player CRT Overlay</a></li>
+        <li><a href="4d-pinball.html">4D Pinball</a></li>
+        <li><button class="theme-toggle" aria-label="Changer de thème">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PLAN DU SITE : à compléter quand une page ou une section est ajoutée (et sitemap.xml pour une page) -->
+    <section class="plan container">
+      <h1 id="contenu" tabindex="-1">Plan du site</h1>
+      <div class="plan-colonnes">
+        <div>
+          <h2><a href="index.html">Accueil</a></h2>
+          <ul>
+            <li><a href="index.html#applis">Applis &amp; jeux</a></li>
+            <li><a href="index.html#videos">Vidéos</a></li>
+            <li><a href="index.html#impression-3d">Impression 3D</a></li>
+            <li><a href="index.html#livre">Livre photo</a></li>
+            <li><a href="index.html#projets">Projets web</a></li>
+            <li><a href="index.html#anciens">Anciens projets</a></li>
+            <li><a href="index.html#apropos">À propos et parcours</a></li>
+            <li><a href="index.html#competences">Compétences</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2><a href="index.html#affiches">Graphisme &amp; illustrations</a></h2>
+          <ul>
+            <li><a href="index.html#g-indiana">Indiana Jones et le monde perdu</a></li>
+            <li><a href="index.html#g-snes">Version jaquette de jeu Super Nintendo</a></li>
+            <li><a href="index.html#g-joke">The Joke, affiche de cinéma</a></li>
+            <li><a href="index.html#g-suzie">Superhéroïnes&nbsp;: Suzie et les Suzettes</a></li>
+            <li><a href="index.html#g-armani">Armani «&nbsp;Attitude&nbsp;»</a></li>
+            <li><a href="index.html#g-vinaigrette">Vinaigrette «&nbsp;Maître artisan&nbsp;»</a></li>
+            <li><a href="index.html#g-nautilus">Nautilus Club</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2><a href="crt-overlay.html">Player CRT Overlay</a></h2>
+          <ul>
+            <li><a href="crt-overlay.html#appli">L'appli</a></li>
+            <li><a href="crt-overlay.html#rejoindre">Devenir testeur</a></li>
+            <li><a href="crt-overlay.html#questions">Questions fréquentes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2><a href="4d-pinball.html">4D Pinball</a></h2>
+          <ul>
+            <li><a href="4d-pinball.html#test">Version test</a></li>
+            <li><a href="4d-pinball.html#tables">Les tables</a></li>
+            <li><a href="4d-pinball.html#jeu">Le jeu</a></li>
+            <li><a href="4d-pinball.html#questions">Questions fréquentes</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Kamel LEKCIR · <a href="index.html">Retour au portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
