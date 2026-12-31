@@ -91,7 +91,7 @@ body { line-height: 1.5; font-size-adjust: from-font; }
 .logo span { display: none; }
 .nav-links a { color: var(--text); font-size: .94rem; }
 .theme-toggle, .nav-toggle { border: 1px solid var(--text); border-radius: 0; }
-.site-footer { border: 0; }
+.site-footer { border: 0; padding-inline: 1.25rem; text-wrap: balance; }
 .section { border-top: 1px solid var(--border); }
 
 /* Accueil */
@@ -192,7 +192,8 @@ body { line-height: 1.5; font-size-adjust: from-font; }
 @media (min-width: 721px) and (max-width: 1080px), (min-width: 721px) and (max-height: 559px) {
   .feature, .feature-reverse, .feature-large, .feature-reverse.feature-portrait, .feature-large.feature-reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; }
   .feature-body h3 { font-size: 3rem; }
-  #anciens .visuel .variants.variants { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #anciens .visuel .variants.variants { display: flex; flex-wrap: wrap; justify-content: center; }
+  #anciens .visuel .variants.variants > * { flex: 0 0 calc((100% - 1.8rem) / 4); }
   .trois-videos { grid-auto-columns: minmax(0, 1fr); gap: 3rem; padding-inline: 14px; }
   .aplats { grid-template-columns: 1fr 1fr; }
   .cartes { grid-template-columns: 1fr 1fr; }
@@ -217,7 +218,8 @@ body { line-height: 1.5; font-size-adjust: from-font; }
   .feature-body > .btn { margin-top: 1.4rem; }
   .btn { width: 100%; }
   .ecran + .ecran { margin-top: 5rem; }
-  #anciens .visuel .variants.variants { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #anciens .visuel .variants.variants { display: flex; flex-wrap: wrap; justify-content: center; }
+  #anciens .visuel .variants.variants > * { flex: 0 0 calc((100% - 1.8rem) / 4); }
   .carte-noire { display: none; }
   /* Vidéos : on les fait glisser du doigt */
   .trois-videos { grid-auto-columns: 74%; gap: 2.75rem; margin-inline: -1.25rem; padding: 30px 2.4rem 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2.4rem; scrollbar-width: none; }
