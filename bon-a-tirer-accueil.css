@@ -23,7 +23,7 @@
   .feature-media img { height: 100%; object-fit: cover; }
   .cadre-logo img, .cadre-atelier img, .feature-media:is(.cadre-32) img[src*="boite"], .feature-stage img:is([src*="modele"], [src*="freecad"]) { object-fit: contain; }
 
-  .hero-salut h1 { font-size: min(39cqi, 25vh); line-height: .82; }
+  .hero-salut h1 { font-size: min(39cqi, 23vh); line-height: .82; }
   .hero-salut :is(.tagline, .hero-note) { max-width: 92%; }
   .hero-salut .tagline { font-size: clamp(1.05rem, 3.8cqi, 1.3rem); margin-block: 1.3rem .8rem; }
   .hero-salut .hero-note { margin-bottom: 1.5rem; }
@@ -93,8 +93,9 @@
   .panneaux .point[aria-current]::before { height: 14px; background: var(--magenta); }
   .site-footer { height: 24px; font-size: .72rem; padding-inline: max(6.5rem, (100vw - max(1180px, min((100dvh - var(--barres) - 3rem) * 1.618, 1400px))) / 2); }
 }
+@media (min-width: 1081px) and (min-height: 560px) and (max-height: 790px) { .hero-salut h1 { font-size: min(39cqi, 20.5vh); } }
 @media (min-width: 1081px) and (min-height: 560px) and (max-height: 720px) {
-  .hero-salut h1 { font-size: min(39cqi, 24vh); }
+  .hero-salut h1 { font-size: min(39cqi, 19vh); }
   .hero-salut .tagline { margin-block: .9rem .5rem; font-size: 1.02rem; }
   .hero-salut .hero-note { margin-bottom: .9rem; }
 }
@@ -116,3 +117,4 @@
   #competences .aplats .tags li, #competences .skills .liste { font-size: .92rem; }
   #competences .lignes > div { grid-template-columns: 7rem minmax(0, 1fr); padding: .4rem 0; }
 }
+@media (min-width: 1081px) and (max-width: 1240px) and (min-height: 560px) and (max-height: 720px) { .hero-salut h1 { font-size: min(35cqi, 15vh); } .hero-salut .metier { font-size: 1.1em; } }

@@ -98,7 +98,17 @@ body { line-height: 1.5; font-size-adjust: from-font; }
 .hero-salut h1 { font-size: clamp(5.5rem, 29vw, 8.5rem); line-height: .82; letter-spacing: -.02em; }
 .hero-salut h1 span { color: var(--nom); }
 .hero-salut .eyebrow { color: var(--text); font-size: 1.2rem; margin-bottom: .35rem; }
-.hero-salut .tagline { color: var(--text); }
+.hero-salut .tagline { color: var(--text); text-align: justify; }
+@media (max-width: 390px) { .hero-salut .tagline { text-align: start; } } /* colonne trop étroite : la justification ferait des trous */
+.hero-salut .metier { display: block; text-align: start; font-size: 1.25em; line-height: 1.2; margin-bottom: .4em; text-wrap: balance; }
+.en-savoir { padding: .35rem 0; margin-block: -.35rem; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; cursor: pointer; }
+.en-savoir:hover { color: var(--text); }
+/* Fenêtre « En savoir plus sur moi » : par-dessus la page, rien ne bouge derrière */
+.fenetre { width: min(40rem, 100% - 2rem); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(1.5rem, 5vw, 2.75rem); border: 2px solid var(--text); border-top: 14px solid var(--magenta); background: var(--bg); color: var(--text); font-size: 1.08rem; line-height: 1.55; overflow: auto; overscroll-behavior: contain; }
+.fenetre::backdrop { background: rgb(16 20 24 / .6); overflow: hidden; overscroll-behavior: contain; }
+.fenetre h2 { margin-bottom: 1.1rem; font-size: clamp(2.8rem, 11vw, 4rem); font-weight: 800; font-stretch: 62%; line-height: .9; letter-spacing: -.01em; text-wrap: balance; outline: 0; }
+.fenetre p { margin-bottom: .9rem; text-wrap: pretty; }
+.fenetre form { margin-top: 1.5rem; }
 .hero-note span { display: none; }
 .avatar-salut { isolation: isolate; }
 .avatar-salut[class][data-salut]::before, .avatar-salut[class][data-salut]::after { content: ""; display: block; position: absolute; z-index: -1; border: 0; border-radius: 0; mask-image: none; pointer-events: none; }

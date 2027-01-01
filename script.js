@@ -279,3 +279,17 @@ if (lbLinks.length) {
     startX = null;
   });
 }
+
+// Boutons qui ouvrent une fenêtre de texte (« En savoir plus sur moi »)
+document.querySelectorAll("[data-fenetre]").forEach((bouton) => {
+  const fenetre = document.getElementById(bouton.dataset.fenetre);
+  bouton.addEventListener("click", () => fenetre.showModal());
+  // Safari : clic à côté de la fenêtre pour la fermer (ailleurs, closedby="any" s'en charge)
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    fenetre.addEventListener("click", (e) => {
+      const r = fenetre.getBoundingClientRect();
+      const dedans = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (e.target === fenetre && !dedans) fenetre.close();
+    });
+  }
+});
