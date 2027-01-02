@@ -118,3 +118,12 @@
   #competences .lignes > div { grid-template-columns: 7rem minmax(0, 1fr); padding: .4rem 0; }
 }
 @media (min-width: 1081px) and (max-width: 1240px) and (min-height: 560px) and (max-height: 720px) { .hero-salut h1 { font-size: min(35cqi, 15vh); } .hero-salut .metier { font-size: 1.1em; } }
+
+/* Menu de l'accueil : place du logo MBDG.dev ; les écarts entre les liens suivent la largeur restante */
+@media (min-width: 1081px) {
+  .nav { gap: 1.75rem; }
+  .nav-links { flex: 1; max-width: 66rem; justify-content: space-between; gap: .5rem; white-space: nowrap; }
+}
+@media (min-width: 1081px) and (max-width: 1340px) {
+  .nav-links a { font-size: .84rem; }
+}

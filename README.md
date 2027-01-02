@@ -26,7 +26,8 @@ Site statique en HTML / CSS / JavaScript, sans dépendance ni étape de build, h
 | `images/projets/` | Captures des sites web et de Pièce virtuelle |
 | `images/anciens/` | Anciens projets mis en situation |
 | `images/4d-pinball/`, `images/videos/` | Images du jeu 4D Pinball et miniature de sa vidéo |
-| `images/logo-ampoule.png`, `favicon.png`, `apple-touch-icon.png` | Logo et icônes du site |
+| `images/mbdg-dev_horizontal_fond-clair.svg`, `mbdg-dev_horizontal_fond-sombre.svg` | Logo MBDG (en-tête, carte du contact), copié de `MBDG logo/logo/svg/` : ne pas redessiner |
+| `images/favicon.png`, `apple-touch-icon.png` | Icônes du site |
 
 ## Règle pour modifier le site
 
